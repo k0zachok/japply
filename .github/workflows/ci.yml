@@ -1,0 +1,44 @@
+name: ci
+
+on:
+  push:
+    branches: [main, feat/platform-backbone]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    services:
+      db:
+        image: postgres:17
+        env:
+          POSTGRES_USER: jobman
+          POSTGRES_PASSWORD: jobman-ci
+          POSTGRES_DB: jobman
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U jobman -d jobman"
+          --health-interval 2s
+          --health-timeout 3s
+          --health-retries 30
+    env:
+      DATABASE_URL: postgresql+psycopg://jobman:jobman-ci@localhost:5432/jobman
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: uv python install 3.12
+      - run: uv sync --locked
+      - run: uv run ruff format --check src tests_jobman
+      - run: uv run ruff check src tests_jobman
+      - run: uv run mypy --strict src/jobman
+      - run: uv run alembic upgrade head
+      - run: uv run alembic downgrade base && uv run alembic upgrade head
+      - run: uv run pytest
+      - name: Prototype suite (unchanged), including the Playwright form tests
+        run: |
+          uv run --no-project --python 3.12 --with-requirements requirements.txt playwright install --with-deps chromium
+          uv run --no-project --python 3.12 --with-requirements requirements.txt python -m unittest discover tests -v

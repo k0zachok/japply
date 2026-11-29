@@ -92,6 +92,13 @@ def make_handler(cfg):
                     d["skills_hit"] = [k for k in cfg["profile"].get("skills", [])
                                        if re.search(rf"(?<![a-z]){re.escape(k)}(?![a-z])", low)][:14]
                     d["salary_text"] = salary_for(d, d.get("ai") if isinstance(d.get("ai"), dict) else None)
+                    d["apply_url"] = d.get("url")
+                    if d.get("status") == "manual":      # the employer's own form (karriere.at links out), to apply by hand
+                        try:
+                            from .apply import _target_url
+                            d["apply_url"] = _target_url(d) or d.get("url")
+                        except Exception:
+                            pass
                     return self._send(200, d)
                 if u.path == "/api/questions":
                     con = connect(cfg)

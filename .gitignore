@@ -17,6 +17,8 @@ cv_profile.txt
 config.toml.bak-*
 portal_accounts.json
 last_run.json
+config.side.toml
+sidejobs.db
 
 # jobman platform (local only)
 .env

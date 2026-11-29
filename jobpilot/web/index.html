@@ -16,7 +16,7 @@
   body { margin:0; font:14px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif; background:var(--bg); color:var(--ink);
          display:grid; grid-template-columns:220px minmax(0,1fr); min-height:100vh; -webkit-font-smoothing:antialiased; }
   a { color:var(--acc); text-decoration:none; } a:hover { text-decoration:underline; }
-  button { font:inherit; color:inherit; border:1px solid var(--line2); background:var(--card); padding:7px 14px; border-radius:8px; cursor:pointer; }
+  button { white-space:nowrap; font:inherit; color:inherit; border:1px solid var(--line2); background:var(--card); padding:7px 14px; border-radius:8px; cursor:pointer; }
   button:hover { background:var(--soft); }
   button:disabled { opacity:.5; cursor:default; }
   .primary { background:var(--acc); color:#fff; border-color:var(--acc); font-weight:600; }
@@ -89,6 +89,8 @@
 
   /* detail */
   #detail { background:var(--card); border:1px solid var(--line); border-radius:14px; position:sticky; top:24px; max-height:calc(100vh - 48px); overflow:auto; }
+  a.btn { display:inline-flex; align-items:center; white-space:nowrap; text-decoration:none; border:1px solid var(--line2); padding:7px 14px; border-radius:8px; }
+  a.plain { color:inherit; text-decoration:none; } a.plain:hover { text-decoration:underline; } .ext { font-size:.7em; color:var(--mute, #888); }
   .bar { position:sticky; top:0; z-index:2; background:var(--card); display:flex; gap:8px; align-items:center; padding:14px 22px; border-bottom:1px solid var(--line); }
   .back { display:none; }
   .body { padding:20px 22px 26px; }
@@ -302,18 +304,21 @@ async function show(id) {
   $("detail").innerHTML = `
   <div class="bar">
     <button class="back" onclick="document.body.classList.remove('reading')">←</button>
-    ${act ? `<button class="primary" onclick="decide('${esc(j.id)}',true)">${j.status === "manual" ? "Try again" : "Apply"}</button>
+    ${j.status === "manual" ? `<a class="btn primary" href="${esc(j.apply_url || j.url)}" target="_blank" rel="noopener">Apply on their site ↗</a>
+             <button onclick="setStatus('${esc(j.id)}','applied')">I applied myself</button>`
+      : act ? `<button class="primary" onclick="decide('${esc(j.id)}',true)">Apply</button>
              <button onclick="decide('${esc(j.id)}',false)">Not for me</button>`
           : `<span class="mute">${esc(label(TABS, j.status))}${j.applied_at ? " · " + age(j.applied_at) + " ago" : ""}</span>`}
     <span class="spacer"></span>
     <details class="pop"><summary title="More actions">•••</summary><div class="menu acts">
       <a href="${esc(j.url)}" target="_blank" rel="noopener">Open the posting ↗</a>
-      ${j.status === "manual" ? `<button onclick="setStatus('${esc(j.id)}','applied')">I applied myself</button>` : ""}
+      ${j.status === "manual" ? `<button onclick="decide('${esc(j.id)}',true)">Let JobMan try again</button>
+        <button onclick="decide('${esc(j.id)}',false)">Not for me</button>` : ""}
       ${["saved","applied","interview","offer","rejected"].filter(s => s !== j.status).map(s => `<button onclick="setStatus('${esc(j.id)}','${s}')">Move to ${label(TABS, s)}</button>`).join("")}
     </div></details>
   </div>
   <div class="body">
-    <h2>${esc(j.title)}</h2>
+    <h2><a class="plain" href="${esc(j.url)}" target="_blank" rel="noopener" title="Open the posting">${esc(j.title)} <span class="ext">↗</span></a></h2>
     <div class="co">${esc(j.company || "—")} <span class="mute">· ${age(j.posted_at || j.first_seen)}${/d$/.test(age(j.posted_at || j.first_seen)) ? " ago" : ""}</span></div>
     <div class="verdict">${ai ? sc(ai.score) : sc(j.kw_score || 0, true)}
       <div>${ai ? `<b>${VERDICT[ai.verdict] || esc(ai.verdict)}</b><p>${esc(ai.why || "")}</p>` : `<b>Not rated yet</b><p>The AI rates it in the next run.</p>`}</div></div>

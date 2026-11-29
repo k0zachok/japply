@@ -1,0 +1,50 @@
+import pytest
+import respx
+from sqlalchemy import func, select
+from sqlalchemy.orm import Session, sessionmaker
+
+from jobman import cli
+from jobman.storage.tables import PostingRow
+from tests_jobman.conftest import load_fixture
+
+pytestmark = pytest.mark.postgres
+
+LISTING = "https://boards-api.greenhouse.io/v1/boards/bitmovin/jobs"
+
+
+def test_ingest_command_runs_one_crawl_and_prints_counters(
+    sessions: sessionmaker[Session],
+    database_url: str,
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    monkeypatch.setenv("DATABASE_URL", database_url)
+    body = load_fixture("greenhouse", "bitmovin")
+    assert isinstance(body, dict)
+    assert isinstance(body["jobs"], list)
+    count = len(body["jobs"])
+    with respx.mock:
+        respx.get(LISTING).respond(json=body)
+        exit_code = cli.main(["ingest", "--source", "greenhouse", "--board", "bitmovin"])
+    assert exit_code == cli.EXIT_OK
+    last_line = capsys.readouterr().out.strip().splitlines()[-1]
+    assert last_line == (
+        f"greenhouse/bitmovin: outcome=ok complete=yes seen={count} new={count} changed=0 "
+        f"unchanged=0 parse_errors=0 http_requests=1 http_errors=0"
+    )
+    with sessions() as session:
+        assert session.execute(select(func.count()).select_from(PostingRow)).scalar_one() == count
+
+
+def test_ingest_command_exit_code_for_missing_board(
+    sessions: sessionmaker[Session],
+    database_url: str,
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    monkeypatch.setenv("DATABASE_URL", database_url)
+    with respx.mock:
+        respx.get("https://boards-api.greenhouse.io/v1/boards/nope/jobs").respond(404)
+        exit_code = cli.main(["ingest", "--source", "greenhouse", "--board", "nope"])
+    assert exit_code == cli.EXIT_NOT_FOUND
+    assert "outcome=not_found" in capsys.readouterr().out

@@ -1,0 +1,87 @@
+import importlib.util
+from types import ModuleType
+
+import pytest
+from alembic import command
+from sqlalchemy import Engine, create_engine, inspect, text
+
+from jobman.connectors.base import Snapshot, TargetKind
+from jobman.model import CloseReason, EmploymentType, PostingStatus, ProgramType, RemotePolicy, Seniority
+from jobman.storage.repository import FetchOutcome
+from tests_jobman.db.conftest import ROOT, alembic_config
+
+pytestmark = pytest.mark.postgres
+
+M1_TABLES = {"source", "company", "crawl_target", "fetch_run", "raw_posting", "posting"}
+
+
+def _migration() -> ModuleType:
+    path = ROOT / "src/jobman/storage/alembic/versions/0001_initial.py"
+    spec = importlib.util.spec_from_file_location("migration_0001", path)
+    assert spec is not None
+    assert spec.loader is not None
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def _tables(url: str) -> set[str]:
+    engine = create_engine(url)
+    try:
+        return set(inspect(engine).get_table_names()) - {"alembic_version"}
+    finally:
+        engine.dispose()
+
+
+def test_upgrade_downgrade_upgrade_round_trip(empty_database_url: str) -> None:
+    config = alembic_config(empty_database_url)
+    command.upgrade(config, "head")
+    assert _tables(empty_database_url) == M1_TABLES
+    command.downgrade(config, "base")
+    assert _tables(empty_database_url) == set()
+    command.upgrade(config, "head")
+    assert _tables(empty_database_url) == M1_TABLES
+
+
+def test_check_constraint_values_match_enums() -> None:
+    migration = _migration()
+    assert set(migration.SNAPSHOTS) == {s.value for s in Snapshot}
+    assert set(migration.TARGET_KINDS) == {k.value for k in TargetKind}
+    assert set(migration.FETCH_OUTCOMES) == {o.value for o in FetchOutcome}
+    assert set(migration.POSTING_STATUSES) == {s.value for s in PostingStatus}
+    assert set(migration.CLOSE_REASONS) == {r.value for r in CloseReason}
+    assert set(migration.SENIORITIES) == {s.value for s in Seniority}
+    assert set(migration.REMOTE_POLICIES) == {p.value for p in RemotePolicy}
+    assert set(migration.EMPLOYMENT_TYPES) == {t.value for t in EmploymentType}
+    assert set(migration.PROGRAM_TYPES) == {t.value for t in ProgramType}
+
+
+def test_check_constraints_are_enforced(engine: Engine) -> None:
+    with engine.connect() as connection:
+        names = set(
+            connection.execute(text("select conname from pg_constraint where contype = 'c'")).scalars()
+        )
+    assert {
+        "ck_source_id",
+        "ck_source_tier",
+        "ck_source_snapshot",
+        "ck_crawl_target_kind",
+        "ck_fetch_run_outcome",
+        "ck_posting_status",
+        "ck_posting_close_reason",
+        "ck_posting_seniority",
+        "ck_posting_remote_policy",
+        "ck_posting_employment_types",
+        "ck_posting_program_types",
+    } <= names
+
+
+def test_all_timestamp_columns_are_timestamptz(engine: Engine) -> None:
+    with engine.connect() as connection:
+        naive = connection.execute(
+            text(
+                "select table_name || '.' || column_name from information_schema.columns "
+                "where table_schema = 'public' and data_type = 'timestamp without time zone'"
+            )
+        ).all()
+    assert naive == []

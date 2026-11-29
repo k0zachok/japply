@@ -19,3 +19,9 @@ portal_accounts.json
 last_run.json
 config.side.toml
 sidejobs.db
+
+# jobman platform (local only)
+.env
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/

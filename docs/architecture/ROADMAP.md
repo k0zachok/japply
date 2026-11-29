@@ -326,3 +326,29 @@ Recorded 2026-11-29 by the maintainers while starting M1.
 - **Local Postgres:** `docker-compose.yml` (instead of `compose.yaml`), service `db`, credentials from `.env`.
 - **Unparseable source dates** become `None` and are logged as `date_unparseable` warnings; counting them in
   health output belongs to M4/M6.
+
+Recorded 2026-11-29 by the maintainers for M2 slice M2a (HTTP and source-terms foundation).
+
+- **Rate limit:** a token bucket per host group, keyed by the connector's `host_group`; every request passes
+  it. Defaults are 1 request/second and burst 2 (`Settings.jobman_rate_limit_per_s`,
+  `jobman_rate_limit_burst`), the same for every group. Per-source or per-target overrides (ADR 0004 puts them
+  on the `source` row) are deferred until a source's official limits are verified or Workday is added.
+  Single-threaded until M6.
+- **Retry-After:** on 429 or 503 with a `Retry-After` header (delta-seconds or HTTP-date) the client waits
+  that long instead of the backoff delay and blocks the whole host group in the limiter for that period; the
+  wait consumes one attempt. A `Retry-After` above 120 s raises `HttpStatusError` without waiting; a malformed
+  header falls back to the backoff delay. `RetryPolicy` and the retryable statuses are unchanged.
+- **Retry-After sleeps in-process for now:** sleeping up to 120 s stands in for ADR 0004's "postpone the whole
+  target" until M6 provides a task queue.
+- **404 is a lifecycle signal, not an error:** every 404 raises `HttpNotFoundError` (a `HttpStatusError`), is
+  logged as `http_not_found` at info level and is never counted in `http_errors` (it still counts as a
+  request). Greenhouse maps it to `BoardNotFoundError`; Lever uses it to try the other region.
+- **Lever region:** `ListingResult.params_update` (empty by default) is merged into `crawl_target.params` by
+  the runtime after a successful listing. Lever tries `params["lever_region"]` (`us` or `eu`) first, otherwise
+  US then EU, each host at most once, and returns the region that answered. A stale stored region costs one
+  404 and is corrected; both hosts 404 raises `BoardNotFoundError`.
+- **Source terms:** declared in code as `Connector.terms` (`SourceTerms`: status `verified | to_verify |
+  blocked`, url, checked date) and synced to the `source` row on every crawl; all other `source` columns stay
+  insert-once. The column is `terms_checked_on` (a date), replacing ADR 0004's `terms_checked_at`. Greenhouse
+  and Lever ship as `to_verify`. `jobman ingest` always refuses `blocked`, even with `--dev`; it refuses
+  `to_verify` unless `--dev` is given, and then logs a `terms_unverified` warning.

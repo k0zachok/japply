@@ -1,6 +1,6 @@
 """Greenhouse Job Board API: boards-api.greenhouse.io/v1/boards/{token}/jobs?content=true."""
 
-from datetime import UTC, datetime
+from datetime import UTC, date, datetime
 from typing import ClassVar, Final
 
 import structlog
@@ -16,6 +16,8 @@ from jobman.connectors.base import (
     RawPayload,
     RawPosting,
     Snapshot,
+    SourceTerms,
+    TermsStatus,
     UnexpectedPayloadError,
     as_object,
     item_id,
@@ -23,7 +25,7 @@ from jobman.connectors.base import (
     req_str,
     source_date,
 )
-from jobman.http.client import HttpClient, HttpStatusError
+from jobman.http.client import HttpClient, HttpNotFoundError
 from jobman.model.posting import JobPosting, Location, Organization
 from jobman.normalize.text import html_to_text
 from jobman.normalize.urls import canonical_url
@@ -55,6 +57,11 @@ class GreenhouseConnector:
     id_scope: ClassVar[IdScope] = IdScope.BOARD
     host_group: ClassVar[str] = "greenhouse.io"
     normalizer_version: ClassVar[int] = 1
+    terms: ClassVar[SourceTerms] = SourceTerms(
+        status=TermsStatus.VERIFIED,
+        url="https://docs.greenhouse.io/job-board.html",
+        checked_on=date(2026, 11, 29),
+    )
 
     def listing_url(self, token: str) -> str:
         return f"{API_BASE}/{token}/jobs"
@@ -62,11 +69,9 @@ class GreenhouseConnector:
     def list_postings(self, target: CrawlTarget, http: HttpClient) -> ListingResult:
         url = self.listing_url(target.key)
         try:
-            body = http.get_json(url, params={"content": "true"})
-        except HttpStatusError as exc:
-            if exc.status == 404:
-                raise BoardNotFoundError(f"greenhouse board {target.key!r} not found") from exc
-            raise
+            body = http.get_json(url, params={"content": "true"}, host_group=self.host_group)
+        except HttpNotFoundError as exc:
+            raise BoardNotFoundError(f"greenhouse board {target.key!r} not found") from exc
         if not isinstance(body, dict) or not isinstance(jobs := body.get("jobs"), list):
             raise UnexpectedPayloadError(f"{url}: expected an object with a 'jobs' list")
         return self._listing(target, jobs, fetched_at=datetime.now(UTC))

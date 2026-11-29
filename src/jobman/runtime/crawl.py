@@ -91,7 +91,7 @@ def run_crawl(
 ) -> CrawlCounters:
     """Crawl one target. Items are written in one transaction together with the run's final counters."""
     with sessions.begin() as session:
-        ensure_source(session, connector.source, connector.snapshot, now())
+        ensure_source(session, connector.source, connector.snapshot, connector.terms, now())
         target_id, target = upsert_crawl_target(session, target, now())
         run_id = start_fetch_run(session, target_id, now())
     log = _log.bind(
@@ -177,6 +177,8 @@ def _store_listing(
         _finish(session, run_id, counters, finished_at)
         target_row = session.get_one(CrawlTargetRow, target_id)
         target_row.last_success_at = finished_at
+        if listing.params_update:
+            target_row.params = {**target_row.params, **listing.params_update}
         if listing.complete:
             target_row.last_complete_at = finished_at
 

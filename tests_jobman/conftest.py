@@ -3,6 +3,7 @@
 import json
 import socket
 from collections.abc import Iterator
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
@@ -10,10 +11,12 @@ import pytest
 from pydantic import JsonValue
 
 from jobman.http.client import HttpClient, RetryPolicy
+from jobman.http.ratelimit import RateLimiter
 
 FIXTURES = Path(__file__).parent / "fixtures"
 LOCAL_HOSTS = frozenset({"localhost", "127.0.0.1", "::1"})
 CONTACT_URL = "https://example.invalid/jobman-tests"
+WALL_CLOCK = datetime(2026, 11, 29, 8, 0, tzinfo=UTC)
 
 
 class LiveNetworkError(RuntimeError):
@@ -54,11 +57,23 @@ def load_fixture(source: str, board: str) -> JsonValue:
 
 
 class FakeSleep:
+    """Records sleeps and is also the monotonic clock they advance, so nothing really sleeps."""
+
     def __init__(self) -> None:
         self.delays: list[float] = []
+        self.now = 1000.0
 
     def __call__(self, seconds: float) -> None:
         self.delays.append(seconds)
+        self.now += seconds
+
+    def monotonic(self) -> float:
+        return self.now
+
+
+def fake_limiter(fake_sleep: FakeSleep) -> RateLimiter:
+    """The production defaults (1 request/s, burst 2) on the fake clock."""
+    return RateLimiter(rate_per_s=1.0, burst=2, clock=fake_sleep.monotonic, sleep=fake_sleep)
 
 
 @pytest.fixture
@@ -70,6 +85,11 @@ def fake_sleep() -> FakeSleep:
 def http(fake_sleep: FakeSleep) -> Iterator[HttpClient]:
     """Client with deterministic jitter (rng = 1.0, so the delay is the cap of each step) and no sleeping."""
     with HttpClient(
-        contact_url=CONTACT_URL, retry=RetryPolicy(), sleep=fake_sleep, rng=lambda: 1.0
+        contact_url=CONTACT_URL,
+        limiter=fake_limiter(fake_sleep),
+        retry=RetryPolicy(),
+        sleep=fake_sleep,
+        rng=lambda: 1.0,
+        wall_clock=lambda: WALL_CLOCK,
     ) as client:
         yield client

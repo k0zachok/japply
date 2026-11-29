@@ -1,6 +1,7 @@
 """Connector interface (ADR 0001, component 3) and the value objects it exchanges."""
 
-from datetime import UTC, tzinfo
+from collections.abc import Mapping
+from datetime import UTC, date, tzinfo
 from enum import StrEnum
 from typing import ClassVar, Protocol
 from uuid import UUID
@@ -33,6 +34,20 @@ class TargetKind(StrEnum):
     FEED = "feed"
 
 
+class TermsStatus(StrEnum):
+    VERIFIED = "verified"
+    TO_VERIFY = "to_verify"
+    BLOCKED = "blocked"
+
+
+class SourceTerms(_Frozen):
+    """Compliance gate of a source (ADR 0003): declared in code, synced to the `source` row."""
+
+    status: TermsStatus
+    url: str | None
+    checked_on: date | None
+
+
 class CrawlTarget(_Frozen):
     """One schedulable unit of fetching (ADR 0001, component 1)."""
 
@@ -41,6 +56,7 @@ class CrawlTarget(_Frozen):
     kind: TargetKind = TargetKind.BOARD
     key: str = Field(min_length=1, max_length=200)
     company_name: str | None = None
+    params: Mapping[str, str] = Field(default_factory=dict)  # stored crawl_target.params (string values)
 
     @property
     def org_name_hint(self) -> str:
@@ -67,6 +83,7 @@ class RawPosting(_Frozen):
 class ListingResult(_Frozen):
     items: tuple[RawPosting, ...]
     complete: bool  # False whenever the connector stopped early or skipped unusable items
+    params_update: Mapping[str, str] = Field(default_factory=dict)  # merged into crawl_target.params
 
 
 class ConnectorError(Exception):
@@ -91,6 +108,7 @@ class Connector(Protocol):
     id_scope: ClassVar[IdScope]
     host_group: ClassVar[str]
     normalizer_version: ClassVar[int]
+    terms: ClassVar[SourceTerms]
 
     def list_postings(self, target: CrawlTarget, http: HttpClient) -> ListingResult: ...
 

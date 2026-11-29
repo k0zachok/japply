@@ -1,10 +1,10 @@
-"""SQLAlchemy 2 models of the M1 tables (ADR 0004). The schema itself is owned by Alembic migrations."""
+"""SQLAlchemy 2 models of the ingestion tables (ADR 0004). Alembic migrations own the schema."""
 
 import uuid
-from datetime import datetime
+from datetime import date, datetime
 from typing import Any
 
-from sqlalchemy import ARRAY, Boolean, DateTime, ForeignKey, Integer, SmallInteger, Text
+from sqlalchemy import ARRAY, Boolean, Date, DateTime, ForeignKey, Integer, SmallInteger, Text
 from sqlalchemy.dialects.postgresql import JSONB, UUID
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
 
@@ -24,6 +24,9 @@ class SourceRow(Base):
     tier: Mapped[int] = mapped_column(SmallInteger)
     snapshot: Mapped[str] = mapped_column(Text)
     created_at: Mapped[datetime]
+    terms_status: Mapped[str] = mapped_column(Text)
+    terms_url: Mapped[str | None] = mapped_column(Text)
+    terms_checked_on: Mapped[date | None] = mapped_column(Date)
 
 
 class CompanyRow(Base):

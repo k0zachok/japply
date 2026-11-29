@@ -283,7 +283,7 @@ def test_company_name_is_kept_for_later_runs(
     assert counters.changed == 0
     with sessions() as session:
         target = session.execute(select(CrawlTargetRow)).scalar_one()
-        assert target.params == {"company_name": "Unzer"}
+        assert target.params == {"company_name": "Unzer", "lever_region": "eu"}
         names = set(session.execute(select(PostingRow.organization_name)).scalars())
     assert names == {"Unzer"}
 
@@ -304,3 +304,61 @@ def test_fetch_run_and_target_bookkeeping(
     assert target.last_success_at == target.last_complete_at == run.finished_at
     assert (target.source_id, target.kind, target.key) == ("greenhouse", "board", "storyblok")
     assert (source.id, source.tier, source.snapshot) == ("greenhouse", 1, "FULL")
+
+
+def _region(session: Session) -> object:
+    return session.execute(select(CrawlTargetRow)).scalar_one().params.get("lever_region")
+
+
+def test_lever_region_is_persisted_and_used_by_the_next_crawl(
+    sessions: sessionmaker[Session], http: HttpClient, clock: Clock
+) -> None:
+    body = load_fixture("lever", "unzer")
+    first = _crawl(sessions, http, clock, "lever", "unzer", body, "eu", company="Unzer")
+    assert (first.outcome, first.http_requests, first.http_errors) == (FetchOutcome.OK, 2, 0)
+    with sessions() as session:
+        assert _region(session) == "eu"
+        target = session.execute(select(CrawlTargetRow)).scalar_one()
+        assert target.params["company_name"] == "Unzer"
+
+    with _mocked("lever", "unzer", body, "eu") as router:
+        second = run_crawl(sessions, REGISTRY["lever"], CrawlTarget(source="lever", key="unzer"), http, clock)
+        us_calls = router.routes[0].call_count
+    assert us_calls == 0
+    assert (second.outcome, second.http_requests, second.http_errors) == (FetchOutcome.OK, 1, 0)
+    with sessions() as session:
+        assert _region(session) == "eu"
+        runs = session.execute(select(FetchRunRow).order_by(FetchRunRow.started_at)).scalars().all()
+        assert [run.http_errors for run in runs] == [0, 0]
+
+
+def test_lever_stale_region_is_updated_in_crawl_target(
+    sessions: sessionmaker[Session], http: HttpClient, clock: Clock
+) -> None:
+    body = load_fixture("lever", "unzer")
+    _crawl(sessions, http, clock, "lever", "unzer", body, "eu")
+    with respx.mock:
+        eu = respx.get(LEVER_EU.format(board="unzer")).respond(404)
+        us = respx.get(LEVER_US.format(board="unzer")).respond(json=body)
+        counters = run_crawl(
+            sessions, REGISTRY["lever"], CrawlTarget(source="lever", key="unzer"), http, clock
+        )
+    assert (eu.call_count, us.call_count) == (1, 1)
+    assert (counters.outcome, counters.http_errors) == (FetchOutcome.OK, 0)
+    with sessions() as session:
+        assert _region(session) == "us"
+
+
+def test_failed_listing_leaves_params_unchanged(
+    sessions: sessionmaker[Session], http: HttpClient, clock: Clock
+) -> None:
+    body = load_fixture("lever", "unzer")
+    _crawl(sessions, http, clock, "lever", "unzer", body, "eu")
+    with respx.mock:
+        respx.get(LEVER_EU.format(board="unzer")).respond(403)
+        counters = run_crawl(
+            sessions, REGISTRY["lever"], CrawlTarget(source="lever", key="unzer"), http, clock
+        )
+    assert counters.outcome is FetchOutcome.FAILED
+    with sessions() as session:
+        assert _region(session) == "eu"

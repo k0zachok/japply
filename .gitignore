@@ -17,3 +17,9 @@ cv_profile.txt
 config.toml.bak-*
 portal_accounts.json
 last_run.json
+
+# jobman platform (local only)
+.env
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/

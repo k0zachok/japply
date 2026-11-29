@@ -214,6 +214,12 @@ uv run python -m jobman.dedup.evaluate --sample tests_jobman/fixtures/dedup_samp
 - Periodic tasks (dedup pass, retention, TTL closure of PARTIAL sources) with per-period `dedup_key`.
 - `jobman worker --threads N`; graceful shutdown (finish or release leases on SIGTERM).
 - Structured JSON logging finalised; `source_health` view; `jobman health` with exit codes.
+- Follow-ups from the M2a review:
+  - `ensure_source` updates the `source` row only when the terms columns differ (`where=` clause), to avoid
+    row-lock contention between parallel workers.
+  - Revisit token refill during a `Retry-After` block (a burst fires right after the block ends) if a vendor
+    complains or bursts are raised above 2.
+  - A 404 logs both `http_request` and `http_not_found`; keep one when observability is reworked.
 
 **Out of scope**: multiple hosts, distributed rate limiting, external monitoring services.
 
@@ -297,12 +303,12 @@ docker compose -f compose.prod.yaml exec worker jobman health
 | Decision | Needed before | ADR |
 |---|---|---|
 | Deployment target: Hetzner + Compose vs Azure Container Apps + Flexible Server; availability of student credits | M8 | 0004 |
-| Terms of Greenhouse and Lever for commercial use (live runs beyond development) | M1 live runs / M2 | 0003 |
 | Terms of every other source before enabling it | Per connector | 0003 |
 | First countries after DACH (drives tier 2 integrations) | M7 | 0003 |
 | Use of undocumented endpoints (Workday, d.vinci, onlyfy) at all | M2 / M7 | 0003 |
 | Retention periods and legal basis for third-party personal data in postings | M8 | 0004 |
 | Scale and freshness targets for the first public release | M6 | 0001 |
+| Legal review of source terms and posting display policy | M8 | 0003 |
 
 ## Decisions
 
@@ -352,3 +358,19 @@ Recorded 2026-11-29 by the maintainers for M2 slice M2a (HTTP and source-terms f
   insert-once. The column is `terms_checked_on` (a date), replacing ADR 0004's `terms_checked_at`. Greenhouse
   and Lever ship as `to_verify`. `jobman ingest` always refuses `blocked`, even with `--dev`; it refuses
   `to_verify` unless `--dev` is given, and then logs a `terms_unverified` warning.
+
+Recorded 2026-11-29: terms check for Greenhouse and Lever.
+
+- **Greenhouse verified:** the official Job Board docs state that job board data is publicly available and that
+  GET endpoints need no authentication; no terms bind non-customers (the MSA binds customers only).
+  URL: https://docs.greenhouse.io/job-board.html.
+- **Lever verified:** the official Postings API docs state that published postings are publicly viewable and may
+  be scraped by third parties; the only documented rate limit is on application POSTs.
+  URL: https://github.com/lever/postings-api.
+- **Scope of "verified":** the vendor's terms permit third-party reading. It does not cover rights in
+  employer-written posting text (public display policy decided before M8) or personal data in postings (the
+  existing M8 retention and legal basis decision). Applications are never submitted through these APIs;
+  candidates go to the hosted apply URL.
+- **Legal review:** a legal review of the source and display policy happens before the first public release
+  (M8). These entries supersede the "to verify" commercial-use cells for Greenhouse and Lever in ADR 0003; the
+  ADR itself is not edited.

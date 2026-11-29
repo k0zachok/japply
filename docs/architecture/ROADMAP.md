@@ -88,6 +88,9 @@ uv run alembic downgrade base && uv run alembic upgrade head   # migrations reve
 - Connectors: Ashby, SmartRecruiters (list + detail, country filter), Personio (XML, `.de`/`.com`),
   Recruitee, Workable; d.vinci only if its terms row is verified (ADR 0003).
 - Detail fetching only for new or changed postings, with a per-target budget.
+- Persist the resolved Lever region in `crawl_target.params` so EU boards do not cost a US 404 on every crawl;
+  the expected US 404 during Lever region fallback must not count as an http_error; fixed for free once the
+  region is persisted.
 - HTTP layer: per-host-group token bucket, retries with exponential backoff and jitter, `Retry-After`.
 - `ListingResult.complete` set correctly by every connector; closed detection for FULL snapshot targets
   (`OPEN → MISSING → CLOSED`, reappearance reopens) per ADR 0002.
@@ -155,6 +158,8 @@ uv run jobman discover --company "Bitmovin" --dev    # manual live check
   `jobpilot/match.py` `TYPE_PATTERNS`, `REMOTE_WORDS`, `GERMAN_FLUENT` to multiple languages.
 - Salary parser for text (currency, period, gross/net, 14 payments, minimum + overpayment).
 - `jobman renormalize --source S` over the raw store; normalizer versions.
+- Lever commitment values beyond the exact-match table (seen: Permanent, Short Term) need classifier rules;
+  Greenhouse multi-city location.name strings (e.g. 'Vienna; Klagenfurt; Berlin') need splitting.
 
 **Out of scope**: online geocoders, LLM enrichment, cross-source dedup.
 
@@ -298,3 +303,26 @@ docker compose -f compose.prod.yaml exec worker jobman health
 | Use of undocumented endpoints (Workday, d.vinci, onlyfy) at all | M2 / M7 | 0003 |
 | Retention periods and legal basis for third-party personal data in postings | M8 | 0004 |
 | Scale and freshness targets for the first public release | M6 | 0001 |
+
+## Decisions
+
+Recorded 2026-11-29 by the maintainers while starting M1.
+
+- **M1 is development only.** Connectors are tested against recorded fixtures; nothing runs on a schedule.
+- **Live traffic during development:** only in explicitly confirmed sessions, with the maintainers' confirmation
+  each time. A recording session names its boards up front, sends one request per board plus at most one retry
+  with the JobMan User-Agent, trims each recording to at most 20 postings, scrubs recruiter names, e-mail
+  addresses and phone numbers, and shows the scrubbed files before they are saved as fixtures. M1 has one
+  recording session (2 Greenhouse boards, 2 Lever boards, one of them on `api.eu.lever.co`) and at most one
+  confirmed manual smoke run (one Greenhouse board, one Lever board).
+- **Deployment target:** deferred to M8.
+- **Logging:** structlog, JSON lines on stdout (closes the ADR 0004 open question).
+- **Scale assumptions:** as in ADR 0001 and 0004.
+- **Schema growth:** each milestone's migration adds only the columns that milestone reads or writes; M1 stores
+  the full `PostingRecord` of ADR 0002.
+- **Company in M1:** `jobman ingest --company "Name"` (optional) is stored in `crawl_target.params`; the
+  employer name is the source's own field, else that name, else the board token. `company_id` stays NULL and
+  the `company` table stays empty until M3.
+- **Local Postgres:** `docker-compose.yml` (instead of `compose.yaml`), service `db`, credentials from `.env`.
+- **Unparseable source dates** become `None` and are logged as `date_unparseable` warnings; counting them in
+  health output belongs to M4/M6.

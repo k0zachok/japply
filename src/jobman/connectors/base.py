@@ -1,7 +1,7 @@
 """Connector interface (ADR 0001, component 3) and the value objects it exchanges."""
 
 from collections.abc import Mapping
-from datetime import UTC, tzinfo
+from datetime import UTC, date, tzinfo
 from enum import StrEnum
 from typing import ClassVar, Protocol
 from uuid import UUID
@@ -32,6 +32,20 @@ class TargetKind(StrEnum):
     BOARD = "board"
     QUERY = "query"
     FEED = "feed"
+
+
+class TermsStatus(StrEnum):
+    VERIFIED = "verified"
+    TO_VERIFY = "to_verify"
+    BLOCKED = "blocked"
+
+
+class SourceTerms(_Frozen):
+    """Compliance gate of a source (ADR 0003): declared in code, synced to the `source` row."""
+
+    status: TermsStatus
+    url: str | None
+    checked_on: date | None
 
 
 class CrawlTarget(_Frozen):
@@ -94,6 +108,7 @@ class Connector(Protocol):
     id_scope: ClassVar[IdScope]
     host_group: ClassVar[str]
     normalizer_version: ClassVar[int]
+    terms: ClassVar[SourceTerms]
 
     def list_postings(self, target: CrawlTarget, http: HttpClient) -> ListingResult: ...
 

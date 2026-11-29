@@ -9,7 +9,7 @@ from sqlalchemy import select
 from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.orm import Session
 
-from jobman.connectors.base import CrawlTarget, Snapshot
+from jobman.connectors.base import CrawlTarget, Snapshot, SourceTerms
 from jobman.model.enums import PostingStatus
 from jobman.model.identity import content_hash, posting_id, posting_key, raw_content_hash
 from jobman.model.posting import JobPosting
@@ -32,12 +32,19 @@ class FetchOutcome(StrEnum):
     FAILED = "failed"
 
 
-def ensure_source(session: Session, source_id: str, snapshot: Snapshot, now: datetime) -> None:
-    """Create the source row once; an existing row is never overwritten."""
+def ensure_source(
+    session: Session, source_id: str, snapshot: Snapshot, terms: SourceTerms, now: datetime
+) -> None:
+    """Create the source row once; on later calls only the terms columns follow the connector's code."""
+    terms_values = {
+        "terms_status": terms.status.value,
+        "terms_url": terms.url,
+        "terms_checked_on": terms.checked_on,
+    }
     statement = (
         insert(SourceRow)
-        .values(id=source_id, tier=ATS_TIER, snapshot=snapshot.value, created_at=now)
-        .on_conflict_do_nothing(index_elements=[SourceRow.id])
+        .values(id=source_id, tier=ATS_TIER, snapshot=snapshot.value, created_at=now, **terms_values)
+        .on_conflict_do_update(index_elements=[SourceRow.id], set_=terms_values)
     )
     session.execute(statement)
 

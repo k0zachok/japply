@@ -16,6 +16,8 @@ from jobman.connectors.base import (
     RawPayload,
     RawPosting,
     Snapshot,
+    SourceTerms,
+    TermsStatus,
     UnexpectedPayloadError,
     as_object,
     item_id,
@@ -55,6 +57,7 @@ class GreenhouseConnector:
     id_scope: ClassVar[IdScope] = IdScope.BOARD
     host_group: ClassVar[str] = "greenhouse.io"
     normalizer_version: ClassVar[int] = 1
+    terms: ClassVar[SourceTerms] = SourceTerms(status=TermsStatus.TO_VERIFY, url=None, checked_on=None)
 
     def listing_url(self, token: str) -> str:
         return f"{API_BASE}/{token}/jobs"

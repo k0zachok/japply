@@ -91,7 +91,7 @@ def run_crawl(
 ) -> CrawlCounters:
     """Crawl one target. Items are written in one transaction together with the run's final counters."""
     with sessions.begin() as session:
-        ensure_source(session, connector.source, connector.snapshot, now())
+        ensure_source(session, connector.source, connector.snapshot, connector.terms, now())
         target_id, target = upsert_crawl_target(session, target, now())
         run_id = start_fetch_run(session, target_id, now())
     log = _log.bind(

@@ -19,6 +19,8 @@ from jobman.connectors.base import (
     RawPayload,
     RawPosting,
     Snapshot,
+    SourceTerms,
+    TermsStatus,
     UnexpectedPayloadError,
     as_object,
     item_id,
@@ -171,6 +173,7 @@ class LeverConnector:
     id_scope: ClassVar[IdScope] = IdScope.BOARD
     host_group: ClassVar[str] = "lever.co"
     normalizer_version: ClassVar[int] = 1
+    terms: ClassVar[SourceTerms] = SourceTerms(status=TermsStatus.TO_VERIFY, url=None, checked_on=None)
 
     def list_postings(self, target: CrawlTarget, http: HttpClient) -> ListingResult:
         """Try the stored region first (else US, then EU), each host once; both 404 means no such board.

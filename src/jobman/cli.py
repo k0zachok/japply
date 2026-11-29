@@ -4,8 +4,10 @@ import argparse
 import sys
 from collections.abc import Sequence
 
+import structlog
+
 from jobman.config import Settings
-from jobman.connectors.base import CrawlTarget
+from jobman.connectors.base import CrawlTarget, SourceTerms, TermsStatus
 from jobman.connectors.registry import REGISTRY
 from jobman.http.client import HttpClient
 from jobman.http.ratelimit import RateLimiter
@@ -17,6 +19,9 @@ from jobman.storage.repository import FetchOutcome
 EXIT_OK = 0
 EXIT_NOT_FOUND = 3
 EXIT_FAILED = 4
+EXIT_REFUSED = 5
+
+_log = structlog.get_logger(__name__)
 
 
 def _parser() -> argparse.ArgumentParser:
@@ -26,10 +31,31 @@ def _parser() -> argparse.ArgumentParser:
     ingest.add_argument("--source", required=True, choices=sorted(REGISTRY))
     ingest.add_argument("--board", required=True, help="board token (Greenhouse) or site name (Lever)")
     ingest.add_argument("--company", help="employer name, used when the source gives none")
+    ingest.add_argument(
+        "--dev", action="store_true", help="allow sources whose terms are not verified yet (development only)"
+    )
     return parser
 
 
-def _ingest(source: str, board: str, company: str | None) -> int:
+def _terms_refusal(source: str, terms: SourceTerms, dev: bool) -> str | None:
+    """The refusal message when the source's terms forbid this run, else None (ADR 0003 compliance gate)."""
+    if terms.status is TermsStatus.BLOCKED:
+        return f"jobman: refusing to ingest from {source}: terms_status=blocked (not even with --dev)"
+    if terms.status is TermsStatus.TO_VERIFY and not dev:
+        return (
+            f"jobman: refusing to ingest from {source}: terms_status=to_verify "
+            "(verified terms required; --dev allows to_verify for development)"
+        )
+    return None
+
+
+def _ingest(source: str, board: str, company: str | None, dev: bool) -> int:
+    connector = REGISTRY[source]
+    if (refusal := _terms_refusal(source, connector.terms, dev)) is not None:
+        print(refusal, file=sys.stderr)
+        return EXIT_REFUSED
+    if connector.terms.status is TermsStatus.TO_VERIFY:
+        _log.warning("terms_unverified", source=source, terms_status=connector.terms.status.value)
     settings = Settings()
     engine = make_engine(settings.database_url)
     try:
@@ -42,7 +68,7 @@ def _ingest(source: str, board: str, company: str | None) -> int:
             limiter=limiter,
             timeout_s=settings.jobman_http_timeout_s,
         ) as http:
-            counters = run_crawl(make_session_factory(engine), REGISTRY[source], target, http)
+            counters = run_crawl(make_session_factory(engine), connector, target, http)
     finally:
         engine.dispose()
     print(f"{source}/{board}: {counters.summary()}")
@@ -54,7 +80,7 @@ def _ingest(source: str, board: str, company: str | None) -> int:
 def main(argv: Sequence[str] | None = None) -> int:
     args = _parser().parse_args(argv)
     configure_logging()
-    return _ingest(args.source, args.board, args.company)  # "ingest" is the only command in M1
+    return _ingest(args.source, args.board, args.company, args.dev)  # "ingest" is the only command so far
 
 
 if __name__ == "__main__":

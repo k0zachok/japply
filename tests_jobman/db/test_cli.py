@@ -1,3 +1,5 @@
+import json
+
 import pytest
 import respx
 from sqlalchemy import func, select
@@ -25,7 +27,7 @@ def test_ingest_command_runs_one_crawl_and_prints_counters(
     count = len(body["jobs"])
     with respx.mock:
         respx.get(LISTING).respond(json=body)
-        exit_code = cli.main(["ingest", "--source", "greenhouse", "--board", "bitmovin"])
+        exit_code = cli.main(["ingest", "--source", "greenhouse", "--board", "bitmovin", "--dev"])
     assert exit_code == cli.EXIT_OK
     last_line = capsys.readouterr().out.strip().splitlines()[-1]
     assert last_line == (
@@ -45,6 +47,26 @@ def test_ingest_command_exit_code_for_missing_board(
     monkeypatch.setenv("DATABASE_URL", database_url)
     with respx.mock:
         respx.get("https://boards-api.greenhouse.io/v1/boards/nope/jobs").respond(404)
-        exit_code = cli.main(["ingest", "--source", "greenhouse", "--board", "nope"])
+        exit_code = cli.main(["ingest", "--source", "greenhouse", "--board", "nope", "--dev"])
     assert exit_code == cli.EXIT_NOT_FOUND
     assert "outcome=not_found" in capsys.readouterr().out
+
+
+def test_ingest_allows_to_verify_terms_with_dev_and_warns_terms_unverified(
+    sessions: sessionmaker[Session],
+    database_url: str,
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    monkeypatch.setenv("DATABASE_URL", database_url)
+    with respx.mock:
+        respx.get(LISTING).respond(json={"jobs": []})
+        exit_code = cli.main(["ingest", "--source", "greenhouse", "--board", "bitmovin", "--dev"])
+    assert exit_code == cli.EXIT_OK
+    events = [json.loads(line) for line in capsys.readouterr().out.splitlines() if line.startswith("{")]
+    warning = next(event for event in events if event["event"] == "terms_unverified")
+    assert (warning["level"], warning["source"], warning["terms_status"]) == (
+        "warning",
+        "greenhouse",
+        "to_verify",
+    )

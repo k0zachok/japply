@@ -1,0 +1,300 @@
+# JobMan platform roadmap
+
+- Date: 2026-11-29
+- Branch: `feat/platform-backbone`
+- Architecture: [0001](0001-ingestion-architecture.md), [0002](0002-canonical-job-model.md),
+  [0003](0003-source-strategy.md), [0004](0004-storage-and-runtime.md)
+
+Work one milestone at a time. A milestone is done only when every item of its definition of done is checked
+and every verification command passes on a clean checkout.
+
+## Rules for every milestone
+
+- New code lives in `src/jobman/` (src layout), tests in `tests_jobman/`. Nothing under `jobpilot/` or
+  `tests/` changes; the prototype's suite keeps passing.
+- Python 3.12, uv, Pydantic v2, httpx, SQLAlchemy 2 + Alembic, pytest, ruff, mypy strict for `src/jobman`.
+  Full type hints, no TODOs, no dead code, specific exceptions, failures logged with context.
+- Connector tests use recorded fixtures (`respx` mocks for httpx); **no live network in CI**. A pytest guard
+  fails any test that opens a real socket to a non-local host.
+- Database tests run against a real Postgres (Docker locally, a service container in CI).
+- Recorded fixtures are scrubbed of e-mail addresses and phone numbers and reviewed before commit.
+- Conventional commits; review `git diff --stat` before every commit.
+
+Standard checks, referred to below as **the standard checks**:
+
+```bash
+uv sync --locked
+uv run ruff format --check src tests_jobman
+uv run ruff check src tests_jobman
+uv run mypy src/jobman
+uv run pytest
+python -m unittest discover tests          # the prototype's suite, unchanged
+```
+
+---
+
+## M1: Skeleton, canonical model, two ATS connectors into Postgres
+
+**Scope**
+
+- `pyproject.toml` (uv, Python 3.12, `jobman` package in `src/`, console script `jobman`), `uv.lock`,
+  ruff and mypy (strict for `src/jobman`) configuration, pytest configuration with `testpaths =
+  ["tests_jobman"]`.
+- `compose.yaml` with a Postgres service for local development; `.env.example` with `DATABASE_URL`.
+- GitHub Actions workflow running the standard checks with a Postgres service container.
+- Canonical model from ADR 0002: enums, `Location`, `Salary`, `RemoteEligibility`, `Organization`,
+  `JobPosting`, `PostingRecord`; posting key, UUIDv5 posting id, canonical URL, content hash.
+- Shared helpers: HTML to text, date parsing (ported behaviour of `jobpilot.core.strip_html` and `to_iso`,
+  with tests covering the same cases).
+- Minimal HTTP client wrapper (timeouts, User-Agent, simple retry on 429/5xx with backoff); full rate
+  limiting and circuit breaker come in M2/M6.
+- Connectors: **Greenhouse** and **Lever** (US and EU hosts), with `list_postings` and pure `normalize`.
+- Storage: SQLAlchemy models and the first Alembic migration for `source`, `company`, `crawl_target`,
+  `fetch_run`, `raw_posting`, `posting`. Repository functions for idempotent upserts; `first_seen_at` /
+  `last_seen_at` maintained.
+- CLI: `jobman ingest --source greenhouse --board <token>` runs one crawl end to end (fetch, raw store,
+  normalize, upsert, `fetch_run` row) and prints counters.
+- Recorded fixtures for at least two real boards per connector (including one Lever EU board).
+
+**Out of scope**: other connectors, closed detection, enrichment (geocoding, language, salary parsing beyond
+what the source structures), dedup across sources, scheduler/worker, discovery, deployment.
+
+**Definition of done**
+
+- [ ] The standard checks pass locally and in CI.
+- [ ] `normalize` of every fixture yields a valid `JobPosting`; tests assert concrete field values (title,
+      company, locations, date_posted vs source_updated_at, url) for at least 3 postings per connector.
+- [ ] Ingesting the same fixture twice creates no new rows and changes only `last_seen_at` (idempotency test).
+- [ ] A changed fixture payload creates a new `raw_posting` row and updates the posting's `content_hash`.
+- [ ] Naive datetimes are rejected by the model; all stored timestamps are UTC (test).
+- [ ] Lever falls back from the US to the EU host on 404 (test with fixtures).
+- [ ] Manual live smoke run (not in CI) works:
+
+```bash
+docker compose up -d db
+uv run alembic upgrade head
+uv run jobman ingest --source greenhouse --board bitmovin
+uv run jobman ingest --source lever --board unzer
+docker compose exec db psql -U jobman -c "select source_id, count(*) from posting group by 1;"
+uv run alembic downgrade base && uv run alembic upgrade head   # migrations reversible
+```
+
+---
+
+## M2: More ATS connectors and a robust HTTP layer
+
+**Scope**
+
+- Connectors: Ashby, SmartRecruiters (list + detail, country filter), Personio (XML, `.de`/`.com`),
+  Recruitee, Workable; d.vinci only if its terms row is verified (ADR 0003).
+- Detail fetching only for new or changed postings, with a per-target budget.
+- HTTP layer: per-host-group token bucket, retries with exponential backoff and jitter, `Retry-After`.
+- `ListingResult.complete` set correctly by every connector; closed detection for FULL snapshot targets
+  (`OPEN → MISSING → CLOSED`, reappearance reopens) per ADR 0002.
+- Fixture recorder: `jobman fixtures record --source S --board B` with e-mail/phone scrubbing.
+- `source` rows with `terms_status`; `ingest` refuses non-`verified` sources unless `--dev` is given.
+
+**Out of scope**: Workday, onlyfy, discovery, geocoding, cross-source dedup, scheduler.
+
+**Definition of done**
+
+- [ ] The standard checks pass.
+- [ ] Each new connector has fixtures for at least two boards and field-level normalize tests.
+- [ ] Closed detection tests: missing once → `MISSING`; missing twice after ≥12 h → `CLOSED`; incomplete
+      crawl changes nothing; reappearance → `OPEN`; empty listing on a large board is treated as incomplete.
+- [ ] Rate limiter and retry tests with a fake clock (no real sleeping in tests).
+- [ ] Terms for Greenhouse, Lever and each M2 connector checked and recorded in `source` (verified or
+      blocked), with the official URL.
+
+```bash
+uv run pytest tests_jobman -k "connector or closed or ratelimit"
+uv run jobman fixtures record --source ashby --board n8n --dev   # manual, then review the diff
+```
+
+---
+
+## M3: Company registry and ATS discovery
+
+**Scope**
+
+- `company`, `company_alias`, `company_domain` tables; company resolution by crawl target, domain, normalized
+  name (multi-country legal suffix list).
+- Seed import of the prototype's `[[companies]]` list from `config.example.toml` (read only).
+- ATS URL pattern table and snowball detection from ingested `url`/`apply_url`.
+- Career-page fingerprinting for a company domain (robots.txt honoured, request budget).
+- Slug probing as last resort with a budget; board verification by employer name similarity.
+- Board lifecycle `candidate → active → dormant → gone`.
+- CLI: `jobman discover --company "Name" [--domain example.com]`, `jobman companies import-seed`.
+
+**Out of scope**: third-party company lists whose licence is unverified, tier 2–4 sources, scheduler.
+
+**Definition of done**
+
+- [ ] The standard checks pass.
+- [ ] Pattern tests: at least 3 URL examples per ATS map to the correct `(source, key, host)`.
+- [ ] Fingerprint tests on saved career pages (fixtures) for at least 5 ATS.
+- [ ] Verification rejects a board whose employer name does not match (test with a colliding slug).
+- [ ] Seed import is idempotent (run twice, same rows).
+
+```bash
+uv run jobman companies import-seed --file config.example.toml
+uv run jobman discover --company "Bitmovin" --dev    # manual live check
+```
+
+---
+
+## M4: Normalization and enrichment
+
+**Scope**
+
+- GeoNames import (extract chosen in this milestone), location parser, `geocode_cache`, country inference
+  from board and posting context.
+- `GeoRegion → countries` mapping table; remote policy and eligibility classification.
+- Description language detection (library chosen and licence verified here).
+- Employment type / program type / seniority classification, porting and generalising
+  `jobpilot/match.py` `TYPE_PATTERNS`, `REMOTE_WORDS`, `GERMAN_FLUENT` to multiple languages.
+- Salary parser for text (currency, period, gross/net, 14 payments, minimum + overpayment).
+- `jobman renormalize --source S` over the raw store; normalizer versions.
+
+**Out of scope**: online geocoders, LLM enrichment, cross-source dedup.
+
+**Definition of done**
+
+- [ ] The standard checks pass.
+- [ ] Table-driven tests: ≥50 real location strings from fixtures (several countries and languages) with
+      expected country/city; ≥30 salary strings with expected structured values; type classification cases
+      ported from the prototype's behaviour.
+- [ ] Renormalize is idempotent and needs no network (socket guard active).
+- [ ] Health output shows unresolved-location and parse-error rates per source.
+
+```bash
+uv run jobman renormalize --source greenhouse
+uv run jobman health
+```
+
+---
+
+## M5: Cross-source dedup
+
+**Scope**
+
+- Normalized title, location key, canonical URL keys; exact dedup on write.
+- Near-duplicate pass (company + country blocking, shingle Jaccard, title similarity), SimHash column.
+- `job` and `job_posting` tables, representative posting selection, merge/split operations, audit trail.
+- A labelled sample (from fixtures and live data) to tune thresholds.
+
+**Out of scope**: embedding-based similarity, user-facing review UI.
+
+**Definition of done**
+
+- [ ] The standard checks pass.
+- [ ] Tests: same role in two cities stays two jobs; aggregator copy of an ATS posting joins the ATS job;
+      company spelling variants resolve to one company and dedup; split restores the previous state.
+- [ ] Precision ≥ 0.95 and recall reported on the labelled sample (script output committed in the PR
+      description).
+
+```bash
+uv run jobman dedup --since 7d
+uv run python -m jobman.dedup.evaluate --sample tests_jobman/fixtures/dedup_sample.json
+```
+
+---
+
+## M6: Scheduling, worker and resilience
+
+**Scope**
+
+- Lease-based claiming of `crawl_target` and `task` with `SKIP LOCKED`; adaptive intervals; failure backoff.
+- Circuit breaker per host group; per-target `failing` state.
+- Periodic tasks (dedup pass, retention, TTL closure of PARTIAL sources) with per-period `dedup_key`.
+- `jobman worker --threads N`; graceful shutdown (finish or release leases on SIGTERM).
+- Structured JSON logging finalised; `source_health` view; `jobman health` with exit codes.
+
+**Out of scope**: multiple hosts, distributed rate limiting, external monitoring services.
+
+**Definition of done**
+
+- [ ] The standard checks pass.
+- [ ] Concurrency tests on real Postgres: two workers never claim the same target; an expired lease is
+      reclaimed; SIGTERM releases leases.
+- [ ] Breaker tests: opens after configured failures, postpones targets, half-open trial closes it.
+- [ ] A local 2-hour soak run over all seed boards completes with no stuck leases and plausible health output.
+
+```bash
+uv run jobman worker --threads 4 --dev     # manual soak, then:
+uv run jobman health
+```
+
+---
+
+## M7: Tier 2–4 sources
+
+**Scope**
+
+- Official employment-service connectors for the first target countries (candidates: Bundesagentur für
+  Arbeit, France Travail, AMS if an API exists), each only after its terms row is verified.
+- Adzuna (licence verified), as a PARTIAL `query` target type with query partitions.
+- JSON-LD career-page connector (sitemap discovery, robots.txt, per-host politeness).
+- TTL-based closure for PARTIAL sources.
+
+**Out of scope**: any excluded source (ADR 0003), paid data vendors.
+
+**Definition of done**
+
+- [ ] The standard checks pass.
+- [ ] Each connector: fixtures, normalize tests, verified `source` row with terms URL and date.
+- [ ] JSON-LD connector tests: nested `@graph`, list `@type`, multiple postings per page, robots.txt
+      disallow respected.
+- [ ] Snowball discovery measured: number of new boards found from tier 2–4 apply URLs over one week.
+
+---
+
+## M8: Deployment
+
+**Scope**
+
+- Deployment decision recorded (ADR 0004 Option A or B, **decision needed** before starting).
+- Production container image, Compose file or infrastructure definition, secrets via environment, migrations
+  on deploy, TLS if an endpoint is exposed.
+- Backups (nightly), documented and tested restore; retention task live; uptime/health alerting.
+- Runbook: deploy, rollback, restore, rotate secrets, disable a source.
+
+**Out of scope**: public API, user accounts, high availability.
+
+**Definition of done**
+
+- [ ] The standard checks pass; image builds in CI.
+- [ ] Restore of last night's backup into a fresh database succeeds and `jobman health` reports on it.
+- [ ] A week of unattended operation with health within thresholds; monthly cost observed and recorded.
+
+```bash
+docker build -t jobman .
+docker compose -f compose.prod.yaml up -d
+docker compose -f compose.prod.yaml exec worker jobman health
+```
+
+---
+
+## Later milestones (scoped when reached)
+
+- **M9: Matching.** pgvector, embeddings of postings, candidate profiles, port of the prototype's LLM scoring
+  with validated structured output; job descriptions treated as untrusted prompt input.
+- **M10: Accounts and tenancy.** Authentication, tenant isolation (row-level security or tenant keys),
+  per-user data retention ADR, consent, data export and deletion.
+- **M11: Tailoring.** Cover letter and CV rewriting from the prototype's `tailor.py`, facts only from the
+  user's CV.
+- **M12: Apply.** Port of the Playwright form engine with the `tests/forms` fixture approach; legal and terms
+  review per ATS; dry run by default; never CAPTCHAs, never LinkedIn; personal facts only from the user's
+  stored answers.
+
+## Decisions needed (tracked here until resolved)
+
+| Decision | Needed before | ADR |
+|---|---|---|
+| Deployment target: Hetzner + Compose vs Azure Container Apps + Flexible Server; availability of student credits | M8 | 0004 |
+| Terms of Greenhouse and Lever for commercial use (live runs beyond development) | M1 live runs / M2 | 0003 |
+| Terms of every other source before enabling it | Per connector | 0003 |
+| First countries after DACH (drives tier 2 integrations) | M7 | 0003 |
+| Use of undocumented endpoints (Workday, d.vinci, onlyfy) at all | M2 / M7 | 0003 |
+| Retention periods and legal basis for third-party personal data in postings | M8 | 0004 |
+| Scale and freshness targets for the first public release | M6 | 0001 |

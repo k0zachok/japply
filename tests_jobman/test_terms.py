@@ -1,5 +1,7 @@
 """Source terms declared by connectors and the ingest compliance gate (ADR 0003); no database needed."""
 
+from datetime import date
+
 import pytest
 
 from jobman import cli
@@ -12,10 +14,14 @@ def _no_database() -> None:
     raise AssertionError("a refused ingest must not read settings or open the database")
 
 
+def _verified(url: str) -> SourceTerms:
+    return SourceTerms(status=TermsStatus.VERIFIED, url=url, checked_on=date(2026, 11, 29))
+
+
 def test_every_connector_declares_terms() -> None:
     assert {source: connector.terms for source, connector in REGISTRY.items()} == {
-        "greenhouse": SourceTerms(status=TermsStatus.TO_VERIFY, url=None, checked_on=None),
-        "lever": SourceTerms(status=TermsStatus.TO_VERIFY, url=None, checked_on=None),
+        "greenhouse": _verified("https://docs.greenhouse.io/job-board.html"),
+        "lever": _verified("https://github.com/lever/postings-api"),
     }
 
 
@@ -28,6 +34,11 @@ def test_ingest_refuses_to_verify_terms_without_dev(
     source: str, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
 ) -> None:
     monkeypatch.setattr(cli, "Settings", _no_database)
+    monkeypatch.setattr(
+        type(REGISTRY[source]),
+        "terms",
+        SourceTerms(status=TermsStatus.TO_VERIFY, url=None, checked_on=None),
+    )
     exit_code = cli.main(["ingest", "--source", source, "--board", "acme"])
     assert exit_code == cli.EXIT_REFUSED
     err = capsys.readouterr().err

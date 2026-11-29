@@ -1,6 +1,6 @@
 """Greenhouse Job Board API: boards-api.greenhouse.io/v1/boards/{token}/jobs?content=true."""
 
-from datetime import UTC, datetime
+from datetime import UTC, date, datetime
 from typing import ClassVar, Final
 
 import structlog
@@ -57,7 +57,11 @@ class GreenhouseConnector:
     id_scope: ClassVar[IdScope] = IdScope.BOARD
     host_group: ClassVar[str] = "greenhouse.io"
     normalizer_version: ClassVar[int] = 1
-    terms: ClassVar[SourceTerms] = SourceTerms(status=TermsStatus.TO_VERIFY, url=None, checked_on=None)
+    terms: ClassVar[SourceTerms] = SourceTerms(
+        status=TermsStatus.VERIFIED,
+        url="https://docs.greenhouse.io/job-board.html",
+        checked_on=date(2026, 11, 29),
+    )
 
     def listing_url(self, token: str) -> str:
         return f"{API_BASE}/{token}/jobs"

@@ -1,6 +1,6 @@
 """Lever Postings API: api.lever.co/v0/postings/{site}?mode=json, EU boards on api.eu.lever.co."""
 
-from datetime import UTC, datetime
+from datetime import UTC, date, datetime
 from decimal import Decimal, InvalidOperation
 from typing import ClassVar, Final
 
@@ -173,7 +173,11 @@ class LeverConnector:
     id_scope: ClassVar[IdScope] = IdScope.BOARD
     host_group: ClassVar[str] = "lever.co"
     normalizer_version: ClassVar[int] = 1
-    terms: ClassVar[SourceTerms] = SourceTerms(status=TermsStatus.TO_VERIFY, url=None, checked_on=None)
+    terms: ClassVar[SourceTerms] = SourceTerms(
+        status=TermsStatus.VERIFIED,
+        url="https://github.com/lever/postings-api",
+        checked_on=date(2026, 11, 29),
+    )
 
     def list_postings(self, target: CrawlTarget, http: HttpClient) -> ListingResult:
         """Try the stored region first (else US, then EU), each host once; both 404 means no such board.

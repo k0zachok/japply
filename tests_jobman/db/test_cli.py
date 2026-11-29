@@ -6,6 +6,8 @@ from sqlalchemy import func, select
 from sqlalchemy.orm import Session, sessionmaker
 
 from jobman import cli
+from jobman.connectors.base import SourceTerms, TermsStatus
+from jobman.connectors.greenhouse import GreenhouseConnector
 from jobman.storage.tables import PostingRow
 from tests_jobman.conftest import load_fixture
 
@@ -59,6 +61,11 @@ def test_ingest_allows_to_verify_terms_with_dev_and_warns_terms_unverified(
     capsys: pytest.CaptureFixture[str],
 ) -> None:
     monkeypatch.setenv("DATABASE_URL", database_url)
+    monkeypatch.setattr(
+        GreenhouseConnector,
+        "terms",
+        SourceTerms(status=TermsStatus.TO_VERIFY, url=None, checked_on=None),
+    )
     with respx.mock:
         respx.get(LISTING).respond(json={"jobs": []})
         exit_code = cli.main(["ingest", "--source", "greenhouse", "--board", "bitmovin", "--dev"])
@@ -70,3 +77,22 @@ def test_ingest_allows_to_verify_terms_with_dev_and_warns_terms_unverified(
         "greenhouse",
         "to_verify",
     )
+
+
+def test_ingest_of_a_verified_source_needs_no_dev_and_logs_no_terms_warning(
+    sessions: sessionmaker[Session],
+    database_url: str,
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    monkeypatch.setenv("DATABASE_URL", database_url)
+    assert GreenhouseConnector.terms.status is TermsStatus.VERIFIED
+    with respx.mock:
+        route = respx.get(LISTING).respond(json={"jobs": []})
+        exit_code = cli.main(["ingest", "--source", "greenhouse", "--board", "bitmovin"])
+    assert exit_code == cli.EXIT_OK
+    assert route.call_count == 1
+    events = [json.loads(line) for line in capsys.readouterr().out.splitlines() if line.startswith("{")]
+    names = {event["event"] for event in events}
+    assert "crawl_finished" in names
+    assert "terms_unverified" not in names

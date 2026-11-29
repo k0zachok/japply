@@ -23,7 +23,7 @@ from jobman.connectors.base import (
     req_str,
     source_date,
 )
-from jobman.http.client import HttpClient, HttpStatusError
+from jobman.http.client import HttpClient, HttpNotFoundError
 from jobman.model.posting import JobPosting, Location, Organization
 from jobman.normalize.text import html_to_text
 from jobman.normalize.urls import canonical_url
@@ -62,11 +62,9 @@ class GreenhouseConnector:
     def list_postings(self, target: CrawlTarget, http: HttpClient) -> ListingResult:
         url = self.listing_url(target.key)
         try:
-            body = http.get_json(url, params={"content": "true"})
-        except HttpStatusError as exc:
-            if exc.status == 404:
-                raise BoardNotFoundError(f"greenhouse board {target.key!r} not found") from exc
-            raise
+            body = http.get_json(url, params={"content": "true"}, host_group=self.host_group)
+        except HttpNotFoundError as exc:
+            raise BoardNotFoundError(f"greenhouse board {target.key!r} not found") from exc
         if not isinstance(body, dict) or not isinstance(jobs := body.get("jobs"), list):
             raise UnexpectedPayloadError(f"{url}: expected an object with a 'jobs' list")
         return self._listing(target, jobs, fetched_at=datetime.now(UTC))

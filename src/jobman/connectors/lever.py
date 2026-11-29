@@ -26,7 +26,7 @@ from jobman.connectors.base import (
     req_str,
     source_date,
 )
-from jobman.http.client import HttpClient, HttpStatusError
+from jobman.http.client import HttpClient, HttpNotFoundError
 from jobman.model.enums import EmploymentType, RemotePolicy, SalaryPeriod, ValueOrigin
 from jobman.model.posting import JobPosting, Location, Organization, Salary
 from jobman.normalize.text import html_to_text
@@ -176,11 +176,9 @@ class LeverConnector:
         for base in HOSTS:
             url = f"{base}/{target.key}"
             try:
-                body = http.get_json(url, params={"mode": "json"})
-            except HttpStatusError as exc:
-                if exc.status == 404:
-                    continue
-                raise
+                body = http.get_json(url, params={"mode": "json"}, host_group=self.host_group)
+            except HttpNotFoundError:
+                continue
             if not isinstance(body, list):
                 raise UnexpectedPayloadError(f"{url}: expected a JSON list")
             return self._listing(target, body, fetched_at=datetime.now(UTC))

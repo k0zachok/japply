@@ -8,6 +8,7 @@ from jobman.config import Settings
 from jobman.connectors.base import CrawlTarget
 from jobman.connectors.registry import REGISTRY
 from jobman.http.client import HttpClient
+from jobman.http.ratelimit import RateLimiter
 from jobman.observability.logging import configure_logging
 from jobman.runtime.crawl import run_crawl
 from jobman.storage.db import make_engine, make_session_factory
@@ -33,8 +34,13 @@ def _ingest(source: str, board: str, company: str | None) -> int:
     engine = make_engine(settings.database_url)
     try:
         target = CrawlTarget(source=source, key=board, company_name=company)
+        limiter = RateLimiter(
+            rate_per_s=settings.jobman_rate_limit_per_s, burst=settings.jobman_rate_limit_burst
+        )
         with HttpClient(
-            contact_url=settings.jobman_contact_url, timeout_s=settings.jobman_http_timeout_s
+            contact_url=settings.jobman_contact_url,
+            limiter=limiter,
+            timeout_s=settings.jobman_http_timeout_s,
         ) as http:
             counters = run_crawl(make_session_factory(engine), REGISTRY[source], target, http)
     finally:

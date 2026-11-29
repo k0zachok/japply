@@ -59,6 +59,7 @@ def test_eu_board_falls_back_from_us_404(http: HttpClient) -> None:
         result = CONNECTOR.list_postings(CrawlTarget(source="lever", key="unzer", company_name="Unzer"), http)
     assert (us.call_count, eu.call_count) == (1, 1)
     assert (http.requests, http.errors) == (2, 0)  # the expected US 404 is not an error
+    assert result.params_update == {"lever_region": "eu"}
     assert result.complete is True
     assert len(result.items) == len(_postings("unzer"))
     assert {i.org_name_hint for i in result.items} == {"Unzer"}

@@ -38,7 +38,8 @@ _CURRENCY: TypeAdapter[ISO4217] = TypeAdapter(ISO4217)
 
 US_API: Final = "https://api.lever.co/v0/postings"
 EU_API: Final = "https://api.eu.lever.co/v0/postings"
-HOSTS: Final = (US_API, EU_API)
+REGIONS: Final = {"us": US_API, "eu": EU_API}
+REGION_PARAM: Final = "lever_region"
 
 WORKPLACE_TYPES: Final = {
     "onsite": RemotePolicy.ONSITE,
@@ -172,20 +173,25 @@ class LeverConnector:
     normalizer_version: ClassVar[int] = 1
 
     def list_postings(self, target: CrawlTarget, http: HttpClient) -> ListingResult:
-        """Try the US host, fall back to the EU host on 404; both 404 means the board does not exist."""
-        for base in HOSTS:
-            url = f"{base}/{target.key}"
+        """Try the stored region first (else US, then EU), each host once; both 404 means no such board.
+
+        The region that answered is returned in params_update so the next crawl starts there.
+        """
+        stored = target.params.get(REGION_PARAM)
+        order = [r for r in REGIONS if r == stored] + [r for r in REGIONS if r != stored]
+        for region in order:
+            url = f"{REGIONS[region]}/{target.key}"
             try:
                 body = http.get_json(url, params={"mode": "json"}, host_group=self.host_group)
             except HttpNotFoundError:
                 continue
             if not isinstance(body, list):
                 raise UnexpectedPayloadError(f"{url}: expected a JSON list")
-            return self._listing(target, body, fetched_at=datetime.now(UTC))
+            return self._listing(target, body, region=region, fetched_at=datetime.now(UTC))
         raise BoardNotFoundError(f"lever site {target.key!r} not found on US or EU host")
 
     def _listing(
-        self, target: CrawlTarget, postings: list[JsonValue], *, fetched_at: datetime
+        self, target: CrawlTarget, postings: list[JsonValue], *, region: str, fetched_at: datetime
     ) -> ListingResult:
         items: list[RawPosting] = []
         complete = True
@@ -205,7 +211,7 @@ class LeverConnector:
                     org_name_hint=target.org_name_hint,
                 )
             )
-        return ListingResult(items=tuple(items), complete=complete)
+        return ListingResult(items=tuple(items), complete=complete, params_update={REGION_PARAM: region})
 
     def fetch_detail(self, target: CrawlTarget, ref: PostingRef, http: HttpClient) -> RawPayload | None:
         return None  # mode=json returns every posting in full

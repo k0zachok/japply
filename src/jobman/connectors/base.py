@@ -1,5 +1,6 @@
 """Connector interface (ADR 0001, component 3) and the value objects it exchanges."""
 
+from collections.abc import Mapping
 from datetime import UTC, tzinfo
 from enum import StrEnum
 from typing import ClassVar, Protocol
@@ -41,6 +42,7 @@ class CrawlTarget(_Frozen):
     kind: TargetKind = TargetKind.BOARD
     key: str = Field(min_length=1, max_length=200)
     company_name: str | None = None
+    params: Mapping[str, str] = Field(default_factory=dict)  # stored crawl_target.params (string values)
 
     @property
     def org_name_hint(self) -> str:
@@ -67,6 +69,7 @@ class RawPosting(_Frozen):
 class ListingResult(_Frozen):
     items: tuple[RawPosting, ...]
     complete: bool  # False whenever the connector stopped early or skipped unusable items
+    params_update: Mapping[str, str] = Field(default_factory=dict)  # merged into crawl_target.params
 
 
 class ConnectorError(Exception):

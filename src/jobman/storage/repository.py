@@ -47,7 +47,8 @@ def upsert_crawl_target(
 ) -> tuple[uuid.UUID, CrawlTarget]:
     """Insert or update a crawl target keyed on (source_id, key).
 
-    Returns the row id and the stored target; a company name given earlier is kept when none is given now.
+    Returns the row id and the stored target (with the stored string params); a company name given
+    earlier is kept when none is given now.
     """
     params: dict[str, JsonValue] = {"company_name": target.company_name} if target.company_name else {}
     statement = (
@@ -69,7 +70,11 @@ def upsert_crawl_target(
     row_id, stored = session.execute(statement).one()
     stored_name = stored.get("company_name")
     stored_target = target.model_copy(
-        update={"id": row_id, "company_name": stored_name if isinstance(stored_name, str) else None}
+        update={
+            "id": row_id,
+            "company_name": stored_name if isinstance(stored_name, str) else None,
+            "params": {key: value for key, value in stored.items() if isinstance(value, str)},
+        }
     )
     return row_id, stored_target
 

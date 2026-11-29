@@ -80,6 +80,7 @@ def test_us_board_uses_one_request(http: HttpClient) -> None:
     assert result.complete is True
     assert [i.external_id for i in result.items] == ["8f1c2b3a-0000-4000-8000-000000000001"]
     assert result.items[0].org_name_hint == "Acme"
+    assert result.params_update == {"lever_region": "us"}
 
 
 def test_us_404_falls_back_to_eu(http: HttpClient, fake_sleep: FakeSleep) -> None:
@@ -88,9 +89,62 @@ def test_us_404_falls_back_to_eu(http: HttpClient, fake_sleep: FakeSleep) -> Non
         eu = respx.get(EU, params={"mode": "json"}).respond(json=[_posting()])
         result = CONNECTOR.list_postings(TARGET, http)
     assert (us.call_count, eu.call_count) == (1, 1)
-    assert http.requests == 2
+    assert (http.requests, http.errors) == (2, 0)
     assert fake_sleep.delays == []
     assert len(result.items) == 1
+    assert result.params_update == {"lever_region": "eu"}
+
+
+def _with_region(region: str) -> CrawlTarget:
+    return TARGET.model_copy(update={"params": {"lever_region": region}})
+
+
+def test_lever_stored_region_is_tried_first(http: HttpClient) -> None:
+    with respx.mock:
+        us = respx.get(US).respond(json=[])
+        eu = respx.get(EU, params={"mode": "json"}).respond(json=[_posting()])
+        result = CONNECTOR.list_postings(_with_region("eu"), http)
+    assert (us.call_count, eu.call_count) == (0, 1)
+    assert (http.requests, http.errors) == (1, 0)
+    assert result.params_update == {"lever_region": "eu"}
+
+
+def test_lever_stale_region_falls_back_once_and_updates(http: HttpClient) -> None:
+    with respx.mock:
+        eu = respx.get(EU).respond(404)
+        us = respx.get(US).respond(json=[_posting()])
+        result = CONNECTOR.list_postings(_with_region("eu"), http)
+    assert (eu.call_count, us.call_count) == (1, 1)
+    assert (http.requests, http.errors) == (2, 0)
+    assert result.params_update == {"lever_region": "us"}
+
+
+def test_lever_without_stored_region_resolves_it(http: HttpClient) -> None:
+    with respx.mock:
+        respx.get(US).respond(404)
+        respx.get(EU).respond(json=[])
+        result = CONNECTOR.list_postings(TARGET, http)
+    assert TARGET.params == {}
+    assert result.params_update == {"lever_region": "eu"}
+
+
+def test_lever_unknown_stored_region_is_ignored(http: HttpClient) -> None:
+    with respx.mock:
+        us = respx.get(US).respond(json=[])
+        eu = respx.get(EU).respond(json=[])
+        result = CONNECTOR.list_postings(_with_region("apac"), http)
+    assert (us.call_count, eu.call_count) == (1, 0)
+    assert result.params_update == {"lever_region": "us"}
+
+
+def test_lever_404_on_both_hosts_with_stored_region_is_not_found(http: HttpClient) -> None:
+    with respx.mock:
+        eu = respx.get(EU).respond(404)
+        us = respx.get(US).respond(404)
+        with pytest.raises(BoardNotFoundError):
+            CONNECTOR.list_postings(_with_region("eu"), http)
+    assert (eu.call_count, us.call_count) == (1, 1)
+    assert (http.requests, http.errors) == (2, 0)
 
 
 def test_404_on_both_hosts_is_not_found(http: HttpClient) -> None:

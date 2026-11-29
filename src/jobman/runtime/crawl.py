@@ -177,6 +177,8 @@ def _store_listing(
         _finish(session, run_id, counters, finished_at)
         target_row = session.get_one(CrawlTargetRow, target_id)
         target_row.last_success_at = finished_at
+        if listing.params_update:
+            target_row.params = {**target_row.params, **listing.params_update}
         if listing.complete:
             target_row.last_complete_at = finished_at
 

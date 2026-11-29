@@ -1,0 +1,333 @@
+{
+  "jobs": [
+    {
+      "absolute_url": "https://bitmovin.com/careers/8916614002?gh_jid=8916614002",
+      "data_compliance": [
+        {
+          "type": "gdpr",
+          "requires_consent": false,
+          "requires_processing_consent": false,
+          "requires_retention_consent": false,
+          "retention_period": null,
+          "demographic_data_consent_applies": false
+        }
+      ],
+      "education": "education_optional",
+      "internal_job_id": 6572649002,
+      "location": {
+        "name": "Vienna; Klagenfurt; Berlin"
+      },
+      "metadata": null,
+      "id": 8916614002,
+      "updated_at": "2026-11-10T16:06:08-05:00",
+      "requisition_id": null,
+      "title": "AI Intern - Product, Business & Marketing - Summer 2027 (AI & Beyond Incubator)",
+      "company_name": "Bitmovin",
+      "first_published": "2026-10-26T08:29:14-04:00",
+      "language": "en",
+      "application_deadline": null,
+      "content": "&lt;p&gt;🚀 &lt;strong&gt;AI &amp;amp; Beyond Incubator - Summer Internship (10 Weeks)&lt;/strong&gt;&lt;/p&gt;\n&lt;p&gt;&lt;strong&gt;Start: Monday 28th June, 2027&lt;/strong&gt;&lt;/p&gt;\n&lt;p&gt;Join Bitmovin’s AI &amp;amp; Beyond Internship Incubator! We are a global leader in video streaming tech, and we’re looking for tech-savvy, entrepreneurial students ready to dive into AI-driven projects that are revolutionizing the industry.&lt;/p&gt;\n&lt;p&gt;&lt;strong&gt;Why You Should Apply:&lt;/strong&gt;&lt;/p&gt;\n&lt;ul&gt;\n&lt;li&gt;&lt;strong&gt;Impact: &lt;/strong&gt;Explore groundbreaking AI-powered initiatives that redefine not just video streaming, but technology in various fields, fostering innovation - the sky is the limit.&lt;br&gt;&lt;br&gt;&lt;/li&gt;\n&lt;li&gt;&lt;strong&gt;Mentorship &amp;amp; Growth:&lt;/strong&gt; Get hands-on experience, guidance from top experts, and learn skills that will set you apart.&lt;br&gt;&lt;br&gt;&lt;/li&gt;\n&lt;li&gt;&lt;strong&gt;Career Opportunities:&lt;/strong&gt; Your work could be included in our products, showcased at major events, or even turned into independent innovations!&lt;br&gt;&lt;br&gt;&lt;/li&gt;\n&lt;li&gt;&lt;strong&gt;What to expect:&lt;/strong&gt; regular talks from industry leaders, pizza nights, foosball, and demo days with your fellow interns.&lt;/li&gt;\n&lt;/ul&gt;\n&lt;p&gt;&lt;strong&gt;What You’ll Do:&lt;/strong&gt;&lt;/p&gt;\n&lt;p&gt;We have a diverse array of projects in mind, yet we are equally eager to hear your ideas. If you&#39;re passionate about a particular project or have a concept in mind, we welcome your input and creativity. Let&#39;s collaborate to bring your ideas to life!&lt;/p&gt;\n&lt;ul&gt;\n&lt;li&gt;Engage in diverse AI-driven projects or pitch and develop your own innovative ideas within small, agile teams.&lt;/li&gt;\n&lt;li&gt;Successful projects will be presented at major trade shows in the USA and Europe, with opportunities for integration into our products or spinning them out as independent ventures.&lt;/li&gt;\n&lt;/ul&gt;\n&lt;p&gt;&lt;/p&gt;\n&lt;p&gt;&lt;strong&gt;How to Apply:&lt;/strong&gt;&lt;/p&gt;\n&lt;p&gt;Via our careers page, submit your CV and your transcript of records (current overview of your university grades).&lt;/p&gt;\n&lt;p&gt;&lt;strong&gt;Optional:&lt;/strong&gt; Want to stand out? Add a short video (2–3 minutes) telling us:&lt;/p&gt;\n&lt;ol&gt;\n&lt;li&gt;Your goals for this internship.&lt;/li&gt;\n&lt;li&gt;A time you hacked a system (non-computer) to your advantage.&lt;/li&gt;\n&lt;li&gt;The AI or video project you’d love to work on and why.&lt;/li&gt;\n&lt;/ol&gt;\n&lt;p&gt;No video? No problem. Your application will be considered just the same. If you do record one, be real and show your passion!&lt;/p&gt;\n&lt;p&gt;&lt;strong&gt;Application deadline:&lt;/strong&gt; 31 December 2026. We review applications on a rolling basis, so we encourage you to apply early.&lt;/p&gt;\n&lt;p&gt;We recommend a minimum of two months to ensure a truly rewarding learning experience.&lt;br&gt;&lt;br&gt;&lt;/p&gt;\n&lt;p&gt;&lt;strong&gt;Ready to make an impact?&lt;/strong&gt; Apply now!&lt;/p&gt;\n&lt;p&gt;&lt;strong&gt;Life at Bitmovin&lt;/strong&gt;&lt;/p&gt;\n&lt;p&gt;&lt;em&gt;Find out more about us on our&lt;a href=&quot;https://bitmovin.com/careers/&quot;&gt; Careers Page&lt;/a&gt;&lt;br&gt;&lt;/em&gt;&lt;em&gt;See what fellow Bitmovers are saying on&lt;a href=&quot;https://www.linkedin.com/company/bitmovin/life/7f143265-8cc2-4ae8-93f4-dc88cf00d0d4/?viewAsMember=true&quot;&gt; LinkedIn&lt;/a&gt;&lt;br&gt;&lt;/em&gt;&lt;em&gt;Check the employee reviews on&lt;a href=&quot;https://www.glassdoor.co.uk/Reviews/Bitmovin-Reviews-E1400248.htm&quot;&gt; Glassdoor&lt;/a&gt;&lt;/em&gt;&lt;/p&gt;\n&lt;p&gt;&amp;nbsp;&lt;/p&gt;",
+      "departments": [
+        {
+          "id": 4004257002,
+          "name": "Engineering",
+          "child_ids": [],
+          "parent_id": null
+        }
+      ],
+      "offices": [
+        {
+          "id": 4001339002,
+          "name": "Berlin",
+          "location": "Berlin, Germany",
+          "child_ids": [],
+          "parent_id": null
+        },
+        {
+          "id": 4001336002,
+          "name": "Klagenfurt",
+          "location": "Klagenfurt am Wörthersee, Kärnten, Austria",
+          "child_ids": [],
+          "parent_id": null
+        },
+        {
+          "id": 4001337002,
+          "name": "Vienna",
+          "location": "Wien, Austria",
+          "child_ids": [],
+          "parent_id": null
+        }
+      ],
+      "ai_disclaimer": null,
+      "include_ai_disclaimer": null,
+      "ai_opt_out_request_url": null
+    },
+    {
+      "absolute_url": "https://bitmovin.com/careers/8729522002?gh_jid=8729522002",
+      "data_compliance": [
+        {
+          "type": "gdpr",
+          "requires_consent": false,
+          "requires_processing_consent": false,
+          "requires_retention_consent": false,
+          "retention_period": null,
+          "demographic_data_consent_applies": false
+        }
+      ],
+      "internal_job_id": 6490127002,
+      "location": {
+        "name": "Middle East"
+      },
+      "metadata": null,
+      "id": 8729522002,
+      "updated_at": "2026-08-27T10:46:52-04:00",
+      "requisition_id": null,
+      "title": "Customer Technical Account Manager – OTT Cloud Streaming",
+      "company_name": "Bitmovin",
+      "first_published": "2026-08-27T10:46:52-04:00",
+      "language": "en",
+      "application_deadline": null,
+      "content": "&lt;p&gt;&lt;strong&gt;Core skills:&lt;/strong&gt; technical account management, OTT streaming architecture, cloud infrastructure, customer success, revenue expansion, stakeholder engagement, API integrations, media workflow optimization.&lt;/p&gt;\n&lt;p&gt;&lt;strong&gt;Bitmovin&lt;/strong&gt; is a global Series-C SaaS scale-up that provides award-winning video streaming technology to world-renowned brands and managed service providers. Our solution suite consists of Live and VOD Encoding, a Multi-Platform Player, and Analytics platform; enabling content owners to redefine the viewer experience through API-based workflow optimization, fast turnaround, and scalability.&lt;/p&gt;\n&lt;p&gt;“We are constantly seeking out forward thinking individuals who want to shape the future of video... come and work with us!” — Stefan Lederer, CEO&lt;/p&gt;\n&lt;p&gt;At Bitmovin we value cognitive diversity and the huge part this plays in not only creating a global culture second to none, but in how this underpins our ability to create truly representative, Emmy award-winning products. Diversity in all its forms is encouraged and celebrated; everyone has a role to play in helping us shape the future of video.&lt;/p&gt;\n&lt;p&gt;&lt;strong&gt;Why us?&lt;/strong&gt;&lt;/p&gt;\n&lt;p&gt;&lt;strong&gt;Bitmovin&lt;/strong&gt; is looking for a Customer Technical Account Manager to become the trusted technical advisor to leading Media &amp;amp; Entertainment OTT customers across the Middle East region, operating within Bitmovin&#39;s global GTM and partner framework to execute regional initiatives aligned to overall revenue objectives.&lt;/p&gt;\n&lt;p&gt;This is an opportunity that offers:&lt;/p&gt;\n&lt;ul&gt;\n&lt;li&gt;Customer Ownership: Act as the primary commercial and technical point of contact for strategic OTT customers in the Middle East.&lt;/li&gt;\n&lt;li&gt;Technical Depth: Work hands-on with technical stakeholders advising on OTT workflows, solution options, and product integration.&lt;/li&gt;\n&lt;li&gt;Commercial Impact: Drive product adoption resulting in upsell, cross-sell, expansion, and new customer opportunities.&lt;/li&gt;\n&lt;li&gt;Regional Influence: Collaborate with global and local partners to maximize customer value and market growth, supported by our global solutions engineering and product teams.&lt;/li&gt;\n&lt;/ul&gt;\n&lt;p&gt;&amp;nbsp;&lt;/p&gt;\n&lt;h3&gt;&lt;strong&gt;What you’ll do:&lt;/strong&gt;&lt;/h3&gt;\n&lt;p&gt;You will make an impact that matters by:&lt;/p&gt;\n&lt;ul&gt;\n&lt;li&gt;Serving as the primary technical advisor and internal Bitmovin advocate for assigned Media &amp;amp; Entertainment OTT customers in the Middle East and key regional accounts.&lt;/li&gt;\n&lt;li&gt;Engaging stakeholders from engineers to C-level executives — diving deep into APIs and integrations while clearly articulating business impact and ROI.&lt;/li&gt;\n&lt;li&gt;Driving product adoption and successful onboarding of cloud streaming services.&lt;/li&gt;\n&lt;li&gt;Identifying and executing upsell, cross-sell, and expansion opportunities to grow existing customer revenue.&lt;/li&gt;\n&lt;li&gt;Identifying and pursuing new logo opportunities within similar Media &amp;amp; Entertainment accounts.&lt;/li&gt;\n&lt;li&gt;Leading or supporting integration projects, ensuring smooth implementation aligned with customer workflows.&lt;/li&gt;\n&lt;li&gt;Troubleshooting streaming workflows, encoding pipelines, and delivery performance issues.&lt;/li&gt;\n&lt;li&gt;Providing best-practice guidance on OTT architectures including live streaming, VOD, CDN integration, DRM, analytics, and API-based automation.&lt;/li&gt;\n&lt;li&gt;Collaborating with Product, Support, and Global Partner teams to resolve issues and unlock additional customer value.&lt;/li&gt;\n&lt;li&gt;Working with global and local partners to maximize customer success and regional growth opportunities.&lt;/li&gt;\n&lt;li&gt;Monitoring customer health metrics and proactively mitigating risks to retention and revenue growth.&lt;/li&gt;\n&lt;li&gt;Advocating customer needs internally, influencing product roadmap and feature prioritization.&lt;/li&gt;\n&lt;/ul&gt;\n&lt;p&gt;&amp;nbsp;&lt;/p&gt;\n&lt;p&gt;&lt;strong&gt;What is it like to be a part of this team?&lt;/strong&gt;&lt;/p&gt;\n&lt;p&gt;You&#39;ll sit at the intersection of technology, business value, and revenue growth — working alongside global solutions engineering, product, and partner teams while owning your regional book of business directly. It&#39;s a role for someone who is naturally curious, comfortable moving between deep technical conversations and commercial ones, and motivated to combine technical engagement with regional influence.&lt;strong&gt;&amp;nbsp;&lt;/strong&gt;&lt;/p&gt;\n&lt;h3&gt;&lt;strong&gt;What can you bring&lt;/strong&gt;&lt;/h3&gt;\n&lt;p&gt;Must-Have Experience:&lt;/p&gt;\n&lt;p&gt;&lt;strong&gt;&amp;nbsp;&lt;/strong&gt;&lt;/p&gt;\n&lt;ul&gt;\n&lt;li&gt;Experience in technical account management, customer success, solutions engineering, or similar customer-facing technical roles.&lt;/li&gt;\n&lt;li&gt;Experience within OTT, cloud streaming, or media delivery platforms (live, VOD, SaaS) in the Media &amp;amp; Entertainment sector.&lt;/li&gt;\n&lt;li&gt;Hands-on experience with cloud infrastructure (AWS, GCP, Azure) and streaming technologies.&lt;/li&gt;\n&lt;li&gt;Strong understanding of streaming protocols (HLS, DASH, CMAF), DRM, CDN architectures, and video analytics.&lt;/li&gt;\n&lt;li&gt;Experience with APIs, integrations, and supporting customer implementation projects.&lt;/li&gt;\n&lt;li&gt;Proven ability to collaborate cross-functionally with Product, Support, and Global Partner teams to resolve technical challenges.&lt;/li&gt;\n&lt;li&gt;Experience identifying and working with local partners to drive regional growth.&lt;/li&gt;\n&lt;li&gt;Strong communication skills, with the ability to translate complex technical concepts into clear business value for executive audiences, and confidence engaging both engineering teams and C-level stakeholders.&lt;/li&gt;\n&lt;li&gt;Fluency in English. A degree in Computer Science, Engineering, or a related technical field is a plus but not required — equivalent hands-on experience is equally valued.&lt;/li&gt;\n&lt;/ul&gt;\n&lt;p&gt;&lt;strong&gt;&amp;nbsp;&lt;/strong&gt;&lt;/p&gt;\n&lt;p&gt;Nice-to-Have:&lt;/p&gt;\n&lt;ul&gt;\n&lt;li&gt;Arabic language skills, for engaging regional stakeholders.&lt;/li&gt;\n&lt;li&gt;Experience working with video processing, content delivery, and video streaming platforms.&lt;/li&gt;\n&lt;li&gt;Familiarity with video playback QoE / QoS analytics such as Conviva, Mux, Youbora, or similar solutions.&lt;/li&gt;\n&lt;li&gt;Scripting or automation skills (Python, Bash).&lt;/li&gt;\n&lt;li&gt;Knowledge of Agile methodologies and SaaS customer success practices.&lt;/li&gt;\n&lt;li&gt;Current AWS, Google Cloud, Microsoft Azure, or Oracle Cloud &quot;Professional&quot; cloud certification (Solutions Architect, Cloud Architect, Cloud Developer, etc.), or &quot;Associate&quot; level certification with the ability to earn a &quot;Professional&quot; certification within 6 months.&lt;/li&gt;\n&lt;/ul&gt;\n&lt;p&gt;You don’t have experience with all the points above? Don’t worry, we will support you with learning, training, and coaching on the job.&lt;/p&gt;\n&lt;p&gt;&lt;strong&gt;Life at Bitmovin&lt;/strong&gt;&lt;strong&gt;&lt;br&gt;&lt;/strong&gt;Find out more about us on our&lt;a href=&quot;https://bitmovin.com/careers/&quot;&gt; Careers Page&lt;br&gt;&lt;/a&gt;See what fellow Bitmovers are saying on&lt;a href=&quot;https://www.linkedin.com/company/bitmovin/life/7f143265-8cc2-4ae8-93f4-dc88cf00d0d4/?viewAsMember=true&quot;&gt; LinkedIn&lt;br&gt;&lt;/a&gt;Check the employee reviews on&lt;a href=&quot;https://www.glassdoor.co.uk/Reviews/Bitmovin-Reviews-E1400248.htm&quot;&gt; Glassdoor&lt;/a&gt;&lt;/p&gt;\n&lt;p&gt;&amp;nbsp;&lt;/p&gt;",
+      "departments": [
+        {
+          "id": 4003163002,
+          "name": "Solutions",
+          "child_ids": [],
+          "parent_id": null
+        }
+      ],
+      "offices": [
+        {
+          "id": 4003522002,
+          "name": "Remote",
+          "location": null,
+          "child_ids": [],
+          "parent_id": null
+        }
+      ],
+      "ai_disclaimer": null,
+      "include_ai_disclaimer": null,
+      "ai_opt_out_request_url": null
+    },
+    {
+      "absolute_url": "https://bitmovin.com/careers/8640623002?gh_jid=8640623002",
+      "data_compliance": [
+        {
+          "type": "gdpr",
+          "requires_consent": false,
+          "requires_processing_consent": false,
+          "requires_retention_consent": false,
+          "retention_period": null,
+          "demographic_data_consent_applies": false
+        }
+      ],
+      "internal_job_id": 6450993002,
+      "location": {
+        "name": "US - Remote"
+      },
+      "metadata": null,
+      "id": 8640623002,
+      "updated_at": "2026-08-13T03:30:24-04:00",
+      "requisition_id": "360",
+      "title": "Forward Deployed Engineer",
+      "company_name": "Bitmovin",
+      "first_published": "2026-07-20T11:38:40-04:00",
+      "language": "en",
+      "application_deadline": null,
+      "content": "&lt;p&gt;&lt;strong&gt;Location: &lt;/strong&gt;Remote, United States (East Coast or Denver preferred)&lt;br&gt;&lt;strong&gt;Tech Stack: &lt;/strong&gt;C++/Java, Docker, Kubernetes, AWS, GCP, Azure&lt;br&gt;&lt;strong&gt;Team Size:&lt;/strong&gt; 10 Engineers (EU-based)&lt;br&gt;&lt;strong&gt;Travel:&lt;/strong&gt; up to 25%&lt;/p&gt;\n&lt;p&gt;&lt;strong&gt;Bitmovin &lt;/strong&gt;is a global Series-C SaaS scale-up that provides award-winning video streaming technology to world-renowned brands and managed service providers. Our solution suite consists of Live and VOD Encoding, a Multi-Platform Player, and Analytics platform; enabling content owners to redefine the viewer experience through API-based workflow optimization, fast turnaround, and scalability.&amp;nbsp;&lt;/p&gt;\n&lt;p&gt;We have seen great success and created great momentum in the market. This is down to our products, ecosystem, but ultimately our people who love video streaming.&lt;/p&gt;\n&lt;p&gt;&lt;em&gt;“We are constantly seeking out forward thinking individuals who want to shape the future of video… come and work with us!”&lt;/em&gt;&lt;/p&gt;\n&lt;p&gt;Stefan Lederer, CEO&lt;/p&gt;\n&lt;p&gt;At &lt;strong&gt;Bitmovin &lt;/strong&gt;we value cognitive diversity and the huge part this plays in not only creating a global culture second to none, but in how this underpins our ability to create truly representative, Emmy award winning products. Diversity in all its forms is encouraged and celebrated at Bitmovin; everyone has a role to play in helping us shape the future of video.&lt;/p&gt;\n&lt;h3&gt;&lt;strong&gt;&amp;nbsp;&lt;/strong&gt;&lt;/h3&gt;\n&lt;h3&gt;&lt;strong&gt;Why will your impact matter?&amp;nbsp;&lt;/strong&gt;&lt;/h3&gt;\n&lt;p&gt;At &lt;strong&gt;Bitmovin&lt;/strong&gt;, we’re redefining how the world streams video. Our Emmy award-winning technology powers video for household names like Red Bull Media House, RTL, and Technicolor — and we’re just getting started.&lt;/p&gt;\n&lt;p&gt;This is the first Forward Deployed Engineer at Bitmovin — a greenfield role where you&#39;ll define the playbook, not inherit one.&lt;/p&gt;\n&lt;p&gt;You&#39;ll sit inside our Encoding engineering team, shipping production code in its sprints, while being the technical face of Bitmovin for our marquee US media and streaming customers. When Europe is offline, you&#39;re the one keeping US enterprise accounts moving: triaging encoding issues, driving incidents to resolution or a clean handover, and turning what you learn in the field into better product.&lt;/p&gt;\n&lt;p&gt;&amp;nbsp;&lt;/p&gt;\n&lt;p&gt;It&#39;s real engineering plus real customer ownership. The kind of hybrid profile that&#39;s hard to find and builds toward Staff Engineer, Solutions Architecture leadership, or founding-engineer-style roles.&lt;/p&gt;\n&lt;p&gt;&lt;strong&gt;&amp;nbsp;&lt;/strong&gt;&lt;/p&gt;\n&lt;h3&gt;&lt;strong&gt;What you’ll do:&lt;/strong&gt;&lt;/h3&gt;\n&lt;ul&gt;\n&lt;li&gt;Contribute production code (Java/Kotlin, C++ encoding stack) as an embedded member of the Encoding team&#39;s sprints&lt;/li&gt;\n&lt;li&gt;Own our US enterprise accounts technically: cover the timezone gap, triage and troubleshoot encoding issues during EU off-hours, and drive incidents to resolution or a safe handover&lt;/li&gt;\n&lt;li&gt;Travel to customer sites to support integrations, run workshops, and handle escalations in person&lt;/li&gt;\n&lt;li&gt;Feed field learnings back into sprint planning and the product roadmap&lt;/li&gt;\n&lt;li&gt;Make sound escalate-vs-resolve calls autonomously, and keep the EU team looped in through clear async communication&lt;/li&gt;\n&lt;/ul&gt;\n&lt;p&gt;&lt;strong&gt;What success looks like (6–12 months):&lt;/strong&gt;&amp;nbsp;&lt;/p&gt;\n&lt;ul&gt;\n&lt;li&gt;You&#39;ve become the trusted US technical point of contact for our marquee media and streaming accounts. Those customers escalate to you by name and response times during EU off-hours have visibly improved.&lt;/li&gt;\n&lt;li&gt;You&#39;re shipping production code in the Encoding team&#39;s sprints, not just triaging. You&#39;ve closed real issues in the core encoding stack (Java/Kotlin, C++), not just filed them.&lt;/li&gt;\n&lt;li&gt;You&#39;ve defined the Forward Deployed playbook from scratch: how issues get triaged, when to resolve vs. escalate, how handovers to the EU team happen cleanly. It&#39;s written down and repeatable, not living in your head.&lt;/li&gt;\n&lt;li&gt;You&#39;ve run at least one on-site customer integration or workshop end to end, and the customer came away more self-sufficient.&lt;/li&gt;\n&lt;li&gt;Field learnings from your accounts have shaped sprint planning or the roadmap at least once, with a concrete example the team can point to.&lt;/li&gt;\n&lt;li&gt;Churn risk on your accounts is down and measurably so, with faster resolution and fewer issues aging overnight.&lt;/li&gt;\n&lt;li&gt;The EU team trusts you to own US hours solo. Your async updates are clear enough that Europe picks up where you left off without friction.&lt;/li&gt;\n&lt;li&gt;You&#39;ve built a clear picture of how customers actually use our product day to day, and turned it into documentation the product and engineering teams actually rely on.&lt;/li&gt;\n&lt;/ul&gt;\n&lt;p&gt;&amp;nbsp;&lt;/p&gt;\n&lt;h3&gt;&lt;strong&gt;What can you bring&lt;/strong&gt;&lt;/h3&gt;\n&lt;p&gt;Must-Have Experience:&lt;/p&gt;\n&lt;ul&gt;\n&lt;li&gt;5+ years of software engineering experience at a senior level, strong in Java or C++, able to contribute production code in the encoding team&#39;s sprints&lt;/li&gt;\n&lt;li&gt;2+ years in a customer-facing technical role (solutions architecture, professional services, forward deployed, or named-account support)&lt;/li&gt;\n&lt;li&gt;Cloud experience (AWS and/or GCP), Docker, and hands-on experience running and debugging scalable distributed services&lt;/li&gt;\n&lt;li&gt;Strong troubleshooting on live customer systems: log analysis, error diagnosis, network traces, reproducing issues from limited information&lt;/li&gt;\n&lt;li&gt;Open to AI-assisted development workflows and comfortable using AI tools like Claude Code&lt;/li&gt;\n&lt;li&gt;Excellent written and verbal English, with a track record of communicating credibly with enterprise engineering teams&lt;/li&gt;\n&lt;li&gt;High autonomy: comfortable owning issues end-to-end during US hours while the EU team is offline, with sound judgment on when to escalate vs. resolve&lt;/li&gt;\n&lt;li&gt;Experience being responsible for maintaining production systems, preferably experienced with on-call, incident management, or 24/7 operations&lt;/li&gt;\n&lt;li&gt;Based on the US East Coast or in Denver, and willing to travel to customer sites regularly&lt;/li&gt;\n&lt;li&gt;You must already have the right to work in the United States.&lt;strong&gt;&amp;nbsp;&lt;/strong&gt;&lt;/li&gt;\n&lt;/ul&gt;\n&lt;p&gt;Nice-to-Have:&lt;/p&gt;\n&lt;ul&gt;\n&lt;li&gt;Video streaming domain knowledge: codecs (H.264/HEVC, ideally AV1), container formats, HLS/DASH, OTT encoding workflows&lt;/li&gt;\n&lt;li&gt;Prior forward-deployed, solutions architect, or professional services experience at a SaaS or media-tech vendor&lt;/li&gt;\n&lt;li&gt;Experience with Bitmovin or competing encoding platforms (AWS MediaConvert/Elemental, Harmonic, MediaKind)&lt;/li&gt;\n&lt;/ul&gt;\n&lt;p&gt;You don’t have experience with all the points above? Don’t worry, we will support you with learning, training, and coaching on the job.&lt;/p&gt;\n&lt;p&gt;&lt;strong&gt;&amp;nbsp;&lt;/strong&gt;&lt;/p&gt;\n&lt;h3&gt;&lt;strong&gt;Why do this at Bitmovin&lt;/strong&gt;&lt;/h3&gt;\n&lt;p&gt;There is a lot on offer here:&lt;/p&gt;\n&lt;ul&gt;\n&lt;li&gt;View the benefits on our &lt;a href=&quot;https://bitmovin.com/careers/&quot;&gt;Careers Page&lt;/a&gt;&lt;/li&gt;\n&lt;li&gt;Get to know our outstanding culture showcased on &lt;a href=&quot;https://www.linkedin.com/company/bitmovin/life/7f143265-8cc2-4ae8-93f4-dc88cf00d0d4/?viewAsMember=true&quot;&gt;LinkedIn&lt;/a&gt;&lt;/li&gt;\n&lt;li&gt;Check the employee reviews on &lt;a href=&quot;https://www.glassdoor.co.uk/Reviews/Bitmovin-Reviews-E1400248.htm&quot;&gt;Glassdoor&lt;/a&gt;&lt;/li&gt;\n&lt;/ul&gt;\n&lt;p&gt;Apply for the role, and let’s get talking!&lt;/p&gt;",
+      "departments": [
+        {
+          "id": 4003158002,
+          "name": "Encoding",
+          "child_ids": [],
+          "parent_id": null
+        }
+      ],
+      "offices": [
+        {
+          "id": 4003544002,
+          "name": "Denver",
+          "location": "Denver, Colorado, United States",
+          "child_ids": [],
+          "parent_id": null
+        },
+        {
+          "id": 4035537002,
+          "name": "Remote - US",
+          "location": null,
+          "child_ids": [],
+          "parent_id": null
+        }
+      ],
+      "ai_disclaimer": null,
+      "include_ai_disclaimer": null,
+      "ai_opt_out_request_url": null
+    },
+    {
+      "absolute_url": "https://bitmovin.com/careers/8842473002?gh_jid=8842473002",
+      "data_compliance": [
+        {
+          "type": "gdpr",
+          "requires_consent": false,
+          "requires_processing_consent": false,
+          "requires_retention_consent": false,
+          "retention_period": null,
+          "demographic_data_consent_applies": false
+        }
+      ],
+      "internal_job_id": 6540073002,
+      "location": {
+        "name": "Vienna; Klagenfurt"
+      },
+      "metadata": null,
+      "id": 8842473002,
+      "updated_at": "2026-11-20T12:54:28-05:00",
+      "requisition_id": null,
+      "title": "Personal Assistant to the CEO(s)",
+      "company_name": "Bitmovin",
+      "first_published": "2026-09-24T11:00:53-04:00",
+      "language": "en",
+      "application_deadline": null,
+      "content": "&lt;p&gt;&lt;span style=&quot;font-size: 10pt;&quot;&gt;&lt;strong&gt;Core skills: &lt;/strong&gt;&lt;em&gt;Calendar Mastery, Stakeholder Relations, Trusted Discretion, Sharp Prioritisation, C-Level Partnership&amp;nbsp;&lt;/em&gt;&lt;/span&gt;&lt;/p&gt;\n&lt;p&gt;&lt;span style=&quot;font-size: 14pt;&quot;&gt;&lt;strong&gt;About Bitmovin&lt;/strong&gt;&lt;/span&gt;&lt;br&gt;&lt;br&gt;&lt;span style=&quot;font-size: 10pt;&quot;&gt;Bitmovin is a global Series-C SaaS scale-up that provides award-winning video streaming technology to world-renowned brands including Discovery+, BBC, Red Bull Media House, Hulu, fuboTV, and The New York Times, to name just a few. If you&#39;ve streamed top-tier video, you&#39;ve probably enjoyed our tech behind the scenes!&lt;/span&gt;&lt;/p&gt;\n&lt;p&gt;&lt;span style=&quot;font-size: 10pt;&quot;&gt;Our solution suite consists of a Video Encoder, Player, and Analytics platform, enabling content owners to redefine the viewer experience through API-based workflow optimisation, fast turnaround, and scalability. Innovations include the first commercial HTML5 MPEG-DASH.&lt;/span&gt;&lt;/p&gt;\n&lt;p&gt;&lt;span style=&quot;font-size: 10pt;&quot;&gt;&lt;em&gt;“We are constantly seeking out forward-thinking individuals who want to shape the future of video… come and join us!”&lt;/em&gt;&lt;strong&gt; &lt;/strong&gt;&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;font-size: 10pt;&quot;&gt;&lt;strong&gt;Stefan Lederer, Co-CEO&lt;/strong&gt;&lt;/span&gt;&lt;/p&gt;\n&lt;p&gt;&lt;span style=&quot;font-size: 10pt;&quot;&gt;At Bitmovin, we value cognitive diversity and the huge part this plays in not only creating a global culture second to none, but in how this underpins our ability to create truly representative, Emmy Award-winning products. Diversity in all its forms is encouraged and celebrated at Bitmovin; everyone has a role to play in helping us shape the future of video.&lt;/span&gt;&lt;/p&gt;\n&lt;p&gt;&lt;span style=&quot;font-size: 14pt;&quot;&gt;&lt;strong&gt;About the Role&lt;/strong&gt;&lt;/span&gt;&lt;/p&gt;\n&lt;p&gt;&lt;span style=&quot;font-size: 10pt;&quot;&gt;At Bitmovin, we move fast - and this role sits right at the center of how that happens. We&#39;re looking for an experienced Personal Assistant who anticipates needs, brings order to complexity, and keeps leadership aligned and moving in sync.&lt;/span&gt;&lt;/p&gt;\n&lt;p&gt;&lt;span style=&quot;font-size: 10pt;&quot;&gt;You&#39;ll be right at the pulse of the company, trusted with sensitive information, coordinating across stakeholders, and shaping how leadership spends its time. If you thrive on high organisation, vault-level discretion, and making magic happen behind the scenes, this role is for you.&lt;/span&gt;&lt;/p&gt;\n&lt;p&gt;&lt;span style=&quot;font-size: 14pt;&quot;&gt;&lt;strong&gt;What’s in it for you:&lt;/strong&gt;&lt;/span&gt;&lt;/p&gt;\n&lt;ul&gt;\n&lt;li&gt;&lt;span style=&quot;font-size: 10pt;&quot;&gt;Serve as the true right-hand person to both Co-CEOs, with direct exposure to top-level executive decisions&lt;/span&gt;&lt;/li&gt;\n&lt;li&gt;&lt;span style=&quot;font-size: 10pt;&quot;&gt;Proactively take administrative and operational weight off the CEOs&#39; plates so they can focus on high-impact priorities&lt;/span&gt;&lt;/li&gt;\n&lt;li&gt;&lt;span style=&quot;font-size: 10pt;&quot;&gt;If you are laser-focused on what you want to achieve and have a clear vision, Bitmovin&#39;s journey and scale can take you there&lt;/span&gt;&lt;/li&gt;\n&lt;li&gt;&lt;span style=&quot;font-size: 10pt;&quot;&gt;Real influence—shaping how executive leadership spends its time, not just managing logistics&lt;/span&gt;&lt;/li&gt;\n&lt;li&gt;&lt;span style=&quot;font-size: 10pt;&quot;&gt;Be part of Bitmovin&#39;s international growth story, working across an energetic global team&lt;/span&gt;&lt;/li&gt;\n&lt;/ul&gt;\n&lt;p&gt;&lt;span style=&quot;font-size: 14pt;&quot;&gt;&lt;strong&gt;What you&#39;ll do:&lt;/strong&gt;&lt;/span&gt;&lt;/p&gt;\n&lt;ul&gt;\n&lt;li&gt;&lt;span style=&quot;font-size: 10pt;&quot;&gt;Manage complex calendars and international travel for executive leadership&lt;/span&gt;&lt;/li&gt;\n&lt;li&gt;&lt;span style=&quot;font-size: 10pt;&quot;&gt;Coordinate smoothly with external stakeholders and key partners on their behalf&lt;/span&gt;&lt;/li&gt;\n&lt;li&gt;&lt;span style=&quot;font-size: 10pt;&quot;&gt;Prepare sharp briefing materials and support meeting kick-offs&lt;/span&gt;&lt;/li&gt;\n&lt;li&gt;&lt;span style=&quot;font-size: 10pt;&quot;&gt;Act as a trusted gatekeeper, filtering and prioritising inbound requests&lt;/span&gt;&lt;/li&gt;\n&lt;li&gt;&lt;span style=&quot;font-size: 10pt;&quot;&gt;Tackle dynamic project work and ad-hoc initiatives across business areas&lt;/span&gt;&lt;/li&gt;\n&lt;li&gt;&lt;span style=&quot;font-size: 10pt;&quot;&gt;Handle confidentiality-sensitive tasks with complete discretion&lt;/span&gt;&lt;/li&gt;\n&lt;li&gt;&lt;span style=&quot;font-size: 10pt;&quot;&gt;Anticipate needs and proactively handle day-to-day requests to keep the executives&#39; time free for priorities&lt;/span&gt;&lt;/li&gt;\n&lt;li&gt;&lt;span style=&quot;font-size: 10pt;&quot;&gt;Manage ad hoc personal and professional tasks with discretion and attention to detail&lt;/span&gt;&lt;/li&gt;\n&lt;/ul&gt;\n&lt;p&gt;&lt;span style=&quot;font-size: 14pt;&quot;&gt;&lt;strong&gt;What can you bring:&lt;/strong&gt;&lt;/span&gt;&lt;/p&gt;\n&lt;ul&gt;\n&lt;li&gt;&lt;span style=&quot;font-size: 10pt;&quot;&gt;5+ years of experience as a Personal Assistant, ideally supporting C-level or founder-level executives&lt;/span&gt;&lt;/li&gt;\n&lt;li&gt;&lt;span style=&quot;font-size: 10pt;&quot;&gt;Ability to coordinate complex, shifting schedules and manage competing priorities under time pressure&lt;/span&gt;&lt;/li&gt;\n&lt;li&gt;&lt;span style=&quot;font-size: 10pt;&quot;&gt;Strong discretion and ability to handle confidential information&lt;/span&gt;&lt;/li&gt;\n&lt;li&gt;&lt;span style=&quot;font-size: 10pt;&quot;&gt;Efficient and effective communication skills&lt;/span&gt;&lt;/li&gt;\n&lt;li&gt;&lt;span style=&quot;font-size: 10pt;&quot;&gt;Strong problem-solving skills, with the ability to anticipate needs before they arise&lt;/span&gt;&lt;/li&gt;\n&lt;li&gt;&lt;span style=&quot;font-size: 10pt;&quot;&gt;Flexibility and adaptability to manage shifting priorities and last-minute changes&amp;nbsp;&lt;/span&gt;&lt;/li&gt;\n&lt;li&gt;&lt;span style=&quot;font-size: 10pt;&quot;&gt;Ability to operate independently and autonomously&lt;/span&gt;&lt;/li&gt;\n&lt;li&gt;&lt;span style=&quot;font-size: 10pt;&quot;&gt;Fluent in German and English, written and spoken&lt;/span&gt;&lt;/li&gt;\n&lt;/ul&gt;\n&lt;p&gt;&lt;span style=&quot;font-size: 14pt;&quot;&gt;&lt;strong&gt;Nice to Have:&lt;/strong&gt;&lt;/span&gt;&lt;/p&gt;\n&lt;ul&gt;\n&lt;li&gt;&lt;span style=&quot;font-size: 10pt;&quot;&gt;Experience supporting multiple executives&lt;/span&gt;&lt;/li&gt;\n&lt;li&gt;&lt;span style=&quot;font-size: 10pt;&quot;&gt;Background in a tech, startup, or scale-up environment&lt;/span&gt;&lt;/li&gt;\n&lt;li&gt;&lt;span style=&quot;font-size: 10pt;&quot;&gt;Prior experience in a company with international offices or remote teams&lt;/span&gt;&lt;/li&gt;\n&lt;li&gt;&lt;span style=&quot;font-size: 10pt;&quot;&gt;Project coordination or light project management experience&lt;/span&gt;&lt;/li&gt;\n&lt;li&gt;&lt;span style=&quot;font-size: 10pt;&quot;&gt;Experience with expense management and reporting tools&lt;/span&gt;&lt;/li&gt;\n&lt;/ul&gt;\n&lt;p&gt;&lt;span style=&quot;font-size: 10pt;&quot;&gt;&lt;em&gt;Don’t worry if you don’t tick every box. If you’re driven, eager to learn, and excited by where this role could take you, we want to hear from you.&lt;br&gt;&lt;br&gt;&lt;/em&gt;&lt;/span&gt;&lt;em&gt;Please submit your CV and all other application documents in &lt;strong&gt;English&lt;/strong&gt;. This helps us ensure a fair and consistent review process across our international team.&lt;/em&gt;&lt;br&gt;&lt;span style=&quot;font-size: 10pt;&quot;&gt;&lt;br&gt;STARTING TIME: ASAP&lt;br&gt;Empower your future and join us now. We look forward to hearing from you!&lt;/span&gt;&lt;/p&gt;\n&lt;p&gt;&lt;span style=&quot;font-size: 10pt;&quot;&gt;Bitmovin does not accept unsolicited referrals or resumes from any source other than directly from candidates. The submission of referrals or resumes by anyone other than a candidate directly to Bitmovin will be deemed gratuitous, and the company will not be obligated or bound in any way to pay any fee if the candidate is hired.&lt;/span&gt;&lt;br&gt;&lt;br&gt;&lt;span style=&quot;font-size: 14pt;&quot;&gt;&lt;strong&gt;Why do this at Bitmovin?&lt;/strong&gt;&lt;/span&gt;&lt;/p&gt;\n&lt;p&gt;&lt;span style=&quot;font-size: 10pt;&quot;&gt;There is a lot on offer here:&lt;/span&gt;&lt;/p&gt;\n&lt;ul&gt;\n&lt;li&gt;&lt;span style=&quot;font-size: 10pt;&quot;&gt;View the benefits on our&lt;a href=&quot;https://bitmovin.com/careers/&quot;&gt; Careers Page&lt;/a&gt;&lt;/span&gt;&lt;/li&gt;\n&lt;li&gt;&lt;span style=&quot;font-size: 10pt;&quot;&gt;Get to know our outstanding culture showcased on&lt;a href=&quot;https://www.linkedin.com/company/bitmovin/life/7f143265-8cc2-4ae8-93f4-dc88cf00d0d4/?viewAsMember=true&quot;&gt; LinkedIn&lt;/a&gt;&lt;/span&gt;&lt;/li&gt;\n&lt;li&gt;&lt;span style=&quot;font-size: 10pt;&quot;&gt;Check the employee reviews on&lt;a href=&quot;https://www.glassdoor.co.uk/Reviews/Bitmovin-Reviews-E1400248.htm&quot;&gt; Glassdoor&lt;/a&gt;&lt;/span&gt;&lt;/li&gt;\n&lt;/ul&gt;\n&lt;p&gt;&lt;span style=&quot;font-size: 10pt;&quot;&gt;&lt;strong&gt;&amp;nbsp;&lt;/strong&gt;&lt;/span&gt;&lt;/p&gt;",
+      "departments": [
+        {
+          "id": 4111970002,
+          "name": "Office of the CEO",
+          "child_ids": [],
+          "parent_id": null
+        }
+      ],
+      "offices": [
+        {
+          "id": 4001336002,
+          "name": "Klagenfurt",
+          "location": "Klagenfurt am Wörthersee, Kärnten, Austria",
+          "child_ids": [],
+          "parent_id": null
+        },
+        {
+          "id": 4001337002,
+          "name": "Vienna",
+          "location": "Wien, Austria",
+          "child_ids": [],
+          "parent_id": null
+        }
+      ],
+      "ai_disclaimer": null,
+      "include_ai_disclaimer": null,
+      "ai_opt_out_request_url": null
+    },
+    {
+      "absolute_url": "https://bitmovin.com/careers/8653416002?gh_jid=8653416002",
+      "data_compliance": [
+        {
+          "type": "gdpr",
+          "requires_consent": false,
+          "requires_processing_consent": false,
+          "requires_retention_consent": false,
+          "retention_period": null,
+          "demographic_data_consent_applies": false
+        }
+      ],
+      "internal_job_id": 6455836002,
+      "location": {
+        "name": "United States; "
+      },
+      "metadata": null,
+      "id": 8653416002,
+      "updated_at": "2026-09-11T11:56:09-04:00",
+      "requisition_id": "361",
+      "title": "Senior Software Engineer (US Deployment/Relocation from Europe)",
+      "company_name": "Bitmovin",
+      "first_published": "2026-07-28T09:33:02-04:00",
+      "language": "en",
+      "application_deadline": null,
+      "content": "&lt;p&gt;&lt;strong&gt;Location:&lt;/strong&gt; US East Coast or Denver, CO (on-site customer travel, remote otherwise)&lt;br&gt;&lt;strong&gt;Tech Stack: &lt;/strong&gt;Java, Docker, Kubernetes, AWS, GCP, Azure&lt;br&gt;&lt;strong&gt;Team Size:&lt;/strong&gt; 10 Engineers (EU-based)&lt;br&gt;&lt;strong&gt;Travel:&lt;/strong&gt; up to 25%&lt;/p&gt;\n&lt;p&gt;&lt;strong&gt;Bitmovin &lt;/strong&gt;is a global Series-C SaaS scale-up that provides award-winning video streaming technology to world-renowned brands and managed service providers. Our solution suite consists of Live and VOD Encoding, a Multi-Platform Player, and Analytics platform; enabling content owners to redefine the viewer experience through API-based workflow optimization, fast turnaround, and scalability.&amp;nbsp;&lt;/p&gt;\n&lt;p&gt;We have seen great success and created great momentum in the market. This is down to our products, ecosystem, but ultimately our people who love video streaming.&lt;/p&gt;\n&lt;p&gt;&lt;em&gt;“We are constantly seeking out forward thinking individuals who want to shape the future of video… come and work with us!”&lt;/em&gt;&lt;/p&gt;\n&lt;p&gt;Stefan Lederer, CEO&lt;/p&gt;\n&lt;p&gt;At &lt;strong&gt;Bitmovin &lt;/strong&gt;we value cognitive diversity and the huge part this plays in not only creating a global culture second to none, but in how this underpins our ability to create truly representative, Emmy award winning products. Diversity in all its forms is encouraged and celebrated at Bitmovin; everyone has a role to play in helping us shape the future of video.&lt;/p&gt;\n&lt;h3&gt;Why your impact matters&lt;/h3&gt;\n&lt;p&gt;Our Emmy award-winning technology powers video for household names like Red Bull Media House, RTL, and Technicolor.&lt;/p&gt;\n&lt;p&gt;Are you a US Citizen looking to return? Are you interested in relocating but not found the right role or support? This might be for you.&lt;br&gt;&lt;br&gt;This is the &lt;strong&gt;first Forward Deployed Engineer at Bitmovin&lt;/strong&gt;. You&#39;ll sit inside our Encoding engineering team, shipping production code in its sprints (Java/Kotlin, C++, VOD and live, AV1/HEVC), while being the technical face of Bitmovin for our marquee US media and streaming customers.&lt;/p&gt;\n&lt;p&gt;Our engineering team is in Europe. You&#39;re the senior engineer on the ground in the US. When Europe is offline, you keep US enterprise accounts moving: triaging encoding issues, making architectural decisions,&amp;nbsp; driving incidents to resolution or a clean handover, and turning what you learn in the field into better product. It&#39;s a real engineering role with direct customer ownership, and it&#39;s greenfield, so you&#39;ll define the playbook rather than inherit one.&lt;/p&gt;\n&lt;h3&gt;What you&#39;ll do&lt;/h3&gt;\n&lt;ul&gt;\n&lt;li&gt;Contribute production code to the encoding stack (Java/Kotlin, C++) as a full member of the Encoding team&#39;s sprints&lt;/li&gt;\n&lt;li&gt;Own our US enterprise accounts technically during EU off-hours: triage and troubleshoot encoding issues, drive incidents to resolution or a clean handover&lt;/li&gt;\n&lt;li&gt;Debug live, distributed systems under real customer pressure: log analysis, error diagnosis, network traces, reproducing issues from limited information&lt;/li&gt;\n&lt;li&gt;Travel to customer sites to support integrations, run technical workshops, and handle escalations&lt;/li&gt;\n&lt;li&gt;Feed what you learn in the field back into sprint planning and the product roadmap&lt;/li&gt;\n&lt;/ul&gt;\n&lt;h3&gt;What success looks like in 6–12 months&lt;/h3&gt;\n&lt;ul&gt;\n&lt;li&gt;You&#39;re shipping production code in the Encoding team&#39;s sprints, not just triaging issues&lt;/li&gt;\n&lt;li&gt;You&#39;re the trusted US technical contact for our largest media and streaming accounts, and off-hours response times have visibly improved&lt;/li&gt;\n&lt;li&gt;You&#39;ve defined a repeatable playbook for triage, resolve-vs-escalate, and clean handovers to the EU team&lt;/li&gt;\n&lt;li&gt;You&#39;ve run at least one on-site customer integration or workshop end to end&lt;/li&gt;\n&lt;li&gt;The EU team trusts you to own US hours solo, and your async handovers are clear enough that Europe picks up without friction&lt;/li&gt;\n&lt;/ul&gt;\n&lt;h3&gt;What you&#39;ll bring&lt;/h3&gt;\n&lt;p&gt;&lt;strong&gt;Must-have&lt;/strong&gt;&lt;/p&gt;\n&lt;ul&gt;\n&lt;li&gt;Demonstrable engineering experience at a senior level, strong in Java or C++, and able to contribute production code from day one&lt;/li&gt;\n&lt;li&gt;Experience customer-facing technical role: solutions architecture, professional services, forward deployed, or named-account support&lt;/li&gt;\n&lt;li&gt;Hands-on experience running and debugging scalable distributed services in the cloud (AWS and/or GCP, Docker), including log analysis, error diagnosis, and network traces on live customer systems&lt;/li&gt;\n&lt;li&gt;Experience keeping production systems healthy, ideally with on-call or incident management&lt;/li&gt;\n&lt;li&gt;High autonomy and sound judgment on when to escalate versus resolve, owning issues end-to-end while the EU team is offline&lt;/li&gt;\n&lt;li&gt;Excellent written and verbal English, with a track record of communicating credibly with enterprise engineering teams&lt;/li&gt;\n&lt;li&gt;Ready to relocate to the US East Coast or Denver, and happy to travel to customer sites regularly&lt;/li&gt;\n&lt;/ul&gt;\n&lt;p&gt;&lt;strong&gt;Nice-to-have&lt;/strong&gt;&lt;/p&gt;\n&lt;ul&gt;\n&lt;li&gt;Video streaming domain knowledge: codecs (H.264/HEVC, ideally AV1), container formats, HLS/DASH, OTT encoding workflows&lt;/li&gt;\n&lt;li&gt;Prior forward-deployed, solutions architect, or professional services experience at a SaaS or media-tech vendor&lt;/li&gt;\n&lt;li&gt;Experience with Bitmovin or competing encoding platforms (AWS MediaConvert/Elemental, Harmonic, MediaKind)&lt;/li&gt;\n&lt;li&gt;Experience working across US and European teams and time zones&lt;/li&gt;\n&lt;li&gt;Comfortable with AI-assisted development workflows and tools like Claude Code&lt;/li&gt;\n&lt;/ul&gt;\n&lt;p&gt;Don&#39;t tick every box? Apply anyway. We&#39;ll back you with learning, training, and coaching on the job.&lt;/p&gt;\n&lt;h3&gt;Relocating to the US&lt;/h3&gt;\n&lt;p&gt;We sponsor work visas and support the move for the right person.&lt;/p&gt;\n&lt;ul&gt;\n&lt;li&gt;&lt;strong&gt;Visa:&lt;/strong&gt; we cover the filing and legal costs for you and work with immigration counsel throughout.&amp;nbsp;&lt;/li&gt;\n&lt;/ul&gt;\n&lt;h3&gt;&lt;strong&gt;Why do this at Bitmovin&lt;/strong&gt;&lt;/h3&gt;\n&lt;p&gt;There is a lot on offer here:&lt;/p&gt;\n&lt;ul&gt;\n&lt;li&gt;View the benefits on our &lt;a href=&quot;https://bitmovin.com/careers/&quot;&gt;Careers Page&lt;/a&gt;&lt;/li&gt;\n&lt;li&gt;Get to know our outstanding culture showcased on &lt;a href=&quot;https://www.linkedin.com/company/bitmovin/life/7f143265-8cc2-4ae8-93f4-dc88cf00d0d4/?viewAsMember=true&quot;&gt;LinkedIn&lt;/a&gt;&lt;/li&gt;\n&lt;li&gt;Check the employee reviews on &lt;a href=&quot;https://www.glassdoor.co.uk/Reviews/Bitmovin-Reviews-E1400248.htm&quot;&gt;Glassdoor&lt;/a&gt;&lt;/li&gt;\n&lt;/ul&gt;\n&lt;p&gt;Apply for the role, and let’s get talking!&lt;/p&gt;",
+      "departments": [
+        {
+          "id": 4003158002,
+          "name": "Encoding",
+          "child_ids": [],
+          "parent_id": null
+        }
+      ],
+      "offices": [
+        {
+          "id": 4003544002,
+          "name": "Denver",
+          "location": "Denver, Colorado, United States",
+          "child_ids": [],
+          "parent_id": null
+        }
+      ],
+      "ai_disclaimer": null,
+      "include_ai_disclaimer": null,
+      "ai_opt_out_request_url": null
+    },
+    {
+      "absolute_url": "https://bitmovin.com/careers/8916523002?gh_jid=8916523002",
+      "data_compliance": [
+        {
+          "type": "gdpr",
+          "requires_consent": false,
+          "requires_processing_consent": false,
+          "requires_retention_consent": false,
+          "retention_period": null,
+          "demographic_data_consent_applies": false
+        }
+      ],
+      "education": "education_optional",
+      "internal_job_id": 6572588002,
+      "location": {
+        "name": "Vienna; Klagenfurt; Berlin"
+      },
+      "metadata": null,
+      "id": 8916523002,
+      "updated_at": "2026-11-10T16:05:26-05:00",
+      "requisition_id": "364",
+      "title": "Software Engineer Intern - Summer 2027 (AI & Beyond Incubator)",
+      "company_name": "Bitmovin",
+      "first_published": "2026-10-26T07:00:02-04:00",
+      "language": "en",
+      "application_deadline": null,
+      "content": "&lt;p&gt;&lt;strong&gt;Core skills:&lt;/strong&gt; computer engineering, problem-solving, teamwork, time management, critical thinking, adaptability, initiative &lt;br&gt;&lt;strong&gt;STARTING TIME: June 28th &lt;/strong&gt;&lt;strong&gt;&lt;br&gt;&lt;/strong&gt;&lt;strong&gt;DURATION: 10 weeks&lt;/strong&gt;&lt;/p&gt;\n&lt;p&gt;&lt;strong&gt;Bitmovin &lt;/strong&gt;is a global Series-C SaaS scale-up that provides award-winning video streaming technology to world-renowned brands including &lt;strong&gt;Discovery+, BBC, Red Bull Media House, Hulu, fuboTV, and The New York Times&lt;/strong&gt;, to name just a few.&amp;nbsp;&lt;/p&gt;\n&lt;p&gt;Our solution suite consists of a Video Encoder, Player, and Analytics platform, enabling content owners to redefine the viewer experience through API-based workflow optimisation, fast turnaround, and scalability. Innovations include the first commercial HTML5 MPEG-DASH.&lt;/p&gt;\n&lt;p&gt;&lt;em&gt;“We are constantly seeking out forward-thinking individuals who want to shape the future of video… come and work with us!”&lt;/em&gt;&lt;/p&gt;\n&lt;p&gt;Stefan Lederer, CEO&lt;/p&gt;\n&lt;p&gt;At &lt;strong&gt;Bitmovin, &lt;/strong&gt;we value cognitive diversity and the huge part this plays in not only creating a global culture second to none, but in how this underpins our ability to create truly representative, Emmy Award-winning products. Diversity in all its forms is encouraged and celebrated at Bitmovin; everyone has a role to play in helping us shape the future of video.&lt;/p&gt;\n&lt;h3&gt;&lt;strong&gt;Why us?&amp;nbsp;&lt;/strong&gt;&lt;/h3&gt;\n&lt;p&gt;&lt;strong&gt;Bitmovin&lt;/strong&gt; wants to give top &quot;computer science&quot; and &quot;software engineering&quot; students from universities and technical schools like HTL valuable work experience and also support them in writing their diploma thesis during a paid internship.&lt;/p&gt;\n&lt;p&gt;We are welcoming students from all backgrounds; however, it would be beneficial to have a passion for software engineering and knowledge of software development fundamentals.&lt;/p&gt;\n&lt;h3&gt;&lt;strong&gt;Your Impact&lt;/strong&gt;&lt;/h3&gt;\n&lt;p&gt;Come and work on a range of cool projects, using state-of-the-art technology, that help shape products used by millions of customers worldwide and trusted by industry-leading players like DAZN and F1. You could get involved in:&lt;/p&gt;\n&lt;ul&gt;\n&lt;li&gt;Utilizing AI in Video Streaming&lt;/li&gt;\n&lt;li&gt;Analyzing Docker images for optimal size&lt;/li&gt;\n&lt;li&gt;Creating a player debugging user interface&lt;/li&gt;\n&lt;li&gt;Building a software-programmable Smart TV remote&amp;nbsp;&lt;/li&gt;\n&lt;li&gt;Testing new CPU architectures&lt;br&gt;&lt;em&gt;… and much more!&lt;/em&gt;&lt;/li&gt;\n&lt;/ul&gt;\n&lt;p&gt;&lt;/p&gt;\n&lt;p&gt;&lt;strong&gt;How to Apply:&lt;/strong&gt;&lt;/p&gt;\n&lt;p&gt;Via our careers page, submit your CV and your transcript of records (current overview of your university grades).&lt;/p&gt;\n&lt;p&gt;&lt;strong&gt;Optional:&lt;/strong&gt; Want to stand out? Add a short video (2–3 minutes) telling us:&lt;/p&gt;\n&lt;ol&gt;\n&lt;li&gt;Your goals for this internship.&lt;/li&gt;\n&lt;li&gt;A time you hacked a system (non-computer) to your advantage.&lt;/li&gt;\n&lt;li&gt;The AI or video project you’d love to work on and why.&lt;/li&gt;\n&lt;/ol&gt;\n&lt;p&gt;No video? No problem. Your application will be considered just the same. If you do record one, be real and show your passion!&lt;/p&gt;\n&lt;p&gt;&lt;strong&gt;Application deadline:&lt;/strong&gt; 31 December 2026. We review applications on a rolling basis, so we encourage you to apply early.&lt;/p&gt;\n&lt;p&gt;We recommend a minimum of two months to ensure a truly rewarding learning experience.&lt;/p&gt;\n&lt;p&gt;&lt;em&gt;&lt;br&gt;We look forward to hearing from you!&lt;/em&gt;&lt;em&gt;&lt;br&gt;&lt;br&gt;&lt;/em&gt;&lt;/p&gt;\n&lt;p&gt;&lt;strong&gt;Ready to make an impact?&lt;/strong&gt; Apply now via our &lt;a href=&quot;https://bitmovin.com/careers/&quot;&gt;careers page&lt;/a&gt;!&lt;/p&gt;\n&lt;p&gt;&lt;strong&gt;Life at Bitmovin&lt;/strong&gt;&lt;/p&gt;\n&lt;p&gt;&lt;em&gt;Find out more about us on our&lt;a href=&quot;https://bitmovin.com/careers/&quot;&gt; Careers Page&lt;/a&gt;&lt;br&gt;&lt;/em&gt;&lt;em&gt;See what fellow Bitmovers are saying on&lt;a href=&quot;https://www.linkedin.com/company/bitmovin/life/7f143265-8cc2-4ae8-93f4-dc88cf00d0d4/?viewAsMember=true&quot;&gt; LinkedIn&lt;/a&gt;&lt;br&gt;&lt;/em&gt;&lt;em&gt;Check the employee reviews on&lt;a href=&quot;https://www.glassdoor.co.uk/Reviews/Bitmovin-Reviews-E1400248.htm&quot;&gt; Glassdoor&lt;/a&gt;&lt;/em&gt;&lt;/p&gt;",
+      "departments": [
+        {
+          "id": 4004257002,
+          "name": "Engineering",
+          "child_ids": [],
+          "parent_id": null
+        }
+      ],
+      "offices": [
+        {
+          "id": 4001339002,
+          "name": "Berlin",
+          "location": "Berlin, Germany",
+          "child_ids": [],
+          "parent_id": null
+        },
+        {
+          "id": 4001336002,
+          "name": "Klagenfurt",
+          "location": "Klagenfurt am Wörthersee, Kärnten, Austria",
+          "child_ids": [],
+          "parent_id": null
+        },
+        {
+          "id": 4001337002,
+          "name": "Vienna",
+          "location": "Wien, Austria",
+          "child_ids": [],
+          "parent_id": null
+        }
+      ],
+      "ai_disclaimer": null,
+      "include_ai_disclaimer": null,
+      "ai_opt_out_request_url": null
+    }
+  ],
+  "meta": {
+    "total": 12
+  }
+}

@@ -1,0 +1,47 @@
+# Recorded connector fixtures
+
+Real listing responses from public ATS board APIs, used by the connector and ingest tests (replayed with
+respx; tests never touch the network). Recorded in one confirmed recording session (ROADMAP, Decisions).
+
+- Recording date: 2026-11-29.
+- Client: `jobman.http.HttpClient`, User-Agent `JobMan/0.1 (+https://github.com/k0zachok/japply)`; one request
+  per board, retries allowed up to one (none were needed, every board answered 200 on the first request).
+- Every file keeps the response's top-level structure (Greenhouse: an object with `jobs` and `meta`; Lever: a
+  list). Trimming removed whole postings only; each kept posting is byte-identical to the recorded JSON after
+  scrubbing. Files are re-serialized with 2-space indentation and UTF-8 (`ensure_ascii=False`).
+- Greenhouse `meta.total` is the board's total at recording time, not the number of postings in the file.
+
+| File | Request | Host | Postings |
+|---|---|---|---|
+| `greenhouse/bitmovin.json` | `GET https://boards-api.greenhouse.io/v1/boards/bitmovin/jobs?content=true` | boards-api.greenhouse.io | trimmed to 6 of 12 postings, whole postings removed only |
+| `greenhouse/storyblok.json` | `GET https://boards-api.greenhouse.io/v1/boards/storyblok/jobs?content=true` | boards-api.greenhouse.io | trimmed to 6 of 11 postings, whole postings removed only |
+| `lever/spotify.json` | `GET https://api.lever.co/v0/postings/spotify?mode=json` | api.lever.co (US) | trimmed to 6 of 98 postings, whole postings removed only |
+| `lever/unzer.json` | `GET https://api.eu.lever.co/v0/postings/unzer?mode=json` | api.eu.lever.co (EU) | trimmed to 6 of 16 postings, whole postings removed only |
+
+Why these postings were kept:
+
+- bitmovin: the three multi-city `location.name` strings ("Vienna; Klagenfurt; Berlin", "Vienna; Klagenfurt"),
+  "United States; " with a trailing separator, and two ordinary postings.
+- storyblok: six postings across departments, all containing the redacted accessibility mailto.
+- spotify: the only posting with `salaryRange`, three multi-location postings, "Permanent" and "Short Term"
+  commitments, postings without commitment, and a plain single-location posting.
+- unzer: EU host board; hybrid and onsite, full-time and part-time, AT/DE/DK/LU, an m/w/d title, and the
+  non-place location "Some Unzer Locations".
+
+## Scrubbing
+
+Applied to every string value of the recorded JSON before anything was written to this directory:
+
+- E-mail addresses (regex `[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}`) replaced with
+  `redacted@example.invalid`. Found: one team mailbox (`talent.acquisition@…`) in every storyblok posting,
+  including its `mailto:` link. The phrase "an email address ending in @storyblok.com" is a domain, not an
+  address, and stays.
+- Phone numbers (international `+`/`00` prefixes and grouped national numbers) replaced with
+  `+00 000 000000`. Found: none.
+- Recruiter and contact names: reviewed by hand (searches for contact, Ansprechpartner, recruiter, hiring
+  manager, talent acquisition, LinkedIn/XING profile links, plus the structured `metadata`, `offices` and
+  `data_compliance` fields). Only roles are mentioned ("a TA Partner", "Your recruiter"); no person is named,
+  so nothing was removed.
+
+Re-recording follows the same rule: only in a confirmed recording session, then the same scrubbing and review
+before files are saved here.

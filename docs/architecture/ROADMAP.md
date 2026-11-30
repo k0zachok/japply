@@ -405,3 +405,60 @@ Recorded 2026-11-30 by the maintainers for M2 slice M2b (closed detection).
 - **ADR 0004 refinement:** these entries refine ADR 0004's "Closed detection runs only at the end of a crawl
   marked `complete`" (reopening also runs on incomplete listings, and `BOARD_GONE` runs at the end of a
   `not_found` run), and `reopened` extends its `fetch_run` column list. The ADR itself is not edited.
+
+Recorded 2026-11-30 by the maintainers for M2 slice M2c (fixture recorder).
+
+- **Command:** `jobman fixtures record --source S --board B [--dev] [--force] [--fixtures-dir PATH]` writes
+  `<fixtures-dir>/<source>/<board>.json` (default directory `tests_jobman/fixtures`, relative to the working
+  directory, which must exist). The board must match `[A-Za-z0-9][A-Za-z0-9._-]{0,199}` (the 200-character
+  `CrawlTarget.key` limit) because it becomes a file name. The file holds the response body unchanged in
+  structure: 2-space indentation, UTF-8 with `ensure_ascii=False`, trailing newline. Nothing is trimmed;
+  trimming and recruiter names stay a manual review step before commit, and the summary says so.
+- **Capture:** `RecordingHttpClient` subclasses `HttpClient` and overrides only `get_json`. It records
+  (url, params, decoded body) of each successful call. The recorder runs the registry connector's own
+  `list_postings`, so the recording is exactly what the connector received. Connectors and `HttpClient` are
+  unchanged.
+- **Retry budget:** the recorder's client uses `RetryPolicy(max_attempts=2)`, i.e. at most one retry per
+  request. A `Retry-After` wait also consumes that retry. The Lever US 404 then EU request is region fallback,
+  not a retry. The normal rate limiter, User-Agent and timeout apply.
+- **Settings split:** `HttpSettings` holds the contact URL, timeout, rate limit and burst; `Settings(HttpSettings)`
+  adds `database_url`. The recorder reads `HttpSettings` only and needs no database; `ingest` is unchanged.
+- **Terms gate:** shared with `ingest` (`blocked` always refused, `to_verify` only with `--dev`, plus a
+  `terms_unverified` warning). It is checked before settings, the filesystem or the network. ADR 0003 allows
+  recording from `to_verify` sources at very low volume.
+- **Scrub patterns** (`jobman.fixtures.scrub`), applied to every string value (dict values and list items;
+  keys and non-string values untouched), e-mail first:
+  - E-mail `[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}` is replaced with `redacted@example.invalid`.
+  - Phone
+    `(?<![\w/=&?#.+-])(?=\+?(?:[ ()./-]{0,2}\d){8})(?:\+[1-9]\d{7,14}|(?:\+|00)[1-9]\d{0,2}(?:[ .-]?\(\d{1,4}\)\d{0,8})?(?:[ ./-]\d{1,8}){1,5}|\(?0[1-9]\d{0,4}\)?[ /-]\d{3,8}(?:[ -]\d{2,8}){0,3})(?![\w/-])`
+    is replaced with `+00 000 000000`. It covers `+`/`00` international numbers (with an optional `(0)` group)
+    and grouped national numbers with a leading 0 (with optional area-code parentheses).
+  - Tested negatives:
+    - ISO dates and timestamps, including `+00:00` / `+01:00` offsets;
+    - numeric ids, UUIDs, and ids in URL paths and query strings;
+    - salary amounts (`60 000`, `€50,000 - €70,000`, `€ 55.000 - 65.000`, `EUR 4.000,00`,
+      `CHF 100 000 - 120 000`, `+30 000 EUR bonus`);
+    - year ranges (`2020-2024`, `(2020) 2024`);
+    - `dd/mm/yyyy` and `dd.mm.yyyy` dates;
+    - version numbers, `ISO 27001`, `+20%` and `+ 3 years`.
+
+    All 4 committed fixtures scrub to themselves.
+- **Placeholders:** placeholders already present are neither changed nor counted. The CLI prints the
+  replacement count per category.
+- **Overwrite rule and exit codes:** an existing target file without `--force` is refused before any request.
+  With `--force` it is replaced atomically (temp file in the same directory, then `os.replace`), so a failed
+  run never leaves a partial or modified file. The exit codes are:
+  - 6 (`EXIT_OUTPUT`): missing fixtures directory, or the file exists without `--force`;
+  - 3: board not found;
+  - 4: other connector or HTTP errors, the single-response limit, or a write error;
+  - 5: terms refusal.
+
+  Every failure prints one line on stderr and writes nothing.
+- **Single-response limit:** one `list_postings` call must produce exactly one successful response, otherwise
+  the run fails and lists the captured URLs. Later extensions:
+  - Multi-request sources (SmartRecruiters list + detail) would record the ordered list of captures in one
+    file per board, replayed by URL, under a per-source request budget.
+  - Non-JSON sources (Personio XML) need a text capture path on `HttpClient`, written as `<board>.xml` with
+    scrubbing applied to text nodes.
+- **No live recording in M2c:** the recorder is tested with respx only; the first live recording happens in a
+  confirmed recording session as decided for M1.

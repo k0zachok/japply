@@ -103,7 +103,7 @@ uv run alembic downgrade base && uv run alembic upgrade head   # migrations reve
 
 - [ ] The standard checks pass.
 - [ ] Each new connector has fixtures for at least two boards and field-level normalize tests.
-- [ ] Closed detection tests: missing once → `MISSING`; missing twice after ≥12 h → `CLOSED`; incomplete
+- [x] Closed detection tests: missing once → `MISSING`; missing twice after ≥12 h → `CLOSED`; incomplete
       crawl changes nothing; reappearance → `OPEN`; empty listing on a large board is treated as incomplete.
 - [ ] Rate limiter and retry tests with a fake clock (no real sleeping in tests).
 - [ ] Terms for Greenhouse, Lever and each M2 connector checked and recorded in `source` (verified or
@@ -374,3 +374,34 @@ Recorded 2026-11-29: terms check for Greenhouse and Lever.
 - **Legal review:** a legal review of the source and display policy happens before the first public release
   (M8). These entries supersede the "to verify" commercial-use cells for Greenhouse and Lever in ADR 0003; the
   ADR itself is not edited.
+
+Recorded 2026-11-30 by the maintainers for M2 slice M2b (closed detection).
+
+- **Scope:** closed detection runs only for `FULL` snapshot sources. `PARTIAL` sources (`EXPIRED`, `TTL`),
+  `DETAIL_GONE` and job-level `closed_at` come later.
+- **Presence comes from raw listing ids:** a posting counts as listed when its
+  `posting_key(source, namespace, external_id)` is in the listing, even if its `normalize()` fails. A parse
+  error never makes a posting `MISSING`.
+- **Transitions** run in the transaction that stores the items and the run's counters, as set-based
+  `UPDATE`s scoped by `posting.crawl_target_id`, in this order: reopen, close, mark missing. A posting absent
+  from a complete listing becomes `MISSING` (`missing_since` = the crawl's `seen_at`; an already `MISSING`
+  posting keeps its original `missing_since`). A `MISSING` posting absent again from a complete listing with
+  `missing_since` at least 12 h before `seen_at` becomes `CLOSED` with `ABSENT_FROM_SNAPSHOT`.
+- **Reappearance on incomplete listings:** a `MISSING` or `CLOSED` posting that is listed again goes back to
+  `OPEN` on any successful listing, complete or not, and `missing_since`, `closed_at` and `close_reason` are
+  cleared. Incomplete listings never mark postings `MISSING` or `CLOSED`.
+- **Empty-listing threshold:** a listing reported complete but with no items, while the target has at least
+  5 `OPEN` postings, is treated as incomplete. No missing or close transitions run, `fetch_run.complete` is
+  stored as false, `crawl_target.last_complete_at` is not set, and a `listing_suspiciously_empty` warning is
+  logged with `crawl_target_id` and `open_count`.
+- **BOARD_GONE from the previous finished `fetch_run`:** when a board answers not found, the target's
+  immediately previous finished run (`finished_at` set, ordered by `started_at`) is read. Only if that run is
+  also `not_found` and started at least 12 h before the current run are all `OPEN` and `MISSING` postings of
+  the target closed with `BOARD_GONE`. An `ok` or `failed` run in between resets the sequence, and a single
+  `not_found` closes nothing.
+- **`fetch_run` counters:** `missing`, `closed` (`ABSENT_FROM_SNAPSHOT` and `BOARD_GONE` closures in that run)
+  and `reopened` are stored per run (migration `0003`) and shown in the crawl summary line. `CLOSED` postings
+  are never re-closed or re-counted. A run whose item transaction fails stores 0 for all three.
+- **ADR 0004 refinement:** these entries refine ADR 0004's "Closed detection runs only at the end of a crawl
+  marked `complete`" (reopening also runs on incomplete listings, and `BOARD_GONE` runs at the end of a
+  `not_found` run), and `reopened` extends its `fetch_run` column list. The ADR itself is not edited.

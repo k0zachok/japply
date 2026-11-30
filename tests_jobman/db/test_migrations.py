@@ -73,7 +73,7 @@ def test_terms_columns_downgrade_and_upgrade(empty_database_url: str) -> None:
     config = alembic_config(empty_database_url)
     command.upgrade(config, "head")
     assert terms <= _source_columns(empty_database_url)
-    command.downgrade(config, "-1")
+    command.downgrade(config, "0001_initial")
     assert not terms & _source_columns(empty_database_url)
     command.upgrade(config, "head")
     engine = create_engine(empty_database_url)
@@ -86,6 +86,47 @@ def test_terms_columns_downgrade_and_upgrade(empty_database_url: str) -> None:
     finally:
         engine.dispose()
     assert tuple(row) == ("to_verify", None, None)
+
+
+def _fetch_run_columns(url: str) -> dict[str, dict[str, object]]:
+    engine = create_engine(url)
+    try:
+        return {column["name"]: dict(column) for column in inspect(engine).get_columns("fetch_run")}
+    finally:
+        engine.dispose()
+
+
+def test_fetch_run_transition_counters_downgrade_and_upgrade(empty_database_url: str) -> None:
+    counters = {"missing", "closed", "reopened"}
+    config = alembic_config(empty_database_url)
+    command.upgrade(config, "head")
+    columns = _fetch_run_columns(empty_database_url)
+    assert counters <= columns.keys()
+    assert all(columns[name]["nullable"] is False for name in counters)
+    command.downgrade(config, "0002_source_terms")
+    assert not counters & _fetch_run_columns(empty_database_url).keys()
+    command.upgrade(config, "head")
+    engine = create_engine(empty_database_url)
+    try:
+        with engine.begin() as connection:
+            connection.execute(text("insert into source (id, tier, snapshot) values ('legacy', 1, 'FULL')"))
+            target_id = connection.execute(
+                text(
+                    "insert into crawl_target (id, source_id, kind, key) "
+                    "values (gen_random_uuid(), 'legacy', 'board', 'b') returning id"
+                )
+            ).scalar_one()
+            row = connection.execute(
+                text(
+                    "insert into fetch_run (id, crawl_target_id, started_at, outcome) "
+                    "values (gen_random_uuid(), :target, now(), 'running') "
+                    "returning missing, closed, reopened"
+                ),
+                {"target": target_id},
+            ).one()
+    finally:
+        engine.dispose()
+    assert tuple(row) == (0, 0, 0)
 
 
 def test_check_constraints_are_enforced(engine: Engine) -> None:

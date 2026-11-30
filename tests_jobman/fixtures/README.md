@@ -37,7 +37,10 @@ Applied to every string value of the recorded JSON before anything was written t
   including its `mailto:` link. The phrase "an email address ending in @storyblok.com" is a domain, not an
   address, and stays.
 - Phone numbers (international `+`/`00` prefixes and grouped national numbers) replaced with
-  `+00 000 000000`. Found: none.
+  `+00 000 000000`. Found: none. Regex (`jobman.fixtures.scrub.PHONE_RE`):
+  `(?<![\w/=&?#.+-])(?=\+?(?:[ ()./-]{0,2}\d){8})(?:\+[1-9]\d{7,14}|(?:\+|00)[1-9]\d{0,2}(?:[ .-]?\(\d{1,4}\)\d{0,8})?(?:[ ./-]\d{1,8}){1,5}|\(?0[1-9]\d{0,4}\)?[ /-]\d{3,8}(?:[ -]\d{2,8}){0,3})(?![\w/-])`.
+  It never matches ISO dates and timestamps, numeric ids, UUIDs, ids inside URLs, salary amounts or year
+  ranges (tests in `tests_jobman/test_scrub.py`). Placeholders already present are neither changed nor counted.
 - Recruiter and contact names: reviewed by hand (searches for contact, Ansprechpartner, recruiter, hiring
   manager, talent acquisition, LinkedIn/XING profile links, plus the structured `metadata`, `offices` and
   `data_compliance` fields). Only roles are mentioned ("a TA Partner", "Your recruiter"); no person is named,

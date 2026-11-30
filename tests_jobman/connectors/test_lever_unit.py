@@ -83,6 +83,14 @@ def test_us_board_uses_one_request(http: HttpClient) -> None:
     assert result.params_update == {"lever_region": "us"}
 
 
+def test_listing_item_without_id_makes_listing_incomplete(http: HttpClient) -> None:
+    with respx.mock:
+        respx.get(US).respond(json=[_posting(), {"text": "no id"}])
+        result = CONNECTOR.list_postings(TARGET, http)
+    assert result.complete is False
+    assert len(result.items) == 1
+
+
 def test_us_404_falls_back_to_eu(http: HttpClient, fake_sleep: FakeSleep) -> None:
     with respx.mock:
         us = respx.get(US).respond(404, json={"ok": False, "error": "Document not found"})

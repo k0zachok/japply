@@ -34,7 +34,7 @@ def test_ingest_command_runs_one_crawl_and_prints_counters(
     last_line = capsys.readouterr().out.strip().splitlines()[-1]
     assert last_line == (
         f"greenhouse/bitmovin: outcome=ok complete=yes seen={count} new={count} changed=0 "
-        f"unchanged=0 parse_errors=0 http_requests=1 http_errors=0"
+        f"unchanged=0 missing=0 closed=0 reopened=0 parse_errors=0 http_requests=1 http_errors=0"
     )
     with sessions() as session:
         assert session.execute(select(func.count()).select_from(PostingRow)).scalar_one() == count

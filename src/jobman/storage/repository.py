@@ -1,16 +1,17 @@
 """Idempotent writes on natural keys (ADR 0004, "Idempotent re-ingestion")."""
 
 import uuid
+from collections.abc import Sequence
 from datetime import datetime
 from enum import StrEnum
 
 from pydantic import JsonValue
-from sqlalchemy import select
-from sqlalchemy.dialects.postgresql import insert
+from sqlalchemy import ColumnElement, Text, Update, any_, bindparam, func, not_, select, update
+from sqlalchemy.dialects.postgresql import ARRAY, insert
 from sqlalchemy.orm import Session
 
 from jobman.connectors.base import CrawlTarget, Snapshot, SourceTerms
-from jobman.model.enums import PostingStatus
+from jobman.model.enums import CloseReason, PostingStatus
 from jobman.model.identity import content_hash, posting_id, posting_key, raw_content_hash
 from jobman.model.posting import JobPosting
 from jobman.storage.mapping import posting_content_values
@@ -182,3 +183,112 @@ def start_fetch_run(session: Session, crawl_target_id: uuid.UUID, started_at: da
     session.add(run)
     session.flush()
     return run.id
+
+
+# Posting transitions of closed detection (ADR 0002). Every statement is one set-based UPDATE scoped to the
+# postings of one crawl target; the present set is bound as a single text[] parameter whatever its size.
+
+
+def _in_keys(keys: Sequence[str]) -> ColumnElement[bool]:
+    return PostingRow.posting_key == any_(bindparam("present_keys", list(keys), type_=ARRAY(Text)))
+
+
+def _apply(session: Session, statement: Update) -> int:
+    """Run a posting UPDATE and return the number of rows it changed."""
+    returning = statement.returning(PostingRow.id).execution_options(synchronize_session=False)
+    return len(session.execute(returning).all())
+
+
+def count_open_postings(session: Session, crawl_target_id: uuid.UUID) -> int:
+    statement = select(func.count()).where(
+        PostingRow.crawl_target_id == crawl_target_id, PostingRow.status == PostingStatus.OPEN.value
+    )
+    return session.execute(statement).scalar_one()
+
+
+def reopen_postings(session: Session, crawl_target_id: uuid.UUID, present_keys: Sequence[str]) -> int:
+    """MISSING or CLOSED postings of the target that are listed again become OPEN."""
+    return _apply(
+        session,
+        update(PostingRow)
+        .where(
+            PostingRow.crawl_target_id == crawl_target_id,
+            PostingRow.status.in_([PostingStatus.MISSING.value, PostingStatus.CLOSED.value]),
+            _in_keys(present_keys),
+        )
+        .values(status=PostingStatus.OPEN.value, missing_since=None, closed_at=None, close_reason=None),
+    )
+
+
+def close_absent_postings(
+    session: Session,
+    crawl_target_id: uuid.UUID,
+    present_keys: Sequence[str],
+    *,
+    closed_at: datetime,
+    missing_before: datetime,
+) -> int:
+    """MISSING postings still absent and missing since at most `missing_before` become CLOSED."""
+    return _apply(
+        session,
+        update(PostingRow)
+        .where(
+            PostingRow.crawl_target_id == crawl_target_id,
+            PostingRow.status == PostingStatus.MISSING.value,
+            not_(_in_keys(present_keys)),
+            PostingRow.missing_since <= missing_before,
+        )
+        .values(
+            status=PostingStatus.CLOSED.value,
+            closed_at=closed_at,
+            close_reason=CloseReason.ABSENT_FROM_SNAPSHOT.value,
+        ),
+    )
+
+
+def mark_missing_postings(
+    session: Session, crawl_target_id: uuid.UUID, present_keys: Sequence[str], *, missing_since: datetime
+) -> int:
+    """OPEN postings of the target absent from the listing become MISSING."""
+    return _apply(
+        session,
+        update(PostingRow)
+        .where(
+            PostingRow.crawl_target_id == crawl_target_id,
+            PostingRow.status == PostingStatus.OPEN.value,
+            not_(_in_keys(present_keys)),
+        )
+        .values(status=PostingStatus.MISSING.value, missing_since=missing_since),
+    )
+
+
+def previous_finished_run(
+    session: Session, crawl_target_id: uuid.UUID, exclude_run_id: uuid.UUID
+) -> tuple[FetchOutcome, datetime] | None:
+    """Outcome and start of the latest finished run of the target other than `exclude_run_id`."""
+    row = session.execute(
+        select(FetchRunRow.outcome, FetchRunRow.started_at)
+        .where(
+            FetchRunRow.crawl_target_id == crawl_target_id,
+            FetchRunRow.finished_at.is_not(None),
+            FetchRunRow.id != exclude_run_id,
+        )
+        .order_by(FetchRunRow.started_at.desc())
+        .limit(1)
+    ).one_or_none()
+    return None if row is None else (FetchOutcome(row.outcome), row.started_at)
+
+
+def close_gone_board_postings(session: Session, crawl_target_id: uuid.UUID, *, closed_at: datetime) -> int:
+    """Every OPEN or MISSING posting of the target becomes CLOSED with BOARD_GONE."""
+    return _apply(
+        session,
+        update(PostingRow)
+        .where(
+            PostingRow.crawl_target_id == crawl_target_id,
+            PostingRow.status.in_([PostingStatus.OPEN.value, PostingStatus.MISSING.value]),
+        )
+        .values(
+            status=PostingStatus.CLOSED.value, closed_at=closed_at, close_reason=CloseReason.BOARD_GONE.value
+        ),
+    )

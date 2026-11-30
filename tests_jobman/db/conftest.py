@@ -108,6 +108,10 @@ class Clock:
     def __call__(self) -> datetime:
         return self.start + timedelta(minutes=next(self._ticks))
 
+    def advance(self, delta: timedelta) -> None:
+        """Jump the clock forward without sleeping."""
+        self.start += delta
+
 
 @pytest.fixture
 def clock() -> Clock:

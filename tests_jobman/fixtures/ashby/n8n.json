@@ -1,0 +1,874 @@
+{
+  "jobs": [
+    {
+      "id": "92208273-951b-4388-935b-037624fe1725",
+      "title": "Senior Solutions Engineer (Remote Europe)",
+      "department": "Sales",
+      "team": "Solutions Engineering",
+      "employmentType": "FullTime",
+      "location": "Germany",
+      "shouldDisplayCompensationOnJobPostings": false,
+      "secondaryLocations": [
+        {
+          "location": "Bosnia",
+          "address": {
+            "postalAddress": {
+              "addressCountry": "Bosnia"
+            }
+          }
+        },
+        {
+          "location": "Romania",
+          "address": {
+            "postalAddress": {
+              "addressCountry": "Romania"
+            }
+          }
+        },
+        {
+          "location": "Norway",
+          "address": {
+            "postalAddress": {
+              "addressCountry": "Norway"
+            }
+          }
+        },
+        {
+          "location": "Estonia",
+          "address": {
+            "postalAddress": {
+              "addressCountry": "Estonia"
+            }
+          }
+        },
+        {
+          "location": "Latvia",
+          "address": {
+            "postalAddress": {
+              "addressCountry": "Latvia"
+            }
+          }
+        },
+        {
+          "location": "Slovenia",
+          "address": {
+            "postalAddress": {
+              "addressCountry": "Slovenia"
+            }
+          }
+        },
+        {
+          "location": "Italy",
+          "address": {
+            "postalAddress": {
+              "addressCountry": "Italy"
+            }
+          }
+        },
+        {
+          "location": "Netherlands",
+          "address": {
+            "postalAddress": {
+              "addressCountry": "Netherlands"
+            }
+          }
+        },
+        {
+          "location": "Hungary",
+          "address": {
+            "postalAddress": {
+              "addressCountry": "Hungary"
+            }
+          }
+        },
+        {
+          "location": "Moldova",
+          "address": {
+            "postalAddress": {
+              "addressCountry": "Moldova"
+            }
+          }
+        },
+        {
+          "location": "Kosovo",
+          "address": {
+            "postalAddress": {
+              "addressCountry": "Kosovo"
+            }
+          }
+        },
+        {
+          "location": "Portugal",
+          "address": {
+            "postalAddress": {
+              "addressCountry": "Portugal"
+            }
+          }
+        },
+        {
+          "location": "France",
+          "address": {
+            "postalAddress": {
+              "addressCountry": "France"
+            }
+          }
+        },
+        {
+          "location": "Poland",
+          "address": {
+            "postalAddress": {
+              "addressCountry": "Poland"
+            }
+          }
+        },
+        {
+          "location": "Serbia",
+          "address": {
+            "postalAddress": {
+              "addressCountry": "Serbia"
+            }
+          }
+        },
+        {
+          "location": "Austria",
+          "address": {
+            "postalAddress": {
+              "addressCountry": "Austria"
+            }
+          }
+        },
+        {
+          "location": "Finland",
+          "address": {
+            "postalAddress": {
+              "addressCountry": "Finland"
+            }
+          }
+        },
+        {
+          "location": "Montenegro",
+          "address": {
+            "postalAddress": {
+              "addressCountry": "Montenegro"
+            }
+          }
+        },
+        {
+          "location": "Albania",
+          "address": {
+            "postalAddress": {
+              "addressCountry": "Albania"
+            }
+          }
+        },
+        {
+          "location": "Lithuania",
+          "address": {
+            "postalAddress": {
+              "addressCountry": "Lithuania"
+            }
+          }
+        },
+        {
+          "location": "Slovakia",
+          "address": {
+            "postalAddress": {
+              "addressCountry": "Slovakia"
+            }
+          }
+        },
+        {
+          "location": "Ireland",
+          "address": {
+            "postalAddress": {
+              "addressCountry": "Ireland"
+            }
+          }
+        },
+        {
+          "location": "Bulgaria",
+          "address": {
+            "postalAddress": {
+              "addressCountry": "Bulgaria"
+            }
+          }
+        },
+        {
+          "location": "Denmark",
+          "address": {
+            "postalAddress": {
+              "addressCountry": "Denmark"
+            }
+          }
+        },
+        {
+          "location": "Belgium",
+          "address": {
+            "postalAddress": {
+              "addressCountry": "Belgium"
+            }
+          }
+        },
+        {
+          "location": "Czech Republic",
+          "address": {
+            "postalAddress": {
+              "addressCountry": "Czech Republic"
+            }
+          }
+        },
+        {
+          "location": "United Kingdom",
+          "address": {
+            "postalAddress": {
+              "addressCountry": "United Kingdom"
+            }
+          }
+        },
+        {
+          "location": "Croatia",
+          "address": {
+            "postalAddress": {
+              "addressCountry": "Croatia"
+            }
+          }
+        },
+        {
+          "location": "Spain",
+          "address": {
+            "postalAddress": {
+              "addressCountry": "Spain"
+            }
+          }
+        },
+        {
+          "location": "Greece",
+          "address": {
+            "postalAddress": {
+              "addressCountry": "Greece"
+            }
+          }
+        },
+        {
+          "location": "Ukraine",
+          "address": {
+            "postalAddress": {
+              "addressCountry": "Ukraine"
+            }
+          }
+        },
+        {
+          "location": "Sweden",
+          "address": {
+            "postalAddress": {
+              "addressCountry": "Sweden"
+            }
+          }
+        }
+      ],
+      "publishedAt": "2026-11-26T16:16:41.328+00:00",
+      "isListed": true,
+      "isRemote": true,
+      "workplaceType": "Remote",
+      "address": {
+        "postalAddress": {
+          "addressCountry": "Germany"
+        }
+      },
+      "jobUrl": "https://jobs.ashbyhq.com/n8n/92208273-951b-4388-935b-037624fe1725",
+      "applyUrl": "https://jobs.ashbyhq.com/n8n/92208273-951b-4388-935b-037624fe1725/application",
+      "descriptionHtml": "<p style=\"min-height:1.5em\"><strong>The AI orchestration of your wildest imagination.</strong></p><p style=\"min-height:1.5em\">n8n is the open workflow orchestration platform built for the new era of AI. We give technical teams the freedom of code with the speed of no-code, so they can automate faster, smarter, and without limits. Backed by a fiercely inventive community and 500+ builder-approved integrations, we’re changing the way people bring systems together and scale ideas for impact.</p><p style=\"min-height:1.5em\"></p><p style=\"min-height:1.5em\">Since our founding in 2019, we’ve grown into a diverse team of over 450 - working across Europe and the US, connected by a shared builder spirit and with our centre of gravity in Berlin. Along the way, we’ve:</p><p style=\"min-height:1.5em\"></p><ul style=\"min-height:1.5em\"><li><p style=\"min-height:1.5em\">Cultivated a community of more than 650,000 active developers and builders</p></li><li><p style=\"min-height:1.5em\">Earned 210K+ GitHub stars, making us one of the world’s Top 40 most popular projects</p></li><li><p style=\"min-height:1.5em\">Backed by top investors, from Sequoia’s first German seed to our SAP's recent strategic investment - bringing us to a $5.2bn valuation</p></li><li><p style=\"min-height:1.5em\">Built an awesome culture (check out our latest <a target=\"_blank\" rel=\"noopener noreferrer nofollow\" href=\"https://www.youtube.com/watch?v=BepFjeYpV2k&amp;feature=youtu.be\">offsite</a>)</p></li></ul><p style=\"min-height:1.5em\"><br />That’s the company we’ve built. Now we’d love to see what <em>you </em>can build. If you’re applying, try n8n out - whether you’re technical or not - and share a screenshot of your first workflow with us. The easiest place to start is here: <a target=\"_blank\" rel=\"noopener noreferrer nofollow\" href=\"http://app.n8n.cloud/register\"><u>app.n8n.cloud/register</u></a>.</p><p style=\"min-height:1.5em\"></p><p style=\"min-height:1.5em\">We’re in a defining moment of an incredible journey. Come and build with us.</p><h2><strong>About the role</strong></h2><p style=\"min-height:1.5em\">As a Solutions Engineer, you will be the primary technical partner for our Enterprise sales engagements. You’ll work closely with Account Executives to guide prospects through technical discovery, product evaluations, and proofs of concept — helping them validate that n8n can operate securely, reliably, and at scale in their environment.</p><p style=\"min-height:1.5em\">This is a customer-facing, hands-on role focused on complex Enterprise use cases. You will spend your time working directly with technical stakeholders, leading technical conversations, and ensuring Enterprise customers clearly understand how n8n fits into their systems and processes.</p><p style=\"min-height:1.5em\"></p><h2><strong>What You’ll Be Doing</strong></h2><ul style=\"min-height:1.5em\"><li><p style=\"min-height:1.5em\">Lead Enterprise technical discovery, deep-dive calls, and tailored demos, showing how n8n fits into complex customer environments while addressing security, scalability, and reliability requirements</p></li><li><p style=\"min-height:1.5em\">Partner closely with Account Executives to assess technical fit, shape deal strategy, and handle technical objections, delivering demos grounded in real Enterprise workflows and use cases</p></li><li><p style=\"min-height:1.5em\">Own Enterprise POCs end-to-end, from scoping success criteria to hands-on technical guidance throughout the evaluation</p></li><li><p style=\"min-height:1.5em\">Help customers validate n8n in real-world conditions and capture POC learnings to improve qualification, conversion, and handoff to Solution Architecture/Customer Success</p></li><li><p style=\"min-height:1.5em\">Build strong relationships with IT, Security, Platform, and Engineering stakeholders, acting as the primary technical contact during Enterprise evaluations</p></li><li><p style=\"min-height:1.5em\">Clearly explain n8n’s approach to security, deployment, governance, and scale, helping customers plan adoption beyond their first use case</p></li><li><p style=\"min-height:1.5em\">Collaborate with Sales to improve Enterprise technical discovery, demos, and POC frameworks</p></li><li><p style=\"min-height:1.5em\">Provide structured feedback from Enterprise customers to Product and Engineering, and contribute to enablement materials that strengthen Enterprise sales motions</p><p style=\"min-height:1.5em\"></p></li></ul><h1><strong>Must-have</strong></h1><p style=\"min-height:1.5em\"><strong>💼 Sales Engineering Experience: </strong>You have 6+ years of experience in a technical pre-sales or Sales Engineering role, ideally within B2B SaaS, with direct exposure to enterprise customers</p><p style=\"min-height:1.5em\"><strong>🗣 Excellent Communication Skills: </strong>You can clearly articulate complex technical concepts to both technical and non-technical audiences and confidently engage with enterprise stakeholders</p><p style=\"min-height:1.5em\"><strong>🌐 Commercial Acumen: </strong>You understand sales processes and can creatively translate customer requirements into scalable technical solutions</p><p style=\"min-height:1.5em\"><strong>🤝 Relationship Building: </strong>You excel at building and maintaining relationships with clients, particularly within infrastructure teams on deployment requirements</p><p style=\"min-height:1.5em\"><strong>🔧 Strong Technical Proficiency: You bring hands-on experience with:</strong></p><ul style=\"min-height:1.5em\"><li><p style=\"min-height:1.5em\">API integrations, OAuth, and authentication/authorization concepts</p></li><li><p style=\"min-height:1.5em\">JavaScript and/or Python for scripting, integrations, or demos</p></li><li><p style=\"min-height:1.5em\">Containerization and orchestration concepts (Docker, Kubernetes)</p></li><li><p style=\"min-height:1.5em\">CI/CD and DevOps practices, including integrating applications into CI/CD pipelines</p></li><li><p style=\"min-height:1.5em\">Networking fundamentals, security best practices, and observability concepts</p></li></ul><p style=\"min-height:1.5em\"><strong>☁️ Cloud &amp; Infrastructure Awareness: </strong>You have a solid understanding of at least one major cloud platform (AWS, GCP, or Azure) and common cloud services used in modern SaaS architectures</p><p style=\"min-height:1.5em\"><strong>🚀 Startup Experience: </strong>You thrive in fast-paced, high-ownership startup environments and enjoy wearing multiple hats</p><p style=\"min-height:1.5em\"><strong>✈️ Travel-Ready: </strong>You’re open to occasional travel and onboarding sessions with the team in EMEA as needed</p><p style=\"min-height:1.5em\"></p><h1><strong>Nice-to-have</strong></h1><ul style=\"min-height:1.5em\"><li><p style=\"min-height:1.5em\"><strong>🤖 AI &amp; Automation Experience: </strong>Hands-on experience or strong familiarity with AI/LLM platforms, including concepts such as:</p><ul style=\"min-height:1.5em\"><li><p style=\"min-height:1.5em\">LLMs, RAG (Retrieval-Augmented Generation), agents, and orchestration frameworks</p></li><li><p style=\"min-height:1.5em\">Integrating AI capabilities into workflows or customer-facing solutions</p></li><li><p style=\"min-height:1.5em\">Exposure to ML infrastructure or AI-enabled automation platforms</p></li></ul></li></ul><ul style=\"min-height:1.5em\"><li><p style=\"min-height:1.5em\"><strong>🎓 Advanced Technical Background:</strong> You hold a degree in Computer Science, Engineering, or a similar technical training</p></li><li><p style=\"min-height:1.5em\">🌱 <strong>Community &amp; Open Source Engagement: </strong>You are active in technical communities or have experience contributing to or working with open-source projects</p></li><li><p style=\"min-height:1.5em\">🛠 <strong>Product Familiarity: </strong>Experience with n8n or similar workflow automation, integration, or iPaaS tools</p></li><li><p style=\"min-height:1.5em\">📊 <strong>Data-Driven Mindset: </strong>You’re comfortable collecting, analyzing, and using data to improve pre-sales processes, POCs, and customer outcomes</p></li></ul><p style=\"min-height:1.5em\"><em>n8n is an equal opportunity employer and does not discriminate on the basis of race, religion, colour, national origin, gender, sexual orientation, gender identity, age, marital status, veteran status, or disability status.</em></p><p style=\"min-height:1.5em\"><em>We can sponsor visas to Germany; for any other country, you need to have existing right to work.</em></p><p style=\"min-height:1.5em\"><em><strong>Our company language is English.</strong></em></p><p style=\"min-height:1.5em\"><em>You care about diversity and inclusion? We do too! Check out our </em><a target=\"_blank\" rel=\"noopener noreferrer nofollow\" href=\"https://www.notion.so/Diversity-inclusion-and-belonging-n8n-c1bec2fff536422d868b1a438d990e35?pvs=21\"><em>Diversity, Inclusion and Belonging initiatives at n8n</em></a><em> (</em><a target=\"_blank\" rel=\"noopener noreferrer nofollow\" href=\"https://www.notion.so/n8n/Diversity-inclusion-and-belonging-n8n-c1bec2fff536422d868b1a438d990e35\"><em>https://www.notion.so/n8n/Diversity-inclusion-and-belonging-n8n-c1bec2fff536422d868b1a438d990e35</em></a><em>).</em></p><h2></h2><p style=\"min-height:1.5em\"><em><strong>Location disclaimer:</strong> If you see multiple job postings for the same role, it is most likely because we're hiring remotely for this role and posting in different locations to make sure every potential candidate can see the role. Please apply to the location you're the most likely to work from in the future. </em></p><p style=\"min-height:1.5em\"></p><h2><strong>Benefits </strong></h2><ul style=\"min-height:1.5em\"><li><p style=\"min-height:1.5em\"><strong>Competitive compensation</strong> 💸 – We offer fair and attractive pay.</p></li><li><p style=\"min-height:1.5em\"><strong>Ownership</strong> 💪 – Our core value is to “empower others,” and we mean it—you’ll get a slice of n8n with equity.</p></li><li><p style=\"min-height:1.5em\"><strong>Work/life balance</strong> 🏖️ – We work hard but ensure you have time to recharge:</p><ul style=\"min-height:1.5em\"><li><p style=\"min-height:1.5em\"><strong>Europe:</strong> 30 days of vacation, plus public holidays wherever you are.</p></li><li><p style=\"min-height:1.5em\"><strong>US:</strong> 20 vacation days, 8 sick days, plus public holidays wherever you are.</p></li></ul></li><li><p style=\"min-height:1.5em\"><strong>Health &amp; wellness</strong> 🩺 –</p><ul style=\"min-height:1.5em\"><li><p style=\"min-height:1.5em\"><strong>Europe:</strong> We provide benefits according to local country norms.*</p></li><li><p style=\"min-height:1.5em\"><strong>US</strong>: Multiple low-premium, low-deductible medical plans with coverage for individuals and families—plus a no-cost premium HDHP option with a pre-seeded HSA—along with dental and vision coverage.</p></li></ul></li><li><p style=\"min-height:1.5em\"><strong>Future planning</strong> 💰 –</p><ul style=\"min-height:1.5em\"><li><p style=\"min-height:1.5em\"><strong>Europe:</strong> We provide pension contributions according to local country norms.*</p></li><li><p style=\"min-height:1.5em\"><strong>US:</strong> 401(k) retirement plan with a 4% employer match.</p></li></ul></li><li><p style=\"min-height:1.5em\"><strong>Financial security</strong> 🛡️ –</p><ul style=\"min-height:1.5em\"><li><p style=\"min-height:1.5em\"><strong>Europe:</strong> We provide benefits according to local country norms.*</p></li><li><p style=\"min-height:1.5em\"><strong>US: </strong>Company-paid short-term and long-term disability insurance, plus life insurance to support you and your loved ones.</p></li></ul></li><li><p style=\"min-height:1.5em\"><strong>Career growth</strong> 📈 – We hire rising stars who grow with us! You’ll get €1K (or equivalent) per year to spend on courses, books, events, or coaching to level up your skills.</p></li><li><p style=\"min-height:1.5em\"><strong>A passionate team</strong> 🤩 – We love our product, and we prove it with regular hackathons where we see who can build the coolest thing with it!</p></li><li><p style=\"min-height:1.5em\"><strong>Remote-first</strong> 🌏 – Our team works remotely across Europe, with regular off-sites for team bonding. Some roles, like sales in the US, are hybrid—please check the job description.</p></li><li><p style=\"min-height:1.5em\"><strong>Giving back</strong> 🤝 – We're big fans of open source, and you'll get $100 per month to support projects you care about.</p></li><li><p style=\"min-height:1.5em\"><strong>Transparency</strong> 🙏 – We all know what everyone’s working on, how the company is doing—the whole shebang.</p></li></ul><p style=\"min-height:1.5em\"><em>*Country and/or State specific details provided in your employment agreement.</em></p>",
+      "descriptionPlain": "The AI orchestration of your wildest imagination.\n\nn8n is the open workflow orchestration platform built for the new era of AI. We give technical teams the freedom of code with the speed of no-code, so they can automate faster, smarter, and without limits. Backed by a fiercely inventive community and 500+ builder-approved integrations, we’re changing the way people bring systems together and scale ideas for impact.\n\n\n\nSince our founding in 2019, we’ve grown into a diverse team of over 450 - working across Europe and the US, connected by a shared builder spirit and with our centre of gravity in Berlin. Along the way, we’ve:\n\n\n\n - Cultivated a community of more than 650,000 active developers and builders\n\n - Earned 210K+ GitHub stars, making us one of the world’s Top 40 most popular projects\n\n - Backed by top investors, from Sequoia’s first German seed to our SAP's recent strategic investment - bringing us to a $5.2bn valuation\n\n - Built an awesome culture (check out our latest offsite https://www.youtube.com/watch?v=BepFjeYpV2k&feature=youtu.be)\n\n\nThat’s the company we’ve built. Now we’d love to see what you can build. If you’re applying, try n8n out - whether you’re technical or not - and share a screenshot of your first workflow with us. The easiest place to start is here: app.n8n.cloud/register http://app.n8n.cloud/register.\n\n\n\nWe’re in a defining moment of an incredible journey. Come and build with us.\n\n\nABOUT THE ROLE\n\nAs a Solutions Engineer, you will be the primary technical partner for our Enterprise sales engagements. You’ll work closely with Account Executives to guide prospects through technical discovery, product evaluations, and proofs of concept — helping them validate that n8n can operate securely, reliably, and at scale in their environment.\n\nThis is a customer-facing, hands-on role focused on complex Enterprise use cases. You will spend your time working directly with technical stakeholders, leading technical conversations, and ensuring Enterprise customers clearly understand how n8n fits into their systems and processes.\n\n\n\n\nWHAT YOU’LL BE DOING\n\n - Lead Enterprise technical discovery, deep-dive calls, and tailored demos, showing how n8n fits into complex customer environments while addressing security, scalability, and reliability requirements\n\n - Partner closely with Account Executives to assess technical fit, shape deal strategy, and handle technical objections, delivering demos grounded in real Enterprise workflows and use cases\n\n - Own Enterprise POCs end-to-end, from scoping success criteria to hands-on technical guidance throughout the evaluation\n\n - Help customers validate n8n in real-world conditions and capture POC learnings to improve qualification, conversion, and handoff to Solution Architecture/Customer Success\n\n - Build strong relationships with IT, Security, Platform, and Engineering stakeholders, acting as the primary technical contact during Enterprise evaluations\n\n - Clearly explain n8n’s approach to security, deployment, governance, and scale, helping customers plan adoption beyond their first use case\n\n - Collaborate with Sales to improve Enterprise technical discovery, demos, and POC frameworks\n\n - Provide structured feedback from Enterprise customers to Product and Engineering, and contribute to enablement materials that strengthen Enterprise sales motions\n   \n   \n\n\nMUST-HAVE\n\n💼 Sales Engineering Experience: You have 6+ years of experience in a technical pre-sales or Sales Engineering role, ideally within B2B SaaS, with direct exposure to enterprise customers\n\n🗣 Excellent Communication Skills: You can clearly articulate complex technical concepts to both technical and non-technical audiences and confidently engage with enterprise stakeholders\n\n🌐 Commercial Acumen: You understand sales processes and can creatively translate customer requirements into scalable technical solutions\n\n🤝 Relationship Building: You excel at building and maintaining relationships with clients, particularly within infrastructure teams on deployment requirements\n\n🔧 Strong Technical Proficiency: You bring hands-on experience with:\n\n - API integrations, OAuth, and authentication/authorization concepts\n\n - JavaScript and/or Python for scripting, integrations, or demos\n\n - Containerization and orchestration concepts (Docker, Kubernetes)\n\n - CI/CD and DevOps practices, including integrating applications into CI/CD pipelines\n\n - Networking fundamentals, security best practices, and observability concepts\n\n☁️ Cloud & Infrastructure Awareness: You have a solid understanding of at least one major cloud platform (AWS, GCP, or Azure) and common cloud services used in modern SaaS architectures\n\n🚀 Startup Experience: You thrive in fast-paced, high-ownership startup environments and enjoy wearing multiple hats\n\n✈️ Travel-Ready: You’re open to occasional travel and onboarding sessions with the team in EMEA as needed\n\n\n\n\nNICE-TO-HAVE\n\n - 🤖 AI & Automation Experience: Hands-on experience or strong familiarity with AI/LLM platforms, including concepts such as:\n   \n   - LLMs, RAG (Retrieval-Augmented Generation), agents, and orchestration frameworks\n   \n   - Integrating AI capabilities into workflows or customer-facing solutions\n   \n   - Exposure to ML infrastructure or AI-enabled automation platforms\n\n - 🎓 Advanced Technical Background: You hold a degree in Computer Science, Engineering, or a similar technical training\n\n - 🌱 Community & Open Source Engagement: You are active in technical communities or have experience contributing to or working with open-source projects\n\n - 🛠 Product Familiarity: Experience with n8n or similar workflow automation, integration, or iPaaS tools\n\n - 📊 Data-Driven Mindset: You’re comfortable collecting, analyzing, and using data to improve pre-sales processes, POCs, and customer outcomes\n\nn8n is an equal opportunity employer and does not discriminate on the basis of race, religion, colour, national origin, gender, sexual orientation, gender identity, age, marital status, veteran status, or disability status.\n\nWe can sponsor visas to Germany; for any other country, you need to have existing right to work.\n\nOur company language is English.\n\nYou care about diversity and inclusion? We do too! Check out our Diversity, Inclusion and Belonging initiatives at n8n https://www.notion.so/Diversity-inclusion-and-belonging-n8n-c1bec2fff536422d868b1a438d990e35?pvs=21 (https://www.notion.so/n8n/Diversity-inclusion-and-belonging-n8n-c1bec2fff536422d868b1a438d990e35).\n\n\n\n\nLocation disclaimer: If you see multiple job postings for the same role, it is most likely because we're hiring remotely for this role and posting in different locations to make sure every potential candidate can see the role. Please apply to the location you're the most likely to work from in the future. \n\n\n\n\nBENEFITS \n\n - Competitive compensation 💸 – We offer fair and attractive pay.\n\n - Ownership 💪 – Our core value is to “empower others,” and we mean it—you’ll get a slice of n8n with equity.\n\n - Work/life balance 🏖️ – We work hard but ensure you have time to recharge:\n   \n   - Europe: 30 days of vacation, plus public holidays wherever you are.\n   \n   - US: 20 vacation days, 8 sick days, plus public holidays wherever you are.\n\n - Health & wellness 🩺 –\n   \n   - Europe: We provide benefits according to local country norms.*\n   \n   - US: Multiple low-premium, low-deductible medical plans with coverage for individuals and families—plus a no-cost premium HDHP option with a pre-seeded HSA—along with dental and vision coverage.\n\n - Future planning 💰 –\n   \n   - Europe: We provide pension contributions according to local country norms.*\n   \n   - US: 401(k) retirement plan with a 4% employer match.\n\n - Financial security 🛡️ –\n   \n   - Europe: We provide benefits according to local country norms.*\n   \n   - US: Company-paid short-term and long-term disability insurance, plus life insurance to support you and your loved ones.\n\n - Career growth 📈 – We hire rising stars who grow with us! You’ll get €1K (or equivalent) per year to spend on courses, books, events, or coaching to level up your skills.\n\n - A passionate team 🤩 – We love our product, and we prove it with regular hackathons where we see who can build the coolest thing with it!\n\n - Remote-first 🌏 – Our team works remotely across Europe, with regular off-sites for team bonding. Some roles, like sales in the US, are hybrid—please check the job description.\n\n - Giving back 🤝 – We're big fans of open source, and you'll get $100 per month to support projects you care about.\n\n - Transparency 🙏 – We all know what everyone’s working on, how the company is doing—the whole shebang.\n\n*Country and/or State specific details provided in your employment agreement.",
+      "compensation": {
+        "compensationTierSummary": null,
+        "scrapeableCompensationSalarySummary": null,
+        "compensationTiers": [],
+        "summaryComponents": []
+      }
+    },
+    {
+      "id": "a259b31d-3df5-4bc0-9feb-865e85016fba",
+      "title": "GTM (German-speaking) Talent Pool",
+      "department": "Sales",
+      "team": "Sales",
+      "employmentType": "FullTime",
+      "location": "Germany",
+      "shouldDisplayCompensationOnJobPostings": false,
+      "secondaryLocations": [],
+      "publishedAt": "2025-10-09T08:50:25.191+00:00",
+      "isListed": true,
+      "isRemote": true,
+      "workplaceType": "Remote",
+      "address": {
+        "postalAddress": {
+          "addressCountry": "Germany"
+        }
+      },
+      "jobUrl": "https://jobs.ashbyhq.com/n8n/a259b31d-3df5-4bc0-9feb-865e85016fba",
+      "applyUrl": "https://jobs.ashbyhq.com/n8n/a259b31d-3df5-4bc0-9feb-865e85016fba/application",
+      "descriptionHtml": "<p style=\"min-height:1.5em\"><strong>The AI orchestration of your wildest imagination.</strong></p><p style=\"min-height:1.5em\">n8n is the open workflow orchestration platform built for the new era of AI. We give technical teams the freedom of code with the speed of no-code, so they can automate faster, smarter, and without limits. Backed by a fiercely inventive community and 500+ builder-approved integrations, we’re changing the way people bring systems together and scale ideas for impact.</p><p style=\"min-height:1.5em\"></p><p style=\"min-height:1.5em\">Since our founding in 2019, we’ve grown into a diverse team of over 450 - working across Europe and the US, connected by a shared builder spirit and with our centre of gravity in Berlin. Along the way, we’ve:</p><p style=\"min-height:1.5em\"></p><ul style=\"min-height:1.5em\"><li><p style=\"min-height:1.5em\">Cultivated a community of more than 650,000 active developers and builders</p></li><li><p style=\"min-height:1.5em\">Earned 210K+ GitHub stars, making us one of the world’s Top 40 most popular projects</p></li><li><p style=\"min-height:1.5em\">Backed by top investors, from Sequoia’s first German seed to our SAP's recent strategic investment - bringing us to a $5.2bn valuation</p></li><li><p style=\"min-height:1.5em\">Built an awesome culture (check out our latest <a target=\"_blank\" rel=\"noopener noreferrer nofollow\" href=\"https://www.youtube.com/watch?v=BepFjeYpV2k&amp;feature=youtu.be\">offsite</a>)</p></li></ul><p style=\"min-height:1.5em\"><br />That’s the company we’ve built. Now we’d love to see what <em>you </em>can build. If you’re applying, try n8n out - whether you’re technical or not - and share a screenshot of your first workflow with us. The easiest place to start is here: <a target=\"_blank\" rel=\"noopener noreferrer nofollow\" href=\"http://app.n8n.cloud/register\"><u>app.n8n.cloud/register</u></a>.</p><p style=\"min-height:1.5em\"></p><p style=\"min-height:1.5em\">We’re in a defining moment of an incredible journey. Come and build with us.</p><p style=\"min-height:1.5em\">Are you a <strong>German-speaking professional</strong> with a passion for <strong>technical sales and customer success</strong> in the SaaS world?<br />We’re always looking to connect with driven people who love helping customers solve real problems through automation.</p><p style=\"min-height:1.5em\">This isn’t a live opening — it’s an invitation to join our <strong>GTM Talent Pool</strong> at <strong>n8n</strong>, where we keep in touch with talented individuals for future roles in our <strong>Sales, Customer Success, and Solutions Engineering</strong> teams.</p><h3>🚀 Why join?</h3><p style=\"min-height:1.5em\">At n8n, we’re building an open, powerful automation platform that enables anyone to connect tools and automate workflows — with or without code. Our commercial teams play a key role in helping customers understand how n8n can transform their operations, whether that’s through product demos, solution design, or long-term customer success.</p><h3>🌍 What this could lead to</h3><p style=\"min-height:1.5em\">By joining the talent pool, you’ll stay in touch for potential future opportunities such as:</p><ul style=\"min-height:1.5em\"><li><p style=\"min-height:1.5em\"><strong>Account Executive (AE)</strong> – guiding prospects through complex sales cycles</p></li><li><p style=\"min-height:1.5em\"><strong>Sales Development Representative (SDR)</strong> – driving pipeline and connecting with inbound leads</p></li><li><p style=\"min-height:1.5em\"><strong>Customer Success Manager (CSM)</strong> – helping customers achieve success and grow their usage</p></li><li><p style=\"min-height:1.5em\"><strong>Solutions Engineer (SE)</strong> – bridging technical expertise and customer needs through hands-on problem solving</p></li></ul><h3>🤝 What to expect</h3><p style=\"min-height:1.5em\">This is <strong>not an active job opening</strong>.<br />If a future opportunity aligns with your background and interests, our team will reach out directly.</p><p style=\"min-height:1.5em\">In the meantime, you can:</p><ul style=\"min-height:1.5em\"><li><p style=\"min-height:1.5em\">Follow us on <a target=\"_blank\" rel=\"noopener\" class=\"decorated-link\" href=\"https://www.linkedin.com/company/n8n-io\">LinkedIn</a> to stay updated</p></li><li><p style=\"min-height:1.5em\">Explore our product and community at <a target=\"_blank\" rel=\"noopener noreferrer nofollow\" href=\"http://n8n.io\">n8n.io</a></p></li></ul><p style=\"min-height:1.5em\">If you’re excited about automation, SaaS, and building meaningful relationships with customers, we’d love to stay connected.</p><p style=\"min-height:1.5em\"><em>n8n is an equal opportunity employer and does not discriminate on the basis of race, religion, colour, national origin, gender, sexual orientation, gender identity, age, marital status, veteran status, or disability status.</em></p><p style=\"min-height:1.5em\"><em>We can sponsor visas to Germany; for any other country, you need to have existing right to work.</em></p><p style=\"min-height:1.5em\"><em><strong>Our company language is English.</strong></em></p><p style=\"min-height:1.5em\"><em>You care about diversity and inclusion? We do too! Check out our </em><a target=\"_blank\" rel=\"noopener noreferrer nofollow\" href=\"https://www.notion.so/Diversity-inclusion-and-belonging-n8n-c1bec2fff536422d868b1a438d990e35?pvs=21\"><em>Diversity, Inclusion and Belonging initiatives at n8n</em></a><em> (</em><a target=\"_blank\" rel=\"noopener noreferrer nofollow\" href=\"https://www.notion.so/n8n/Diversity-inclusion-and-belonging-n8n-c1bec2fff536422d868b1a438d990e35\"><em>https://www.notion.so/n8n/Diversity-inclusion-and-belonging-n8n-c1bec2fff536422d868b1a438d990e35</em></a><em>).</em></p><h2></h2><p style=\"min-height:1.5em\"><em><strong>Location disclaimer:</strong> If you see multiple job postings for the same role, it is most likely because we're hiring remotely for this role and posting in different locations to make sure every potential candidate can see the role. Please apply to the location you're the most likely to work from in the future. </em></p><p style=\"min-height:1.5em\"></p><h2><strong>Benefits </strong></h2><ul style=\"min-height:1.5em\"><li><p style=\"min-height:1.5em\"><strong>Competitive compensation</strong> 💸 – We offer fair and attractive pay.</p></li><li><p style=\"min-height:1.5em\"><strong>Ownership</strong> 💪 – Our core value is to “empower others,” and we mean it—you’ll get a slice of n8n with equity.</p></li><li><p style=\"min-height:1.5em\"><strong>Work/life balance</strong> 🏖️ – We work hard but ensure you have time to recharge:</p><ul style=\"min-height:1.5em\"><li><p style=\"min-height:1.5em\"><strong>Europe:</strong> 30 days of vacation, plus public holidays wherever you are.</p></li><li><p style=\"min-height:1.5em\"><strong>US:</strong> 20 vacation days, 8 sick days, plus public holidays wherever you are.</p></li></ul></li><li><p style=\"min-height:1.5em\"><strong>Health &amp; wellness</strong> 🩺 –</p><ul style=\"min-height:1.5em\"><li><p style=\"min-height:1.5em\"><strong>Europe:</strong> We provide benefits according to local country norms.*</p></li><li><p style=\"min-height:1.5em\"><strong>US</strong>: Multiple low-premium, low-deductible medical plans with coverage for individuals and families—plus a no-cost premium HDHP option with a pre-seeded HSA—along with dental and vision coverage.</p></li></ul></li><li><p style=\"min-height:1.5em\"><strong>Future planning</strong> 💰 –</p><ul style=\"min-height:1.5em\"><li><p style=\"min-height:1.5em\"><strong>Europe:</strong> We provide pension contributions according to local country norms.*</p></li><li><p style=\"min-height:1.5em\"><strong>US:</strong> 401(k) retirement plan with a 4% employer match.</p></li></ul></li><li><p style=\"min-height:1.5em\"><strong>Financial security</strong> 🛡️ –</p><ul style=\"min-height:1.5em\"><li><p style=\"min-height:1.5em\"><strong>Europe:</strong> We provide benefits according to local country norms.*</p></li><li><p style=\"min-height:1.5em\"><strong>US: </strong>Company-paid short-term and long-term disability insurance, plus life insurance to support you and your loved ones.</p></li></ul></li><li><p style=\"min-height:1.5em\"><strong>Career growth</strong> 📈 – We hire rising stars who grow with us! You’ll get €1K (or equivalent) per year to spend on courses, books, events, or coaching to level up your skills.</p></li><li><p style=\"min-height:1.5em\"><strong>A passionate team</strong> 🤩 – We love our product, and we prove it with regular hackathons where we see who can build the coolest thing with it!</p></li><li><p style=\"min-height:1.5em\"><strong>Remote-first</strong> 🌏 – Our team works remotely across Europe, with regular off-sites for team bonding. Some roles, like sales in the US, are hybrid—please check the job description.</p></li><li><p style=\"min-height:1.5em\"><strong>Giving back</strong> 🤝 – We're big fans of open source, and you'll get $100 per month to support projects you care about.</p></li><li><p style=\"min-height:1.5em\"><strong>Transparency</strong> 🙏 – We all know what everyone’s working on, how the company is doing—the whole shebang.</p></li></ul><p style=\"min-height:1.5em\"><em>*Country and/or State specific details provided in your employment agreement.</em></p>",
+      "descriptionPlain": "The AI orchestration of your wildest imagination.\n\nn8n is the open workflow orchestration platform built for the new era of AI. We give technical teams the freedom of code with the speed of no-code, so they can automate faster, smarter, and without limits. Backed by a fiercely inventive community and 500+ builder-approved integrations, we’re changing the way people bring systems together and scale ideas for impact.\n\n\n\nSince our founding in 2019, we’ve grown into a diverse team of over 450 - working across Europe and the US, connected by a shared builder spirit and with our centre of gravity in Berlin. Along the way, we’ve:\n\n\n\n - Cultivated a community of more than 650,000 active developers and builders\n\n - Earned 210K+ GitHub stars, making us one of the world’s Top 40 most popular projects\n\n - Backed by top investors, from Sequoia’s first German seed to our SAP's recent strategic investment - bringing us to a $5.2bn valuation\n\n - Built an awesome culture (check out our latest offsite https://www.youtube.com/watch?v=BepFjeYpV2k&feature=youtu.be)\n\n\nThat’s the company we’ve built. Now we’d love to see what you can build. If you’re applying, try n8n out - whether you’re technical or not - and share a screenshot of your first workflow with us. The easiest place to start is here: app.n8n.cloud/register http://app.n8n.cloud/register.\n\n\n\nWe’re in a defining moment of an incredible journey. Come and build with us.\n\nAre you a German-speaking professional with a passion for technical sales and customer success in the SaaS world?\nWe’re always looking to connect with driven people who love helping customers solve real problems through automation.\n\nThis isn’t a live opening — it’s an invitation to join our GTM Talent Pool at n8n, where we keep in touch with talented individuals for future roles in our Sales, Customer Success, and Solutions Engineering teams.\n\n\n🚀 WHY JOIN?\n\nAt n8n, we’re building an open, powerful automation platform that enables anyone to connect tools and automate workflows — with or without code. Our commercial teams play a key role in helping customers understand how n8n can transform their operations, whether that’s through product demos, solution design, or long-term customer success.\n\n\n🌍 WHAT THIS COULD LEAD TO\n\nBy joining the talent pool, you’ll stay in touch for potential future opportunities such as:\n\n - Account Executive (AE) – guiding prospects through complex sales cycles\n\n - Sales Development Representative (SDR) – driving pipeline and connecting with inbound leads\n\n - Customer Success Manager (CSM) – helping customers achieve success and grow their usage\n\n - Solutions Engineer (SE) – bridging technical expertise and customer needs through hands-on problem solving\n\n\n🤝 WHAT TO EXPECT\n\nThis is not an active job opening.\nIf a future opportunity aligns with your background and interests, our team will reach out directly.\n\nIn the meantime, you can:\n\n - Follow us on LinkedIn https://www.linkedin.com/company/n8n-io to stay updated\n\n - Explore our product and community at n8n.io http://n8n.io\n\nIf you’re excited about automation, SaaS, and building meaningful relationships with customers, we’d love to stay connected.\n\nn8n is an equal opportunity employer and does not discriminate on the basis of race, religion, colour, national origin, gender, sexual orientation, gender identity, age, marital status, veteran status, or disability status.\n\nWe can sponsor visas to Germany; for any other country, you need to have existing right to work.\n\nOur company language is English.\n\nYou care about diversity and inclusion? We do too! Check out our Diversity, Inclusion and Belonging initiatives at n8n https://www.notion.so/Diversity-inclusion-and-belonging-n8n-c1bec2fff536422d868b1a438d990e35?pvs=21 (https://www.notion.so/n8n/Diversity-inclusion-and-belonging-n8n-c1bec2fff536422d868b1a438d990e35).\n\n\n\n\nLocation disclaimer: If you see multiple job postings for the same role, it is most likely because we're hiring remotely for this role and posting in different locations to make sure every potential candidate can see the role. Please apply to the location you're the most likely to work from in the future. \n\n\n\n\nBENEFITS \n\n - Competitive compensation 💸 – We offer fair and attractive pay.\n\n - Ownership 💪 – Our core value is to “empower others,” and we mean it—you’ll get a slice of n8n with equity.\n\n - Work/life balance 🏖️ – We work hard but ensure you have time to recharge:\n   \n   - Europe: 30 days of vacation, plus public holidays wherever you are.\n   \n   - US: 20 vacation days, 8 sick days, plus public holidays wherever you are.\n\n - Health & wellness 🩺 –\n   \n   - Europe: We provide benefits according to local country norms.*\n   \n   - US: Multiple low-premium, low-deductible medical plans with coverage for individuals and families—plus a no-cost premium HDHP option with a pre-seeded HSA—along with dental and vision coverage.\n\n - Future planning 💰 –\n   \n   - Europe: We provide pension contributions according to local country norms.*\n   \n   - US: 401(k) retirement plan with a 4% employer match.\n\n - Financial security 🛡️ –\n   \n   - Europe: We provide benefits according to local country norms.*\n   \n   - US: Company-paid short-term and long-term disability insurance, plus life insurance to support you and your loved ones.\n\n - Career growth 📈 – We hire rising stars who grow with us! You’ll get €1K (or equivalent) per year to spend on courses, books, events, or coaching to level up your skills.\n\n - A passionate team 🤩 – We love our product, and we prove it with regular hackathons where we see who can build the coolest thing with it!\n\n - Remote-first 🌏 – Our team works remotely across Europe, with regular off-sites for team bonding. Some roles, like sales in the US, are hybrid—please check the job description.\n\n - Giving back 🤝 – We're big fans of open source, and you'll get $100 per month to support projects you care about.\n\n - Transparency 🙏 – We all know what everyone’s working on, how the company is doing—the whole shebang.\n\n*Country and/or State specific details provided in your employment agreement.",
+      "compensation": {
+        "compensationTierSummary": null,
+        "scrapeableCompensationSalarySummary": null,
+        "compensationTiers": [],
+        "summaryComponents": []
+      }
+    },
+    {
+      "id": "53da0231-00c9-4aae-80e3-16d3a93c3381",
+      "title": "Senior Solutions Engineer | East Coast/Central - Remote",
+      "department": "Sales",
+      "team": "Solutions Engineering",
+      "employmentType": "FullTime",
+      "location": "Boston, Massachusetts, United States",
+      "shouldDisplayCompensationOnJobPostings": true,
+      "secondaryLocations": [
+        {
+          "location": "Pennsylvania, United States",
+          "address": {
+            "postalAddress": {
+              "addressRegion": "Pennsylvania",
+              "addressCountry": "United States"
+            }
+          }
+        },
+        {
+          "location": "Florida, United States",
+          "address": {
+            "postalAddress": {
+              "addressRegion": "Florida",
+              "addressCountry": "United States"
+            }
+          }
+        },
+        {
+          "location": "New York, United States",
+          "address": {
+            "postalAddress": {
+              "addressRegion": "New York",
+              "addressCountry": "United States",
+              "addressLocality": ""
+            }
+          }
+        },
+        {
+          "location": "Massachusetts, United States",
+          "address": {
+            "postalAddress": {
+              "addressRegion": "Massachusetts",
+              "addressCountry": "United States"
+            }
+          }
+        },
+        {
+          "location": "Virginia, United States",
+          "address": {
+            "postalAddress": {
+              "addressRegion": "Virginia",
+              "addressCountry": "United States"
+            }
+          }
+        },
+        {
+          "location": "Illinois, United States",
+          "address": {
+            "postalAddress": {
+              "addressRegion": "Illinois",
+              "addressCountry": "United States"
+            }
+          }
+        },
+        {
+          "location": "Georgia, United States",
+          "address": {
+            "postalAddress": {
+              "addressRegion": "Georgia",
+              "addressCountry": "United States",
+              "addressLocality": ""
+            }
+          }
+        },
+        {
+          "location": "Colorado, United States",
+          "address": {
+            "postalAddress": {
+              "addressRegion": "Colorado",
+              "addressCountry": "United States",
+              "addressLocality": ""
+            }
+          }
+        },
+        {
+          "location": "New Jersey, United States",
+          "address": {
+            "postalAddress": {
+              "addressRegion": "New Jersey",
+              "addressCountry": "United States"
+            }
+          }
+        },
+        {
+          "location": "North Carolina, United States",
+          "address": {
+            "postalAddress": {
+              "addressRegion": "North Carolina",
+              "addressCountry": "United States"
+            }
+          }
+        }
+      ],
+      "publishedAt": "2026-12-01T18:32:50.694+00:00",
+      "isListed": true,
+      "isRemote": true,
+      "workplaceType": "Remote",
+      "address": {
+        "postalAddress": {
+          "addressRegion": "Massachusetts",
+          "addressCountry": "United States",
+          "addressLocality": "Boston"
+        }
+      },
+      "jobUrl": "https://jobs.ashbyhq.com/n8n/53da0231-00c9-4aae-80e3-16d3a93c3381",
+      "applyUrl": "https://jobs.ashbyhq.com/n8n/53da0231-00c9-4aae-80e3-16d3a93c3381/application",
+      "descriptionHtml": "<p style=\"min-height:1.5em\"><strong>The AI orchestration of your wildest imagination.</strong></p><p style=\"min-height:1.5em\">n8n is the open workflow orchestration platform built for the new era of AI. We give technical teams the freedom of code with the speed of no-code, so they can automate faster, smarter, and without limits. Backed by a fiercely inventive community and 500+ builder-approved integrations, we’re changing the way people bring systems together and scale ideas for impact.</p><p style=\"min-height:1.5em\"></p><p style=\"min-height:1.5em\">Since our founding in 2019, we’ve grown into a diverse team of over 450 - working across Europe and the US, connected by a shared builder spirit and with our centre of gravity in Berlin. Along the way, we’ve:</p><p style=\"min-height:1.5em\"></p><ul style=\"min-height:1.5em\"><li><p style=\"min-height:1.5em\">Cultivated a community of more than 650,000 active developers and builders</p></li><li><p style=\"min-height:1.5em\">Earned 210K+ GitHub stars, making us one of the world’s Top 40 most popular projects</p></li><li><p style=\"min-height:1.5em\">Backed by top investors, from Sequoia’s first German seed to our SAP's recent strategic investment - bringing us to a $5.2bn valuation</p></li><li><p style=\"min-height:1.5em\">Built an awesome culture (check out our latest <a target=\"_blank\" rel=\"noopener noreferrer nofollow\" href=\"https://www.youtube.com/watch?v=BepFjeYpV2k&amp;feature=youtu.be\">offsite</a>)</p></li></ul><p style=\"min-height:1.5em\"><br />That’s the company we’ve built. Now we’d love to see what <em>you </em>can build. If you’re applying, try n8n out - whether you’re technical or not - and share a screenshot of your first workflow with us. The easiest place to start is here: <a target=\"_blank\" rel=\"noopener noreferrer nofollow\" href=\"http://app.n8n.cloud/register\"><u>app.n8n.cloud/register</u></a>.</p><p style=\"min-height:1.5em\"></p><p style=\"min-height:1.5em\">We’re in a defining moment of an incredible journey. Come and build with us.</p><h2><strong>About the role</strong></h2><p style=\"min-height:1.5em\">As a Solutions Engineer, you will be the primary technical partner for our Enterprise sales engagements. You’ll work closely with Account Executives to guide prospects through technical discovery, product evaluations, and proofs of concept — helping them validate that n8n can operate securely, reliably, and at scale in their environment.</p><p style=\"min-height:1.5em\">This is a customer-facing, hands-on role focused on complex Enterprise use cases. You will spend your time working directly with technical stakeholders, leading technical conversations, and ensuring Enterprise customers clearly understand how n8n fits into their systems and processes.</p><p style=\"min-height:1.5em\"></p><h2><strong>What You’ll Be Doing</strong></h2><ul style=\"min-height:1.5em\"><li><p style=\"min-height:1.5em\">Lead Enterprise technical discovery, deep-dive calls, and tailored demos, showing how n8n fits into complex customer environments while addressing security, scalability, and reliability requirements</p></li><li><p style=\"min-height:1.5em\">Partner closely with Account Executives to assess technical fit, shape deal strategy, and handle technical objections, delivering demos grounded in real Enterprise workflows and use cases</p></li><li><p style=\"min-height:1.5em\">Own Enterprise POCs end-to-end, from scoping success criteria to hands-on technical guidance throughout the evaluation</p></li><li><p style=\"min-height:1.5em\">Help customers validate n8n in real-world conditions and capture POC learnings to improve qualification, conversion, and handoff to Solution Architecture/Customer Success</p></li><li><p style=\"min-height:1.5em\">Build strong relationships with IT, Security, Platform, and Engineering stakeholders, acting as the primary technical contact during Enterprise evaluations</p></li><li><p style=\"min-height:1.5em\">Clearly explain n8n’s approach to security, deployment, governance, and scale, helping customers plan adoption beyond their first use case</p></li><li><p style=\"min-height:1.5em\">Collaborate with Sales to improve Enterprise technical discovery, demos, and POC frameworks</p></li><li><p style=\"min-height:1.5em\">Provide structured feedback from Enterprise customers to Product and Engineering, and contribute to enablement materials that strengthen Enterprise sales motions</p></li></ul><p style=\"min-height:1.5em\"></p><h1><strong>Requirements</strong></h1><p style=\"min-height:1.5em\"></p><h3><strong>Must-have</strong></h3><ul style=\"min-height:1.5em\"><li><p style=\"min-height:1.5em\"><strong>💼 Sales Engineering Experience:</strong> You have 6+ years of experience in a technical pre-sales or Sales Engineering role, ideally within B2B SaaS, with direct exposure to enterprise customers</p></li><li><p style=\"min-height:1.5em\"><strong>🗣 Excellent Communication Skills:</strong> You can clearly articulate complex technical concepts to both technical and non-technical audiences and confidently engage with enterprise stakeholders</p></li><li><p style=\"min-height:1.5em\"><strong>🌐 Commercial Acumen:</strong> You understand sales processes and can creatively translate customer requirements into scalable technical solutions</p></li><li><p style=\"min-height:1.5em\"><strong>🤝 Relationship Building:</strong> You excel at building and maintaining relationships with clients, particularly within infrastructure teams on deployment requirements</p></li><li><p style=\"min-height:1.5em\"><strong>🔧 Strong Technical Proficiency:</strong> You bring hands-on experience with:</p><ul style=\"min-height:1.5em\"><li><p style=\"min-height:1.5em\">API integrations, OAuth, and authentication/authorization concepts</p></li><li><p style=\"min-height:1.5em\">JavaScript and/or Python for scripting, integrations, or demos</p></li><li><p style=\"min-height:1.5em\">Containerization and orchestration concepts (Docker, Kubernetes)</p></li><li><p style=\"min-height:1.5em\">CI/CD and DevOps practices, including integrating applications into CI/CD pipelines</p></li><li><p style=\"min-height:1.5em\">Networking fundamentals, security best practices, and observability concepts</p></li></ul></li><li><p style=\"min-height:1.5em\">☁️ <strong>Cloud &amp; Infrastructure Awareness: </strong>You have a solid understanding of at least one major cloud platform (AWS, GCP, or Azure) and common cloud services used in modern SaaS architectures</p></li><li><p style=\"min-height:1.5em\"><strong>🚀 Startup Experience:</strong> You thrive in fast-paced, high-ownership startup environments and enjoy wearing multiple hats</p></li><li><p style=\"min-height:1.5em\">✈️ <strong>Travel-Ready: </strong>You’re open to occasional travel and onboarding sessions with the team in NYC / EMEA as needed</p></li></ul><p style=\"min-height:1.5em\"></p><h3><strong>Nice-to-have</strong></h3><ul style=\"min-height:1.5em\"><li><p style=\"min-height:1.5em\"><strong>🤖 AI &amp; Automation Experience: </strong>Hands-on experience or strong familiarity with AI/LLM platforms, including concepts such as:</p><ul style=\"min-height:1.5em\"><li><p style=\"min-height:1.5em\">LLMs, RAG (Retrieval-Augmented Generation), agents, and orchestration frameworks</p></li><li><p style=\"min-height:1.5em\">Integrating AI capabilities into workflows or customer-facing solutions</p></li><li><p style=\"min-height:1.5em\">Exposure to ML infrastructure or AI-enabled automation platforms</p></li></ul></li></ul><ul style=\"min-height:1.5em\"><li><p style=\"min-height:1.5em\"><strong>🎓 Advanced Technical Background:</strong> You hold a degree in Computer Science, Engineering, or a similar technical training</p></li><li><p style=\"min-height:1.5em\">🌱 <strong>Community &amp; Open Source Engagement: </strong>You are active in technical communities or have experience contributing to or working with open-source projects</p></li><li><p style=\"min-height:1.5em\">🛠 <strong>Product Familiarity: </strong>Experience with n8n or similar workflow automation, integration, or iPaaS tools</p></li><li><p style=\"min-height:1.5em\">📊 <strong>Data-Driven Mindset: </strong>You’re comfortable collecting, analyzing, and using data to improve pre-sales processes, POCs, and customer outcomes</p></li></ul><p style=\"min-height:1.5em\"><em>n8n is an equal opportunity employer and does not discriminate on the basis of race, religion, colour, national origin, gender, sexual orientation, gender identity, age, marital status, veteran status, or disability status.</em></p><p style=\"min-height:1.5em\"><em>We can sponsor visas to Germany; for any other country, you need to have existing right to work.</em></p><p style=\"min-height:1.5em\"><em><strong>Our company language is English.</strong></em></p><p style=\"min-height:1.5em\"><em>You care about diversity and inclusion? We do too! Check out our </em><a target=\"_blank\" rel=\"noopener noreferrer nofollow\" href=\"https://www.notion.so/Diversity-inclusion-and-belonging-n8n-c1bec2fff536422d868b1a438d990e35?pvs=21\"><em>Diversity, Inclusion and Belonging initiatives at n8n</em></a><em> (</em><a target=\"_blank\" rel=\"noopener noreferrer nofollow\" href=\"https://www.notion.so/n8n/Diversity-inclusion-and-belonging-n8n-c1bec2fff536422d868b1a438d990e35\"><em>https://www.notion.so/n8n/Diversity-inclusion-and-belonging-n8n-c1bec2fff536422d868b1a438d990e35</em></a><em>).</em></p><h2></h2><p style=\"min-height:1.5em\"><em><strong>Location disclaimer:</strong> If you see multiple job postings for the same role, it is most likely because we're hiring remotely for this role and posting in different locations to make sure every potential candidate can see the role. Please apply to the location you're the most likely to work from in the future. </em></p><p style=\"min-height:1.5em\"></p><h2><strong>Benefits </strong></h2><ul style=\"min-height:1.5em\"><li><p style=\"min-height:1.5em\"><strong>Competitive compensation</strong> 💸 – We offer fair and attractive pay.</p></li><li><p style=\"min-height:1.5em\"><strong>Ownership</strong> 💪 – Our core value is to “empower others,” and we mean it—you’ll get a slice of n8n with equity.</p></li><li><p style=\"min-height:1.5em\"><strong>Work/life balance</strong> 🏖️ – We work hard but ensure you have time to recharge:</p><ul style=\"min-height:1.5em\"><li><p style=\"min-height:1.5em\"><strong>Europe:</strong> 30 days of vacation, plus public holidays wherever you are.</p></li><li><p style=\"min-height:1.5em\"><strong>US:</strong> 20 vacation days, 8 sick days, plus public holidays wherever you are.</p></li></ul></li><li><p style=\"min-height:1.5em\"><strong>Health &amp; wellness</strong> 🩺 –</p><ul style=\"min-height:1.5em\"><li><p style=\"min-height:1.5em\"><strong>Europe:</strong> We provide benefits according to local country norms.*</p></li><li><p style=\"min-height:1.5em\"><strong>US</strong>: Multiple low-premium, low-deductible medical plans with coverage for individuals and families—plus a no-cost premium HDHP option with a pre-seeded HSA—along with dental and vision coverage.</p></li></ul></li><li><p style=\"min-height:1.5em\"><strong>Future planning</strong> 💰 –</p><ul style=\"min-height:1.5em\"><li><p style=\"min-height:1.5em\"><strong>Europe:</strong> We provide pension contributions according to local country norms.*</p></li><li><p style=\"min-height:1.5em\"><strong>US:</strong> 401(k) retirement plan with a 4% employer match.</p></li></ul></li><li><p style=\"min-height:1.5em\"><strong>Financial security</strong> 🛡️ –</p><ul style=\"min-height:1.5em\"><li><p style=\"min-height:1.5em\"><strong>Europe:</strong> We provide benefits according to local country norms.*</p></li><li><p style=\"min-height:1.5em\"><strong>US: </strong>Company-paid short-term and long-term disability insurance, plus life insurance to support you and your loved ones.</p></li></ul></li><li><p style=\"min-height:1.5em\"><strong>Career growth</strong> 📈 – We hire rising stars who grow with us! You’ll get €1K (or equivalent) per year to spend on courses, books, events, or coaching to level up your skills.</p></li><li><p style=\"min-height:1.5em\"><strong>A passionate team</strong> 🤩 – We love our product, and we prove it with regular hackathons where we see who can build the coolest thing with it!</p></li><li><p style=\"min-height:1.5em\"><strong>Remote-first</strong> 🌏 – Our team works remotely across Europe, with regular off-sites for team bonding. Some roles, like sales in the US, are hybrid—please check the job description.</p></li><li><p style=\"min-height:1.5em\"><strong>Giving back</strong> 🤝 – We're big fans of open source, and you'll get $100 per month to support projects you care about.</p></li><li><p style=\"min-height:1.5em\"><strong>Transparency</strong> 🙏 – We all know what everyone’s working on, how the company is doing—the whole shebang.</p></li></ul><p style=\"min-height:1.5em\"><em>*Country and/or State specific details provided in your employment agreement.</em></p>",
+      "descriptionPlain": "The AI orchestration of your wildest imagination.\n\nn8n is the open workflow orchestration platform built for the new era of AI. We give technical teams the freedom of code with the speed of no-code, so they can automate faster, smarter, and without limits. Backed by a fiercely inventive community and 500+ builder-approved integrations, we’re changing the way people bring systems together and scale ideas for impact.\n\n\n\nSince our founding in 2019, we’ve grown into a diverse team of over 450 - working across Europe and the US, connected by a shared builder spirit and with our centre of gravity in Berlin. Along the way, we’ve:\n\n\n\n - Cultivated a community of more than 650,000 active developers and builders\n\n - Earned 210K+ GitHub stars, making us one of the world’s Top 40 most popular projects\n\n - Backed by top investors, from Sequoia’s first German seed to our SAP's recent strategic investment - bringing us to a $5.2bn valuation\n\n - Built an awesome culture (check out our latest offsite https://www.youtube.com/watch?v=BepFjeYpV2k&feature=youtu.be)\n\n\nThat’s the company we’ve built. Now we’d love to see what you can build. If you’re applying, try n8n out - whether you’re technical or not - and share a screenshot of your first workflow with us. The easiest place to start is here: app.n8n.cloud/register http://app.n8n.cloud/register.\n\n\n\nWe’re in a defining moment of an incredible journey. Come and build with us.\n\n\nABOUT THE ROLE\n\nAs a Solutions Engineer, you will be the primary technical partner for our Enterprise sales engagements. You’ll work closely with Account Executives to guide prospects through technical discovery, product evaluations, and proofs of concept — helping them validate that n8n can operate securely, reliably, and at scale in their environment.\n\nThis is a customer-facing, hands-on role focused on complex Enterprise use cases. You will spend your time working directly with technical stakeholders, leading technical conversations, and ensuring Enterprise customers clearly understand how n8n fits into their systems and processes.\n\n\n\n\nWHAT YOU’LL BE DOING\n\n - Lead Enterprise technical discovery, deep-dive calls, and tailored demos, showing how n8n fits into complex customer environments while addressing security, scalability, and reliability requirements\n\n - Partner closely with Account Executives to assess technical fit, shape deal strategy, and handle technical objections, delivering demos grounded in real Enterprise workflows and use cases\n\n - Own Enterprise POCs end-to-end, from scoping success criteria to hands-on technical guidance throughout the evaluation\n\n - Help customers validate n8n in real-world conditions and capture POC learnings to improve qualification, conversion, and handoff to Solution Architecture/Customer Success\n\n - Build strong relationships with IT, Security, Platform, and Engineering stakeholders, acting as the primary technical contact during Enterprise evaluations\n\n - Clearly explain n8n’s approach to security, deployment, governance, and scale, helping customers plan adoption beyond their first use case\n\n - Collaborate with Sales to improve Enterprise technical discovery, demos, and POC frameworks\n\n - Provide structured feedback from Enterprise customers to Product and Engineering, and contribute to enablement materials that strengthen Enterprise sales motions\n\n\n\n\nREQUIREMENTS\n\n\n\n\nMUST-HAVE\n\n - 💼 Sales Engineering Experience: You have 6+ years of experience in a technical pre-sales or Sales Engineering role, ideally within B2B SaaS, with direct exposure to enterprise customers\n\n - 🗣 Excellent Communication Skills: You can clearly articulate complex technical concepts to both technical and non-technical audiences and confidently engage with enterprise stakeholders\n\n - 🌐 Commercial Acumen: You understand sales processes and can creatively translate customer requirements into scalable technical solutions\n\n - 🤝 Relationship Building: You excel at building and maintaining relationships with clients, particularly within infrastructure teams on deployment requirements\n\n - 🔧 Strong Technical Proficiency: You bring hands-on experience with:\n   \n   - API integrations, OAuth, and authentication/authorization concepts\n   \n   - JavaScript and/or Python for scripting, integrations, or demos\n   \n   - Containerization and orchestration concepts (Docker, Kubernetes)\n   \n   - CI/CD and DevOps practices, including integrating applications into CI/CD pipelines\n   \n   - Networking fundamentals, security best practices, and observability concepts\n\n - ☁️ Cloud & Infrastructure Awareness: You have a solid understanding of at least one major cloud platform (AWS, GCP, or Azure) and common cloud services used in modern SaaS architectures\n\n - 🚀 Startup Experience: You thrive in fast-paced, high-ownership startup environments and enjoy wearing multiple hats\n\n - ✈️ Travel-Ready: You’re open to occasional travel and onboarding sessions with the team in NYC / EMEA as needed\n\n\n\n\nNICE-TO-HAVE\n\n - 🤖 AI & Automation Experience: Hands-on experience or strong familiarity with AI/LLM platforms, including concepts such as:\n   \n   - LLMs, RAG (Retrieval-Augmented Generation), agents, and orchestration frameworks\n   \n   - Integrating AI capabilities into workflows or customer-facing solutions\n   \n   - Exposure to ML infrastructure or AI-enabled automation platforms\n\n - 🎓 Advanced Technical Background: You hold a degree in Computer Science, Engineering, or a similar technical training\n\n - 🌱 Community & Open Source Engagement: You are active in technical communities or have experience contributing to or working with open-source projects\n\n - 🛠 Product Familiarity: Experience with n8n or similar workflow automation, integration, or iPaaS tools\n\n - 📊 Data-Driven Mindset: You’re comfortable collecting, analyzing, and using data to improve pre-sales processes, POCs, and customer outcomes\n\nn8n is an equal opportunity employer and does not discriminate on the basis of race, religion, colour, national origin, gender, sexual orientation, gender identity, age, marital status, veteran status, or disability status.\n\nWe can sponsor visas to Germany; for any other country, you need to have existing right to work.\n\nOur company language is English.\n\nYou care about diversity and inclusion? We do too! Check out our Diversity, Inclusion and Belonging initiatives at n8n https://www.notion.so/Diversity-inclusion-and-belonging-n8n-c1bec2fff536422d868b1a438d990e35?pvs=21 (https://www.notion.so/n8n/Diversity-inclusion-and-belonging-n8n-c1bec2fff536422d868b1a438d990e35).\n\n\n\n\nLocation disclaimer: If you see multiple job postings for the same role, it is most likely because we're hiring remotely for this role and posting in different locations to make sure every potential candidate can see the role. Please apply to the location you're the most likely to work from in the future. \n\n\n\n\nBENEFITS \n\n - Competitive compensation 💸 – We offer fair and attractive pay.\n\n - Ownership 💪 – Our core value is to “empower others,” and we mean it—you’ll get a slice of n8n with equity.\n\n - Work/life balance 🏖️ – We work hard but ensure you have time to recharge:\n   \n   - Europe: 30 days of vacation, plus public holidays wherever you are.\n   \n   - US: 20 vacation days, 8 sick days, plus public holidays wherever you are.\n\n - Health & wellness 🩺 –\n   \n   - Europe: We provide benefits according to local country norms.*\n   \n   - US: Multiple low-premium, low-deductible medical plans with coverage for individuals and families—plus a no-cost premium HDHP option with a pre-seeded HSA—along with dental and vision coverage.\n\n - Future planning 💰 –\n   \n   - Europe: We provide pension contributions according to local country norms.*\n   \n   - US: 401(k) retirement plan with a 4% employer match.\n\n - Financial security 🛡️ –\n   \n   - Europe: We provide benefits according to local country norms.*\n   \n   - US: Company-paid short-term and long-term disability insurance, plus life insurance to support you and your loved ones.\n\n - Career growth 📈 – We hire rising stars who grow with us! You’ll get €1K (or equivalent) per year to spend on courses, books, events, or coaching to level up your skills.\n\n - A passionate team 🤩 – We love our product, and we prove it with regular hackathons where we see who can build the coolest thing with it!\n\n - Remote-first 🌏 – Our team works remotely across Europe, with regular off-sites for team bonding. Some roles, like sales in the US, are hybrid—please check the job description.\n\n - Giving back 🤝 – We're big fans of open source, and you'll get $100 per month to support projects you care about.\n\n - Transparency 🙏 – We all know what everyone’s working on, how the company is doing—the whole shebang.\n\n*Country and/or State specific details provided in your employment agreement.",
+      "compensation": {
+        "compensationTierSummary": "$275K – $295K • Offers Equity • Offers Commission",
+        "scrapeableCompensationSalarySummary": "$275K - $295K",
+        "compensationTiers": [
+          {
+            "id": "1ec6dbfd-0ef8-451b-93af-aa02c1f38f8b",
+            "tierSummary": "Total OTE $275K – $295K • Offers Equity • Offers Commission",
+            "title": "California",
+            "additionalInformation": null,
+            "components": [
+              {
+                "id": "ffe3e0ef-8184-444f-aa71-d775e3cc30e8",
+                "summary": "Offers Equity",
+                "compensationType": "EquityCashValue",
+                "interval": "1 YEAR",
+                "currencyCode": "USD",
+                "minValue": null,
+                "maxValue": null
+              },
+              {
+                "id": "0e37a9f8-4f16-4568-bac9-e388a9223b65",
+                "summary": "Total OTE $275K – $295K",
+                "compensationType": "Salary",
+                "interval": "1 YEAR",
+                "currencyCode": "USD",
+                "minValue": 275000,
+                "maxValue": 295000
+              },
+              {
+                "id": "c8de3f12-cc58-462e-936a-368335439f4f",
+                "summary": "Offers Commission",
+                "compensationType": "Commission",
+                "interval": "1 YEAR",
+                "currencyCode": "USD",
+                "minValue": null,
+                "maxValue": null
+              }
+            ]
+          }
+        ],
+        "summaryComponents": [
+          {
+            "compensationType": "EquityCashValue",
+            "interval": "1 YEAR",
+            "currencyCode": "USD",
+            "minValue": null,
+            "maxValue": null
+          },
+          {
+            "compensationType": "Salary",
+            "interval": "1 YEAR",
+            "currencyCode": "USD",
+            "minValue": 275000,
+            "maxValue": 295000
+          },
+          {
+            "compensationType": "Commission",
+            "interval": "1 YEAR",
+            "currencyCode": "USD",
+            "minValue": null,
+            "maxValue": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "eee6e2dc-c565-4cef-adee-a054b59b1c28",
+      "title": "Head of Product Design",
+      "department": "Product",
+      "team": "Product Design",
+      "employmentType": "FullTime",
+      "location": "Germany",
+      "shouldDisplayCompensationOnJobPostings": true,
+      "secondaryLocations": [
+        {
+          "location": "Romania",
+          "address": {
+            "postalAddress": {
+              "addressCountry": "Romania"
+            }
+          }
+        },
+        {
+          "location": "Estonia",
+          "address": {
+            "postalAddress": {
+              "addressCountry": "Estonia"
+            }
+          }
+        },
+        {
+          "location": "Netherlands",
+          "address": {
+            "postalAddress": {
+              "addressCountry": "Netherlands"
+            }
+          }
+        },
+        {
+          "location": "Hungary",
+          "address": {
+            "postalAddress": {
+              "addressCountry": "Hungary"
+            }
+          }
+        },
+        {
+          "location": "Portugal",
+          "address": {
+            "postalAddress": {
+              "addressCountry": "Portugal"
+            }
+          }
+        },
+        {
+          "location": "France",
+          "address": {
+            "postalAddress": {
+              "addressCountry": "France"
+            }
+          }
+        },
+        {
+          "location": "Poland",
+          "address": {
+            "postalAddress": {
+              "addressCountry": "Poland"
+            }
+          }
+        },
+        {
+          "location": "Austria",
+          "address": {
+            "postalAddress": {
+              "addressCountry": "Austria"
+            }
+          }
+        },
+        {
+          "location": "Finland",
+          "address": {
+            "postalAddress": {
+              "addressCountry": "Finland"
+            }
+          }
+        },
+        {
+          "location": "Albania",
+          "address": {
+            "postalAddress": {
+              "addressCountry": "Albania"
+            }
+          }
+        },
+        {
+          "location": "Ireland",
+          "address": {
+            "postalAddress": {
+              "addressCountry": "Ireland"
+            }
+          }
+        },
+        {
+          "location": "Bulgaria",
+          "address": {
+            "postalAddress": {
+              "addressCountry": "Bulgaria"
+            }
+          }
+        },
+        {
+          "location": "Denmark",
+          "address": {
+            "postalAddress": {
+              "addressCountry": "Denmark"
+            }
+          }
+        },
+        {
+          "location": "Belgium",
+          "address": {
+            "postalAddress": {
+              "addressCountry": "Belgium"
+            }
+          }
+        },
+        {
+          "location": "United Kingdom",
+          "address": {
+            "postalAddress": {
+              "addressCountry": "United Kingdom"
+            }
+          }
+        },
+        {
+          "location": "Spain",
+          "address": {
+            "postalAddress": {
+              "addressCountry": "Spain"
+            }
+          }
+        },
+        {
+          "location": "Sweden",
+          "address": {
+            "postalAddress": {
+              "addressCountry": "Sweden"
+            }
+          }
+        }
+      ],
+      "publishedAt": "2026-11-19T19:57:37.797+00:00",
+      "isListed": true,
+      "isRemote": true,
+      "workplaceType": "Remote",
+      "address": {
+        "postalAddress": {
+          "addressCountry": "Germany"
+        }
+      },
+      "jobUrl": "https://jobs.ashbyhq.com/n8n/eee6e2dc-c565-4cef-adee-a054b59b1c28",
+      "applyUrl": "https://jobs.ashbyhq.com/n8n/eee6e2dc-c565-4cef-adee-a054b59b1c28/application",
+      "descriptionHtml": "<p style=\"min-height:1.5em\"><strong>The AI orchestration of your wildest imagination.</strong></p><p style=\"min-height:1.5em\">n8n is the open workflow orchestration platform built for the new era of AI. We give technical teams the freedom of code with the speed of no-code, so they can automate faster, smarter, and without limits. Backed by a fiercely inventive community and 500+ builder-approved integrations, we’re changing the way people bring systems together and scale ideas for impact.</p><p style=\"min-height:1.5em\"></p><p style=\"min-height:1.5em\">Since our founding in 2019, we’ve grown into a diverse team of over 450 - working across Europe and the US, connected by a shared builder spirit and with our centre of gravity in Berlin. Along the way, we’ve:</p><p style=\"min-height:1.5em\"></p><ul style=\"min-height:1.5em\"><li><p style=\"min-height:1.5em\">Cultivated a community of more than 650,000 active developers and builders</p></li><li><p style=\"min-height:1.5em\">Earned 210K+ GitHub stars, making us one of the world’s Top 40 most popular projects</p></li><li><p style=\"min-height:1.5em\">Backed by top investors, from Sequoia’s first German seed to our SAP's recent strategic investment - bringing us to a $5.2bn valuation</p></li><li><p style=\"min-height:1.5em\">Built an awesome culture (check out our latest <a target=\"_blank\" rel=\"noopener noreferrer nofollow\" href=\"https://www.youtube.com/watch?v=BepFjeYpV2k&amp;feature=youtu.be\">offsite</a>)</p></li></ul><p style=\"min-height:1.5em\"><br />That’s the company we’ve built. Now we’d love to see what <em>you </em>can build. If you’re applying, try n8n out - whether you’re technical or not - and share a screenshot of your first workflow with us. The easiest place to start is here: <a target=\"_blank\" rel=\"noopener noreferrer nofollow\" href=\"http://app.n8n.cloud/register\"><u>app.n8n.cloud/register</u></a>.</p><p style=\"min-height:1.5em\"></p><p style=\"min-height:1.5em\">We’re in a defining moment of an incredible journey. Come and build with us.</p><p style=\"min-height:1.5em\">n8n sits at one of the most interesting UX problems in software right now: more than 80% of workflows built on n8n today involve AI agents, and the platform is in the middle of a deliberate expansion from deeply technical developers toward a broader set of builders. That tension, keeping power users happy while dramatically lowering the floor, is the central design challenge.</p><p style=\"min-height:1.5em\">This is a foundational hire with a real mandate and direct exec partnership.</p><p style=\"min-height:1.5em\"></p><h3>What you'll do</h3><h3>Own the quality bar</h3><ul style=\"min-height:1.5em\"><li><p style=\"min-height:1.5em\">Set a clear, consistent quality bar that the team can orient around and build toward, so great work becomes the natural output of how we design together.</p></li><li><p style=\"min-height:1.5em\">Build review processes and critique rituals that give the team a shared language for quality and the confidence to make strong craft decisions together.</p></li><li><p style=\"min-height:1.5em\">Evolve the design system and QA practices so the bar rises as the team grows.</p></li><li><p style=\"min-height:1.5em\">Dig into one of the most genuinely interesting UX challenges in the space: n8n has historically had a steep learning curve for new users. Your job is to lower that floor without losing the power that experienced builders love.</p></li></ul><h3>Drive design's strategic influence</h3><ul style=\"min-height:1.5em\"><li><p style=\"min-height:1.5em\">Shape product strategy, not just respond to it. Bring design thinking into roadmap conversations and help surface user problems before they become someone else's brief.</p></li><li><p style=\"min-height:1.5em\">Help lead n8n's expansion toward a broader, less technical audience, a deliberate and exciting strategic shift that design should be leading.</p></li><li><p style=\"min-height:1.5em\">Build the kind of relationships with Product, Engineering, and leadership where design is a genuine thought partner at every stage.</p></li></ul><h3>Build and grow the team</h3><ul style=\"min-height:1.5em\"><li><p style=\"min-height:1.5em\">Lead a team of around 14 designers today: 2 Design Leads each working with ~6 ICs, plus Design Engineering and UX Research (with more hires ahead).</p></li><li><p style=\"min-height:1.5em\">Shape the team structure, career framework, and progression paths so people know where they stand and where they're going.</p></li><li><p style=\"min-height:1.5em\">Create a culture of high standards and honest feedback, where people feel supported to do their best work and have a clear sense of what great looks like.</p></li><li><p style=\"min-height:1.5em\">Own hiring and headcount planning for the department, and help us grow without losing what makes the team good.</p></li></ul><h3>Build research into how we make decisions</h3><ul style=\"min-height:1.5em\"><li><p style=\"min-height:1.5em\">Establish a pragmatic, continuous research practice from the ground up. We're making our first dedicated UX research hires, so there's real room to shape this.</p></li><li><p style=\"min-height:1.5em\">Make customer insight, product data, and community feedback a live input to product decisions, so teams are building from evidence at every step.</p></li><li><p style=\"min-height:1.5em\">Connect research to the decisions that matter most: activation, adoption, retention, and helping new users find their way into n8n with confidence.</p></li></ul><h3>Help the team work in new ways</h3><ul style=\"min-height:1.5em\"><li><p style=\"min-height:1.5em\">Champion practical AI adoption inside the design org, from prototyping and research synthesis to design QA and workflow efficiency.</p></li><li><p style=\"min-height:1.5em\">Help the team stay curious and current as the tools, patterns, and expectations around AI products continue to evolve fast.</p></li><li><p style=\"min-height:1.5em\">Model the kind of working style you want to see: thoughtful, adaptive, and genuinely excited about what's changing.</p></li></ul><p style=\"min-height:1.5em\"></p><h3>Requirements</h3><h3>Must-haves</h3><ul style=\"min-height:1.5em\"><li><p style=\"min-height:1.5em\">🧭 <strong>Product design leadership:</strong> You have managed managers, coached senior designers, and built design teams that improve both craft and business outcomes, including making hard performance calls when needed.</p></li><li><p style=\"min-height:1.5em\">🧩 <strong>Complex product systems experience:</strong> You have led design across complex or developer-facing products where UX quality depends on deep product understanding.</p></li><li><p style=\"min-height:1.5em\">🎨 <strong>Craft authority:</strong> You are a quality bar, not just someone who appreciates quality. You can identify great work, explain why it's great, and hold the line on standards even when it's uncomfortable.</p></li><li><p style=\"min-height:1.5em\">📣 <strong>Strategic influence, not just strategic thinking:</strong> You have made design a co-equal in product conversations, not a downstream function. You know how to bring people with you, create debate, and drive decisions.</p></li><li><p style=\"min-height:1.5em\">🔀 <strong>Structured problem-solving under ambiguity:</strong> You find your way into unclear problems and create a plan. You don't just ask good questions, you answer them. You move forward when there's no map.</p></li><li><p style=\"min-height:1.5em\">🤖 <strong>AI-era product judgment:</strong> You understand the AI, automation, or adjacent tooling landscape and can turn emerging patterns into usable, trustworthy product experiences.</p></li><li><p style=\"min-height:1.5em\">🔍 <strong>Research literacy:</strong> You know how to build research into product development so insight becomes part of how teams make decisions, not a separate artifact.</p></li><li><p style=\"min-height:1.5em\">📊 <strong>Data-informed decision making:</strong> You use product analytics, research, and customer evidence to guide decisions instead of relying on taste or opinion alone.</p></li><li><p style=\"min-height:1.5em\">🧱 <strong>Org design and performance management:</strong> You can design team structures, define career paths, raise expectations, and handle difficult performance conversations with clarity.</p></li></ul><p style=\"min-height:1.5em\"></p><h3>Nice-to-haves</h3><ul style=\"min-height:1.5em\"><li><p style=\"min-height:1.5em\">🌱 <strong>Open-source or community product experience:</strong> You have worked on open-source, fair-code, community-led, or builder-driven products and understand what it means to design for a community that has strong opinions.</p></li><li><p style=\"min-height:1.5em\">💻 <strong>Design engineering credibility:</strong> You have enough front-end or design engineering fluency to partner deeply on design system adoption and implementation quality.</p></li><li><p style=\"min-height:1.5em\">🌍 <strong>Remote-first operating systems:</strong> You have built design rituals, critique, QA, and collaboration practices that work across distributed teams and time zones.</p></li><li><p style=\"min-height:1.5em\">🚀 <strong>Growth surface experience:</strong> You have worked on activation, onboarding, templates, time-to-value, or product-led growth surfaces.</p></li><li><p style=\"min-height:1.5em\">⬆️ <strong>Rising Design Manager profile:</strong> We are open to someone who has been an exceptional Design Manager and is ready for their first Head-level role, if the fundamentals are exceptional.</p></li></ul><p style=\"min-height:1.5em\"><em>n8n is an equal opportunity employer and does not discriminate on the basis of race, religion, colour, national origin, gender, sexual orientation, gender identity, age, marital status, veteran status, or disability status.</em></p><p style=\"min-height:1.5em\"><em>We can sponsor visas to Germany; for any other country, you need to have existing right to work.</em></p><p style=\"min-height:1.5em\"><em><strong>Our company language is English.</strong></em></p><p style=\"min-height:1.5em\"><em>You care about diversity and inclusion? We do too! Check out our </em><a target=\"_blank\" rel=\"noopener noreferrer nofollow\" href=\"https://www.notion.so/Diversity-inclusion-and-belonging-n8n-c1bec2fff536422d868b1a438d990e35?pvs=21\"><em>Diversity, Inclusion and Belonging initiatives at n8n</em></a><em> (</em><a target=\"_blank\" rel=\"noopener noreferrer nofollow\" href=\"https://www.notion.so/n8n/Diversity-inclusion-and-belonging-n8n-c1bec2fff536422d868b1a438d990e35\"><em>https://www.notion.so/n8n/Diversity-inclusion-and-belonging-n8n-c1bec2fff536422d868b1a438d990e35</em></a><em>).</em></p><h2></h2><p style=\"min-height:1.5em\"><em><strong>Location disclaimer:</strong> If you see multiple job postings for the same role, it is most likely because we're hiring remotely for this role and posting in different locations to make sure every potential candidate can see the role. Please apply to the location you're the most likely to work from in the future. </em></p><p style=\"min-height:1.5em\"></p><h2><strong>Benefits </strong></h2><ul style=\"min-height:1.5em\"><li><p style=\"min-height:1.5em\"><strong>Competitive compensation</strong> 💸 – We offer fair and attractive pay.</p></li><li><p style=\"min-height:1.5em\"><strong>Ownership</strong> 💪 – Our core value is to “empower others,” and we mean it—you’ll get a slice of n8n with equity.</p></li><li><p style=\"min-height:1.5em\"><strong>Work/life balance</strong> 🏖️ – We work hard but ensure you have time to recharge:</p><ul style=\"min-height:1.5em\"><li><p style=\"min-height:1.5em\"><strong>Europe:</strong> 30 days of vacation, plus public holidays wherever you are.</p></li><li><p style=\"min-height:1.5em\"><strong>US:</strong> 20 vacation days, 8 sick days, plus public holidays wherever you are.</p></li></ul></li><li><p style=\"min-height:1.5em\"><strong>Health &amp; wellness</strong> 🩺 –</p><ul style=\"min-height:1.5em\"><li><p style=\"min-height:1.5em\"><strong>Europe:</strong> We provide benefits according to local country norms.*</p></li><li><p style=\"min-height:1.5em\"><strong>US</strong>: Multiple low-premium, low-deductible medical plans with coverage for individuals and families—plus a no-cost premium HDHP option with a pre-seeded HSA—along with dental and vision coverage.</p></li></ul></li><li><p style=\"min-height:1.5em\"><strong>Future planning</strong> 💰 –</p><ul style=\"min-height:1.5em\"><li><p style=\"min-height:1.5em\"><strong>Europe:</strong> We provide pension contributions according to local country norms.*</p></li><li><p style=\"min-height:1.5em\"><strong>US:</strong> 401(k) retirement plan with a 4% employer match.</p></li></ul></li><li><p style=\"min-height:1.5em\"><strong>Financial security</strong> 🛡️ –</p><ul style=\"min-height:1.5em\"><li><p style=\"min-height:1.5em\"><strong>Europe:</strong> We provide benefits according to local country norms.*</p></li><li><p style=\"min-height:1.5em\"><strong>US: </strong>Company-paid short-term and long-term disability insurance, plus life insurance to support you and your loved ones.</p></li></ul></li><li><p style=\"min-height:1.5em\"><strong>Career growth</strong> 📈 – We hire rising stars who grow with us! You’ll get €1K (or equivalent) per year to spend on courses, books, events, or coaching to level up your skills.</p></li><li><p style=\"min-height:1.5em\"><strong>A passionate team</strong> 🤩 – We love our product, and we prove it with regular hackathons where we see who can build the coolest thing with it!</p></li><li><p style=\"min-height:1.5em\"><strong>Remote-first</strong> 🌏 – Our team works remotely across Europe, with regular off-sites for team bonding. Some roles, like sales in the US, are hybrid—please check the job description.</p></li><li><p style=\"min-height:1.5em\"><strong>Giving back</strong> 🤝 – We're big fans of open source, and you'll get $100 per month to support projects you care about.</p></li><li><p style=\"min-height:1.5em\"><strong>Transparency</strong> 🙏 – We all know what everyone’s working on, how the company is doing—the whole shebang.</p></li></ul><p style=\"min-height:1.5em\"><em>*Country and/or State specific details provided in your employment agreement.</em></p>",
+      "descriptionPlain": "The AI orchestration of your wildest imagination.\n\nn8n is the open workflow orchestration platform built for the new era of AI. We give technical teams the freedom of code with the speed of no-code, so they can automate faster, smarter, and without limits. Backed by a fiercely inventive community and 500+ builder-approved integrations, we’re changing the way people bring systems together and scale ideas for impact.\n\n\n\nSince our founding in 2019, we’ve grown into a diverse team of over 450 - working across Europe and the US, connected by a shared builder spirit and with our centre of gravity in Berlin. Along the way, we’ve:\n\n\n\n - Cultivated a community of more than 650,000 active developers and builders\n\n - Earned 210K+ GitHub stars, making us one of the world’s Top 40 most popular projects\n\n - Backed by top investors, from Sequoia’s first German seed to our SAP's recent strategic investment - bringing us to a $5.2bn valuation\n\n - Built an awesome culture (check out our latest offsite https://www.youtube.com/watch?v=BepFjeYpV2k&feature=youtu.be)\n\n\nThat’s the company we’ve built. Now we’d love to see what you can build. If you’re applying, try n8n out - whether you’re technical or not - and share a screenshot of your first workflow with us. The easiest place to start is here: app.n8n.cloud/register http://app.n8n.cloud/register.\n\n\n\nWe’re in a defining moment of an incredible journey. Come and build with us.\n\nn8n sits at one of the most interesting UX problems in software right now: more than 80% of workflows built on n8n today involve AI agents, and the platform is in the middle of a deliberate expansion from deeply technical developers toward a broader set of builders. That tension, keeping power users happy while dramatically lowering the floor, is the central design challenge.\n\nThis is a foundational hire with a real mandate and direct exec partnership.\n\n\n\n\nWHAT YOU'LL DO\n\n\nOWN THE QUALITY BAR\n\n - Set a clear, consistent quality bar that the team can orient around and build toward, so great work becomes the natural output of how we design together.\n\n - Build review processes and critique rituals that give the team a shared language for quality and the confidence to make strong craft decisions together.\n\n - Evolve the design system and QA practices so the bar rises as the team grows.\n\n - Dig into one of the most genuinely interesting UX challenges in the space: n8n has historically had a steep learning curve for new users. Your job is to lower that floor without losing the power that experienced builders love.\n\n\nDRIVE DESIGN'S STRATEGIC INFLUENCE\n\n - Shape product strategy, not just respond to it. Bring design thinking into roadmap conversations and help surface user problems before they become someone else's brief.\n\n - Help lead n8n's expansion toward a broader, less technical audience, a deliberate and exciting strategic shift that design should be leading.\n\n - Build the kind of relationships with Product, Engineering, and leadership where design is a genuine thought partner at every stage.\n\n\nBUILD AND GROW THE TEAM\n\n - Lead a team of around 14 designers today: 2 Design Leads each working with ~6 ICs, plus Design Engineering and UX Research (with more hires ahead).\n\n - Shape the team structure, career framework, and progression paths so people know where they stand and where they're going.\n\n - Create a culture of high standards and honest feedback, where people feel supported to do their best work and have a clear sense of what great looks like.\n\n - Own hiring and headcount planning for the department, and help us grow without losing what makes the team good.\n\n\nBUILD RESEARCH INTO HOW WE MAKE DECISIONS\n\n - Establish a pragmatic, continuous research practice from the ground up. We're making our first dedicated UX research hires, so there's real room to shape this.\n\n - Make customer insight, product data, and community feedback a live input to product decisions, so teams are building from evidence at every step.\n\n - Connect research to the decisions that matter most: activation, adoption, retention, and helping new users find their way into n8n with confidence.\n\n\nHELP THE TEAM WORK IN NEW WAYS\n\n - Champion practical AI adoption inside the design org, from prototyping and research synthesis to design QA and workflow efficiency.\n\n - Help the team stay curious and current as the tools, patterns, and expectations around AI products continue to evolve fast.\n\n - Model the kind of working style you want to see: thoughtful, adaptive, and genuinely excited about what's changing.\n\n\n\n\nREQUIREMENTS\n\n\nMUST-HAVES\n\n - 🧭 Product design leadership: You have managed managers, coached senior designers, and built design teams that improve both craft and business outcomes, including making hard performance calls when needed.\n\n - 🧩 Complex product systems experience: You have led design across complex or developer-facing products where UX quality depends on deep product understanding.\n\n - 🎨 Craft authority: You are a quality bar, not just someone who appreciates quality. You can identify great work, explain why it's great, and hold the line on standards even when it's uncomfortable.\n\n - 📣 Strategic influence, not just strategic thinking: You have made design a co-equal in product conversations, not a downstream function. You know how to bring people with you, create debate, and drive decisions.\n\n - 🔀 Structured problem-solving under ambiguity: You find your way into unclear problems and create a plan. You don't just ask good questions, you answer them. You move forward when there's no map.\n\n - 🤖 AI-era product judgment: You understand the AI, automation, or adjacent tooling landscape and can turn emerging patterns into usable, trustworthy product experiences.\n\n - 🔍 Research literacy: You know how to build research into product development so insight becomes part of how teams make decisions, not a separate artifact.\n\n - 📊 Data-informed decision making: You use product analytics, research, and customer evidence to guide decisions instead of relying on taste or opinion alone.\n\n - 🧱 Org design and performance management: You can design team structures, define career paths, raise expectations, and handle difficult performance conversations with clarity.\n\n\n\n\nNICE-TO-HAVES\n\n - 🌱 Open-source or community product experience: You have worked on open-source, fair-code, community-led, or builder-driven products and understand what it means to design for a community that has strong opinions.\n\n - 💻 Design engineering credibility: You have enough front-end or design engineering fluency to partner deeply on design system adoption and implementation quality.\n\n - 🌍 Remote-first operating systems: You have built design rituals, critique, QA, and collaboration practices that work across distributed teams and time zones.\n\n - 🚀 Growth surface experience: You have worked on activation, onboarding, templates, time-to-value, or product-led growth surfaces.\n\n - ⬆️ Rising Design Manager profile: We are open to someone who has been an exceptional Design Manager and is ready for their first Head-level role, if the fundamentals are exceptional.\n\nn8n is an equal opportunity employer and does not discriminate on the basis of race, religion, colour, national origin, gender, sexual orientation, gender identity, age, marital status, veteran status, or disability status.\n\nWe can sponsor visas to Germany; for any other country, you need to have existing right to work.\n\nOur company language is English.\n\nYou care about diversity and inclusion? We do too! Check out our Diversity, Inclusion and Belonging initiatives at n8n https://www.notion.so/Diversity-inclusion-and-belonging-n8n-c1bec2fff536422d868b1a438d990e35?pvs=21 (https://www.notion.so/n8n/Diversity-inclusion-and-belonging-n8n-c1bec2fff536422d868b1a438d990e35).\n\n\n\n\nLocation disclaimer: If you see multiple job postings for the same role, it is most likely because we're hiring remotely for this role and posting in different locations to make sure every potential candidate can see the role. Please apply to the location you're the most likely to work from in the future. \n\n\n\n\nBENEFITS \n\n - Competitive compensation 💸 – We offer fair and attractive pay.\n\n - Ownership 💪 – Our core value is to “empower others,” and we mean it—you’ll get a slice of n8n with equity.\n\n - Work/life balance 🏖️ – We work hard but ensure you have time to recharge:\n   \n   - Europe: 30 days of vacation, plus public holidays wherever you are.\n   \n   - US: 20 vacation days, 8 sick days, plus public holidays wherever you are.\n\n - Health & wellness 🩺 –\n   \n   - Europe: We provide benefits according to local country norms.*\n   \n   - US: Multiple low-premium, low-deductible medical plans with coverage for individuals and families—plus a no-cost premium HDHP option with a pre-seeded HSA—along with dental and vision coverage.\n\n - Future planning 💰 –\n   \n   - Europe: We provide pension contributions according to local country norms.*\n   \n   - US: 401(k) retirement plan with a 4% employer match.\n\n - Financial security 🛡️ –\n   \n   - Europe: We provide benefits according to local country norms.*\n   \n   - US: Company-paid short-term and long-term disability insurance, plus life insurance to support you and your loved ones.\n\n - Career growth 📈 – We hire rising stars who grow with us! You’ll get €1K (or equivalent) per year to spend on courses, books, events, or coaching to level up your skills.\n\n - A passionate team 🤩 – We love our product, and we prove it with regular hackathons where we see who can build the coolest thing with it!\n\n - Remote-first 🌏 – Our team works remotely across Europe, with regular off-sites for team bonding. Some roles, like sales in the US, are hybrid—please check the job description.\n\n - Giving back 🤝 – We're big fans of open source, and you'll get $100 per month to support projects you care about.\n\n - Transparency 🙏 – We all know what everyone’s working on, how the company is doing—the whole shebang.\n\n*Country and/or State specific details provided in your employment agreement.",
+      "compensation": {
+        "compensationTierSummary": "€125K – €271.9K • Offers Equity • Multiple Ranges",
+        "scrapeableCompensationSalarySummary": "€125K - €271.9K",
+        "compensationTiers": [
+          {
+            "id": "fdfb65be-48bc-48d8-a625-cf4d40e9e2d6",
+            "tierSummary": "€156.3K – €236.4K • Offers Equity",
+            "title": "Western/ Northern Europe",
+            "additionalInformation": null,
+            "components": [
+              {
+                "id": "41478a54-cf32-4b16-99df-d140dc68b235",
+                "summary": "€156.3K – €236.4K",
+                "compensationType": "Salary",
+                "interval": "1 YEAR",
+                "currencyCode": "EUR",
+                "minValue": 156300,
+                "maxValue": 236400
+              },
+              {
+                "id": "53f741b2-0c87-4731-ba33-4accd346f451",
+                "summary": "Offers Equity",
+                "compensationType": "EquityCashValue",
+                "interval": "1 YEAR",
+                "currencyCode": "EUR",
+                "minValue": null,
+                "maxValue": null
+              }
+            ]
+          },
+          {
+            "id": "8b626fe0-1685-4f24-85ab-f758c567cbc1",
+            "tierSummary": "€140.7K – €212.8K • Offers Equity",
+            "title": "Southern Europe",
+            "additionalInformation": null,
+            "components": [
+              {
+                "id": "08f231c4-49fe-47b3-8aaf-f2e2e07bdfbf",
+                "summary": "€140.7K – €212.8K",
+                "compensationType": "Salary",
+                "interval": "1 YEAR",
+                "currencyCode": "EUR",
+                "minValue": 140700,
+                "maxValue": 212800
+              },
+              {
+                "id": "c47061e2-06e0-461b-8d03-5f7913ae9a38",
+                "summary": "Offers Equity",
+                "compensationType": "EquityCashValue",
+                "interval": "1 YEAR",
+                "currencyCode": "EUR",
+                "minValue": null,
+                "maxValue": null
+              }
+            ]
+          },
+          {
+            "id": "39b819cf-56bb-47b9-9431-e3df5e48b85a",
+            "tierSummary": "€125K – €189.1K • Offers Equity",
+            "title": "Central/ Eastern Europe",
+            "additionalInformation": null,
+            "components": [
+              {
+                "id": "feced342-6e77-476d-a7fa-805faa8ba0ba",
+                "summary": "€125K – €189.1K",
+                "compensationType": "Salary",
+                "interval": "1 YEAR",
+                "currencyCode": "EUR",
+                "minValue": 125000,
+                "maxValue": 189100
+              },
+              {
+                "id": "ddb6fedc-05e0-44a3-bc09-b5ebfa4fea6e",
+                "summary": "Offers Equity",
+                "compensationType": "EquityCashValue",
+                "interval": "1 YEAR",
+                "currencyCode": "EUR",
+                "minValue": null,
+                "maxValue": null
+              }
+            ]
+          },
+          {
+            "id": "e2142a45-3d39-4d90-87c4-8386aca66543",
+            "tierSummary": "£160.2K – £207K • Offers Equity",
+            "title": "United Kingdom",
+            "additionalInformation": null,
+            "components": [
+              {
+                "id": "ef3731d2-6356-4fd3-953b-0e991265923d",
+                "summary": "Offers Equity",
+                "compensationType": "EquityCashValue",
+                "interval": "1 YEAR",
+                "currencyCode": "GBP",
+                "minValue": null,
+                "maxValue": null
+              },
+              {
+                "id": "de76fd4a-615f-4a1a-ad48-28f9fad056a2",
+                "summary": "£160.2K – £207K",
+                "compensationType": "Salary",
+                "interval": "1 YEAR",
+                "currencyCode": "GBP",
+                "minValue": 160200,
+                "maxValue": 207000
+              }
+            ]
+          },
+          {
+            "id": "893da17b-beb2-4537-8d94-079341cd635b",
+            "tierSummary": "€179.7K – €271.9K • Offers Equity",
+            "title": "Republic of Ireland",
+            "additionalInformation": null,
+            "components": [
+              {
+                "id": "9b1bf288-dae4-4af7-be71-28bf2a5574da",
+                "summary": "€179.7K – €271.9K",
+                "compensationType": "Salary",
+                "interval": "1 YEAR",
+                "currencyCode": "EUR",
+                "minValue": 179700,
+                "maxValue": 271900
+              },
+              {
+                "id": "5c85911e-d121-4a5b-9267-c209a28fe224",
+                "summary": "Offers Equity",
+                "compensationType": "EquityCashValue",
+                "interval": "1 YEAR",
+                "currencyCode": "EUR",
+                "minValue": null,
+                "maxValue": null
+              }
+            ]
+          }
+        ],
+        "summaryComponents": [
+          {
+            "minValue": 125000,
+            "maxValue": 271900,
+            "currencyCode": "EUR",
+            "interval": "1 YEAR",
+            "compensationType": "Salary"
+          },
+          {
+            "compensationType": "EquityCashValue",
+            "minValue": null,
+            "maxValue": null,
+            "interval": "1 YEAR"
+          }
+        ]
+      }
+    },
+    {
+      "id": "10ad6075-8917-4812-af67-d83e25ac1031",
+      "title": "Product Design Manager",
+      "department": "Product",
+      "team": "Product Design",
+      "employmentType": "FullTime",
+      "location": "Germany",
+      "shouldDisplayCompensationOnJobPostings": false,
+      "secondaryLocations": [],
+      "publishedAt": "2026-11-19T19:57:25.824+00:00",
+      "isListed": true,
+      "isRemote": true,
+      "workplaceType": "Remote",
+      "address": {
+        "postalAddress": {
+          "addressCountry": "Germany"
+        }
+      },
+      "jobUrl": "https://jobs.ashbyhq.com/n8n/10ad6075-8917-4812-af67-d83e25ac1031",
+      "applyUrl": "https://jobs.ashbyhq.com/n8n/10ad6075-8917-4812-af67-d83e25ac1031/application",
+      "descriptionHtml": "<p style=\"min-height:1.5em\"><strong>The AI orchestration of your wildest imagination.</strong></p><p style=\"min-height:1.5em\">n8n is the open workflow orchestration platform built for the new era of AI. We give technical teams the freedom of code with the speed of no-code, so they can automate faster, smarter, and without limits. Backed by a fiercely inventive community and 500+ builder-approved integrations, we’re changing the way people bring systems together and scale ideas for impact.</p><p style=\"min-height:1.5em\"></p><p style=\"min-height:1.5em\">Since our founding in 2019, we’ve grown into a diverse team of over 450 - working across Europe and the US, connected by a shared builder spirit and with our centre of gravity in Berlin. Along the way, we’ve:</p><p style=\"min-height:1.5em\"></p><ul style=\"min-height:1.5em\"><li><p style=\"min-height:1.5em\">Cultivated a community of more than 650,000 active developers and builders</p></li><li><p style=\"min-height:1.5em\">Earned 210K+ GitHub stars, making us one of the world’s Top 40 most popular projects</p></li><li><p style=\"min-height:1.5em\">Backed by top investors, from Sequoia’s first German seed to our SAP's recent strategic investment - bringing us to a $5.2bn valuation</p></li><li><p style=\"min-height:1.5em\">Built an awesome culture (check out our latest <a target=\"_blank\" rel=\"noopener noreferrer nofollow\" href=\"https://www.youtube.com/watch?v=BepFjeYpV2k&amp;feature=youtu.be\">offsite</a>)</p></li></ul><p style=\"min-height:1.5em\"><br />That’s the company we’ve built. Now we’d love to see what <em>you </em>can build. If you’re applying, try n8n out - whether you’re technical or not - and share a screenshot of your first workflow with us. The easiest place to start is here: <a target=\"_blank\" rel=\"noopener noreferrer nofollow\" href=\"http://app.n8n.cloud/register\"><u>app.n8n.cloud/register</u></a>.</p><p style=\"min-height:1.5em\"></p><p style=\"min-height:1.5em\">We’re in a defining moment of an incredible journey. Come and build with us.</p><p style=\"min-height:1.5em\">We're looking for an experienced design manager to lead our Product Design team.</p><p style=\"min-height:1.5em\">This is a management role. Your job is to develop designers, raise the quality of the work, and make sure design has real influence on where the product goes. It is not a player-coach role, and it is not a step up for a strong IC looking for their first management position. We need someone who has already managed product designers and can do it well from day one.</p><p style=\"min-height:1.5em\">n8n is a powerful, flexible technical tool, which means the problems your team tackles are complex. Design decisions have to account for diverse user workflows, technical constraints, and how changes ripple across the whole platform. You'll need enough craft depth to recognise excellent work, challenge it constructively, and help designers get better. The team needs a manager whose design judgment they trust.</p><p style=\"min-height:1.5em\">You'll manage a team spanning product designers, design engineers and user researchers at a range of seniority levels, working across our product areas. You'll work alongside our other design manager. You'll report to our VP of Product until our Head of Design joins the team. That search is running now.</p><p style=\"min-height:1.5em\">More than 80% of workflows built on n8n involve AI agents, and we're widening from a developer audience to a broader set of builders. That shift is the central design problem here, and your team is at the centre of it.</p><p style=\"min-height:1.5em\">🎯 Your main goal is to build a Product Design team that consistently produces excellent work and shapes how n8n's product evolves. Here's what that involves:</p><h3><br />Lead and develop the team</h3><ul style=\"min-height:1.5em\"><li><p style=\"min-height:1.5em\">Run regular, high-quality 1:1s and coach designers, design engineers and researchers across different levels.</p></li><li><p style=\"min-height:1.5em\">Own performance management: evidence-based reviews, honest feedback, and real support for anyone who isn't where they need to be.</p></li><li><p style=\"min-height:1.5em\">Help people understand what's expected at their level and what growth looks like, evolving our progression framework for Product Design.</p></li><li><p style=\"min-height:1.5em\">Hire excellent designers as the team grows, and broaden the range of backgrounds and perspectives on the team.</p></li></ul><h3>Raise the design bar</h3><ul style=\"min-height:1.5em\"><li><p style=\"min-height:1.5em\">Set and hold a high standard across problem framing, user understanding, interaction design, information architecture and visual craft.</p></li><li><p style=\"min-height:1.5em\">Facilitate design critiques and reviews that measurably improve the work, and help designers think beyond the feature in front of them.</p></li><li><p style=\"min-height:1.5em\">Develop designers' judgment and autonomy rather than becoming the final approval layer for every decision.</p></li></ul><h3>Own the whole product experience</h3><ul style=\"min-height:1.5em\"><li><p style=\"min-height:1.5em\">Keep a holistic view across features and product areas, identifying inconsistencies, recurring UX problems, and opportunities for more coherent patterns.</p></li><li><p style=\"min-height:1.5em\">Work with the team to address fragmentation systematically rather than feature by feature.</p></li></ul><h3>Make design a real partner</h3><ul style=\"min-height:1.5em\"><li><p style=\"min-height:1.5em\">Partner closely with Product and Engineering leadership so design contributes early to problem definition and product direction, not late to execution.</p></li><li><p style=\"min-height:1.5em\">Help designers influence product decisions through strong reasoning rather than positional authority.</p></li><li><p style=\"min-height:1.5em\">Improve how the team works across critique, collaboration, decision-making and knowledge sharing, introducing structure where it helps the team scale and resisting process that slows things down.</p></li></ul><h2>How much of this is hands-on?</h2><p style=\"min-height:1.5em\">Worth being direct, because it's the question every good candidate asks. This is a management role: developing designers, raising the bar, and making design count in product decisions is the job, and that's where your time goes.</p><p style=\"min-height:1.5em\">You'll stay close to the craft in critiques, in reviews and in the detail of the work, and you'll occasionally pick up design work yourself. When that happens it sits outside the squads and varies with the period: an exploratory concept, a gap during someone's leave, a problem that needs a first pass. It is not a 50/50 split, and if what you want is to keep a squad's worth of delivery alongside managing the team, this isn't the role.<br /></p><h2>REQUIREMENTS</h2><h3>Must-haves</h3><ul style=\"min-height:1.5em\"><li><p style=\"min-height:1.5em\">👥 <strong>Proven design management:</strong> You've managed product designers in a product-led technology company for 3+ years, with a team of five or more. This is not a first management role.</p></li><li><p style=\"min-height:1.5em\">🧭 <strong>Running a team well:</strong> You've run effective 1:1s, evidence-based performance reviews and difficult feedback conversations, including with people who weren't performing. You've built or improved a career progression framework for designers, and you're comfortable with the administrative side of managing a team rather than treating it as overhead.</p></li><li><p style=\"min-height:1.5em\">📈 <strong>Growing people:</strong> You coach and mentor, you run critique that changes the work, and you can point to specific designers who got measurably better or grew in scope while reporting to you.</p></li><li><p style=\"min-height:1.5em\">🎨 <strong>Design taste and judgment:</strong> Your own craft is strong enough that designers trust your read on quality, you can articulate what separates adequate design from excellent design, and you'll step into the work directly when the situation calls for it.</p></li><li><p style=\"min-height:1.5em\">🎯 <strong>Hiring:</strong> You've hired designers consistently well, you know where good design talent is and how to attract it, and you can tell the difference quickly.</p></li><li><p style=\"min-height:1.5em\">🤖 <strong>AI fluency:</strong> You use AI tools hands-on in your own work and in how your team designs, and you have an informed view on designing AI-enabled products. AI agents are the product here, so this one is not optional.</p></li></ul><h3>Nice-to-haves</h3><ul style=\"min-height:1.5em\"><li><p style=\"min-height:1.5em\">🛠️ <strong>Technical products:</strong> You've managed design teams in B2B SaaS, developer tools, workflow automation or similarly technical products.</p></li><li><p style=\"min-height:1.5em\">🧠 <strong>Technical mindset:</strong> You don't need to write code, but genuine curiosity about what's happening underneath (APIs, webhooks, data structures, how workflows actually execute) earns you credibility with engineers here.</p></li><li><p style=\"min-height:1.5em\">👩‍💻 <strong>Designing for developers:</strong> You've designed products for developers, technical operators or other sophisticated users.</p></li><li><p style=\"min-height:1.5em\">🔭 <strong>Systems view:</strong> You can step back from individual projects to spot patterns and UX problems across a broader product experience.</p></li><li><p style=\"min-height:1.5em\">🤝 <strong>Influence without authority:</strong> You bring Product and Engineering peers with you through reasoning rather than positional authority.</p></li><li><p style=\"min-height:1.5em\">📊 <strong>Scaling teams:</strong> You've grown a design team through a period of rapid company growth.</p></li><li><p style=\"min-height:1.5em\">🌍 <strong>Distributed teams:</strong> You've managed designers in remote-first or highly distributed organisations.</p></li><li><p style=\"min-height:1.5em\">🔓 <strong>Open source:</strong> You've worked on open-source or community-driven products.</p></li><li><p style=\"min-height:1.5em\">🌱 <strong>Inclusive hiring:</strong> You've meaningfully broadened the diversity of a design team through how you hire.<br /></p></li></ul><h2>Our hiring process</h2><p style=\"min-height:1.5em\">We'll tell you the whole shape of it upfront, and there's very little homework.</p><ol style=\"min-height:1.5em\"><li><p style=\"min-height:1.5em\"><strong>Screening call</strong> with our recruiter. 45 minutes, no prep.</p></li><li><p style=\"min-height:1.5em\"><strong>Leading designers</strong> with the hiring manager, 75 minutes. You'll present for 20 minutes on a team you built, grew or turned around. Reuse existing material; it shouldn't take more than two or three hours. We don't need case studies of your own design work.</p></li><li><p style=\"min-height:1.5em\"><strong>Live critique and coaching</strong>, 60 minutes. We'll send you a real piece of n8n design work 24 hours ahead. You'll critique it, then have a coaching conversation with the designer who made it. No preparation beyond reading it and trying the product.</p></li><li><p style=\"min-height:1.5em\"><strong>Conversation with our VP of Product</strong>, and a culture call with Jan, our CEO. 45 minutes each, same day where we can.</p></li><li><p style=\"min-height:1.5em\"><strong>Meet two or three of the designers</strong> you'd be managing. Not scored; it's for you as much as for us.</p></li></ol><p style=\"min-height:1.5em\">We'll also ask for two references, one of them a former direct report. A portfolio is welcome if you have one, though we know not every design manager keeps theirs current.<br /></p><h2>Why join us?</h2><p style=\"min-height:1.5em\">At n8n, your work won't disappear into a slide deck. You'll lead design for a product that hundreds of thousands of builders use to automate real work, sitting right where developer tools, AI agents and no-code interaction models meet. The design problems are genuinely hard and largely unsolved.</p><p style=\"min-height:1.5em\">You're inheriting an established team with strong designers, not building from zero, and there's real room to shape how the team coaches, critiques, grows and works with Product and Engineering, rather than inheriting a rigid design organisation. You'll stay close enough to the craft to influence quality directly, while your main job is making the designers around you better.</p><p style=\"min-height:1.5em\">You'll join a fast-growing, Europe remote-first company where autonomy, experimentation, and craft matter, at the point where n8n is scaling from a beloved open-source project into a major B2B platform. Design's contribution to product thinking is established here, and has a long way still to run.</p><p style=\"min-height:1.5em\">Sound like a challenge you're excited to take on?</p><p style=\"min-height:1.5em\">Apply now and help us build the future of automation.</p><p style=\"min-height:1.5em\"><em>n8n is an equal opportunity employer and does not discriminate on the basis of race, religion, colour, national origin, gender, sexual orientation, gender identity, age, marital status, veteran status, or disability status.</em></p><p style=\"min-height:1.5em\"><em>We can sponsor visas to Germany; for any other country, you need to have existing right to work.</em></p><p style=\"min-height:1.5em\"><em><strong>Our company language is English.</strong></em></p><p style=\"min-height:1.5em\"><em>You care about diversity and inclusion? We do too! Check out our </em><a target=\"_blank\" rel=\"noopener noreferrer nofollow\" href=\"https://www.notion.so/Diversity-inclusion-and-belonging-n8n-c1bec2fff536422d868b1a438d990e35?pvs=21\"><em>Diversity, Inclusion and Belonging initiatives at n8n</em></a><em> (</em><a target=\"_blank\" rel=\"noopener noreferrer nofollow\" href=\"https://www.notion.so/n8n/Diversity-inclusion-and-belonging-n8n-c1bec2fff536422d868b1a438d990e35\"><em>https://www.notion.so/n8n/Diversity-inclusion-and-belonging-n8n-c1bec2fff536422d868b1a438d990e35</em></a><em>).</em></p><h2></h2><p style=\"min-height:1.5em\"><em><strong>Location disclaimer:</strong> If you see multiple job postings for the same role, it is most likely because we're hiring remotely for this role and posting in different locations to make sure every potential candidate can see the role. Please apply to the location you're the most likely to work from in the future. </em></p><p style=\"min-height:1.5em\"></p><h2><strong>Benefits </strong></h2><ul style=\"min-height:1.5em\"><li><p style=\"min-height:1.5em\"><strong>Competitive compensation</strong> 💸 – We offer fair and attractive pay.</p></li><li><p style=\"min-height:1.5em\"><strong>Ownership</strong> 💪 – Our core value is to “empower others,” and we mean it—you’ll get a slice of n8n with equity.</p></li><li><p style=\"min-height:1.5em\"><strong>Work/life balance</strong> 🏖️ – We work hard but ensure you have time to recharge:</p><ul style=\"min-height:1.5em\"><li><p style=\"min-height:1.5em\"><strong>Europe:</strong> 30 days of vacation, plus public holidays wherever you are.</p></li><li><p style=\"min-height:1.5em\"><strong>US:</strong> 20 vacation days, 8 sick days, plus public holidays wherever you are.</p></li></ul></li><li><p style=\"min-height:1.5em\"><strong>Health &amp; wellness</strong> 🩺 –</p><ul style=\"min-height:1.5em\"><li><p style=\"min-height:1.5em\"><strong>Europe:</strong> We provide benefits according to local country norms.*</p></li><li><p style=\"min-height:1.5em\"><strong>US</strong>: Multiple low-premium, low-deductible medical plans with coverage for individuals and families—plus a no-cost premium HDHP option with a pre-seeded HSA—along with dental and vision coverage.</p></li></ul></li><li><p style=\"min-height:1.5em\"><strong>Future planning</strong> 💰 –</p><ul style=\"min-height:1.5em\"><li><p style=\"min-height:1.5em\"><strong>Europe:</strong> We provide pension contributions according to local country norms.*</p></li><li><p style=\"min-height:1.5em\"><strong>US:</strong> 401(k) retirement plan with a 4% employer match.</p></li></ul></li><li><p style=\"min-height:1.5em\"><strong>Financial security</strong> 🛡️ –</p><ul style=\"min-height:1.5em\"><li><p style=\"min-height:1.5em\"><strong>Europe:</strong> We provide benefits according to local country norms.*</p></li><li><p style=\"min-height:1.5em\"><strong>US: </strong>Company-paid short-term and long-term disability insurance, plus life insurance to support you and your loved ones.</p></li></ul></li><li><p style=\"min-height:1.5em\"><strong>Career growth</strong> 📈 – We hire rising stars who grow with us! You’ll get €1K (or equivalent) per year to spend on courses, books, events, or coaching to level up your skills.</p></li><li><p style=\"min-height:1.5em\"><strong>A passionate team</strong> 🤩 – We love our product, and we prove it with regular hackathons where we see who can build the coolest thing with it!</p></li><li><p style=\"min-height:1.5em\"><strong>Remote-first</strong> 🌏 – Our team works remotely across Europe, with regular off-sites for team bonding. Some roles, like sales in the US, are hybrid—please check the job description.</p></li><li><p style=\"min-height:1.5em\"><strong>Giving back</strong> 🤝 – We're big fans of open source, and you'll get $100 per month to support projects you care about.</p></li><li><p style=\"min-height:1.5em\"><strong>Transparency</strong> 🙏 – We all know what everyone’s working on, how the company is doing—the whole shebang.</p></li></ul><p style=\"min-height:1.5em\"><em>*Country and/or State specific details provided in your employment agreement.</em></p>",
+      "descriptionPlain": "The AI orchestration of your wildest imagination.\n\nn8n is the open workflow orchestration platform built for the new era of AI. We give technical teams the freedom of code with the speed of no-code, so they can automate faster, smarter, and without limits. Backed by a fiercely inventive community and 500+ builder-approved integrations, we’re changing the way people bring systems together and scale ideas for impact.\n\n\n\nSince our founding in 2019, we’ve grown into a diverse team of over 450 - working across Europe and the US, connected by a shared builder spirit and with our centre of gravity in Berlin. Along the way, we’ve:\n\n\n\n - Cultivated a community of more than 650,000 active developers and builders\n\n - Earned 210K+ GitHub stars, making us one of the world’s Top 40 most popular projects\n\n - Backed by top investors, from Sequoia’s first German seed to our SAP's recent strategic investment - bringing us to a $5.2bn valuation\n\n - Built an awesome culture (check out our latest offsite https://www.youtube.com/watch?v=BepFjeYpV2k&feature=youtu.be)\n\n\nThat’s the company we’ve built. Now we’d love to see what you can build. If you’re applying, try n8n out - whether you’re technical or not - and share a screenshot of your first workflow with us. The easiest place to start is here: app.n8n.cloud/register http://app.n8n.cloud/register.\n\n\n\nWe’re in a defining moment of an incredible journey. Come and build with us.\n\nWe're looking for an experienced design manager to lead our Product Design team.\n\nThis is a management role. Your job is to develop designers, raise the quality of the work, and make sure design has real influence on where the product goes. It is not a player-coach role, and it is not a step up for a strong IC looking for their first management position. We need someone who has already managed product designers and can do it well from day one.\n\nn8n is a powerful, flexible technical tool, which means the problems your team tackles are complex. Design decisions have to account for diverse user workflows, technical constraints, and how changes ripple across the whole platform. You'll need enough craft depth to recognise excellent work, challenge it constructively, and help designers get better. The team needs a manager whose design judgment they trust.\n\nYou'll manage a team spanning product designers, design engineers and user researchers at a range of seniority levels, working across our product areas. You'll work alongside our other design manager. You'll report to our VP of Product until our Head of Design joins the team. That search is running now.\n\nMore than 80% of workflows built on n8n involve AI agents, and we're widening from a developer audience to a broader set of builders. That shift is the central design problem here, and your team is at the centre of it.\n\n🎯 Your main goal is to build a Product Design team that consistently produces excellent work and shapes how n8n's product evolves. Here's what that involves:\n\n\n\nLEAD AND DEVELOP THE TEAM\n\n - Run regular, high-quality 1:1s and coach designers, design engineers and researchers across different levels.\n\n - Own performance management: evidence-based reviews, honest feedback, and real support for anyone who isn't where they need to be.\n\n - Help people understand what's expected at their level and what growth looks like, evolving our progression framework for Product Design.\n\n - Hire excellent designers as the team grows, and broaden the range of backgrounds and perspectives on the team.\n\n\nRAISE THE DESIGN BAR\n\n - Set and hold a high standard across problem framing, user understanding, interaction design, information architecture and visual craft.\n\n - Facilitate design critiques and reviews that measurably improve the work, and help designers think beyond the feature in front of them.\n\n - Develop designers' judgment and autonomy rather than becoming the final approval layer for every decision.\n\n\nOWN THE WHOLE PRODUCT EXPERIENCE\n\n - Keep a holistic view across features and product areas, identifying inconsistencies, recurring UX problems, and opportunities for more coherent patterns.\n\n - Work with the team to address fragmentation systematically rather than feature by feature.\n\n\nMAKE DESIGN A REAL PARTNER\n\n - Partner closely with Product and Engineering leadership so design contributes early to problem definition and product direction, not late to execution.\n\n - Help designers influence product decisions through strong reasoning rather than positional authority.\n\n - Improve how the team works across critique, collaboration, decision-making and knowledge sharing, introducing structure where it helps the team scale and resisting process that slows things down.\n\n\nHOW MUCH OF THIS IS HANDS-ON?\n\nWorth being direct, because it's the question every good candidate asks. This is a management role: developing designers, raising the bar, and making design count in product decisions is the job, and that's where your time goes.\n\nYou'll stay close to the craft in critiques, in reviews and in the detail of the work, and you'll occasionally pick up design work yourself. When that happens it sits outside the squads and varies with the period: an exploratory concept, a gap during someone's leave, a problem that needs a first pass. It is not a 50/50 split, and if what you want is to keep a squad's worth of delivery alongside managing the team, this isn't the role.\n\n\n\nREQUIREMENTS\n\n\nMUST-HAVES\n\n - 👥 Proven design management: You've managed product designers in a product-led technology company for 3+ years, with a team of five or more. This is not a first management role.\n\n - 🧭 Running a team well: You've run effective 1:1s, evidence-based performance reviews and difficult feedback conversations, including with people who weren't performing. You've built or improved a career progression framework for designers, and you're comfortable with the administrative side of managing a team rather than treating it as overhead.\n\n - 📈 Growing people: You coach and mentor, you run critique that changes the work, and you can point to specific designers who got measurably better or grew in scope while reporting to you.\n\n - 🎨 Design taste and judgment: Your own craft is strong enough that designers trust your read on quality, you can articulate what separates adequate design from excellent design, and you'll step into the work directly when the situation calls for it.\n\n - 🎯 Hiring: You've hired designers consistently well, you know where good design talent is and how to attract it, and you can tell the difference quickly.\n\n - 🤖 AI fluency: You use AI tools hands-on in your own work and in how your team designs, and you have an informed view on designing AI-enabled products. AI agents are the product here, so this one is not optional.\n\n\nNICE-TO-HAVES\n\n - 🛠️ Technical products: You've managed design teams in B2B SaaS, developer tools, workflow automation or similarly technical products.\n\n - 🧠 Technical mindset: You don't need to write code, but genuine curiosity about what's happening underneath (APIs, webhooks, data structures, how workflows actually execute) earns you credibility with engineers here.\n\n - 👩‍💻 Designing for developers: You've designed products for developers, technical operators or other sophisticated users.\n\n - 🔭 Systems view: You can step back from individual projects to spot patterns and UX problems across a broader product experience.\n\n - 🤝 Influence without authority: You bring Product and Engineering peers with you through reasoning rather than positional authority.\n\n - 📊 Scaling teams: You've grown a design team through a period of rapid company growth.\n\n - 🌍 Distributed teams: You've managed designers in remote-first or highly distributed organisations.\n\n - 🔓 Open source: You've worked on open-source or community-driven products.\n\n - 🌱 Inclusive hiring: You've meaningfully broadened the diversity of a design team through how you hire.\n   \n\n\nOUR HIRING PROCESS\n\nWe'll tell you the whole shape of it upfront, and there's very little homework.\n\n 1. Screening call with our recruiter. 45 minutes, no prep.\n\n 2. Leading designers with the hiring manager, 75 minutes. You'll present for 20 minutes on a team you built, grew or turned around. Reuse existing material; it shouldn't take more than two or three hours. We don't need case studies of your own design work.\n\n 3. Live critique and coaching, 60 minutes. We'll send you a real piece of n8n design work 24 hours ahead. You'll critique it, then have a coaching conversation with the designer who made it. No preparation beyond reading it and trying the product.\n\n 4. Conversation with our VP of Product, and a culture call with Jan, our CEO. 45 minutes each, same day where we can.\n\n 5. Meet two or three of the designers you'd be managing. Not scored; it's for you as much as for us.\n\nWe'll also ask for two references, one of them a former direct report. A portfolio is welcome if you have one, though we know not every design manager keeps theirs current.\n\n\n\nWHY JOIN US?\n\nAt n8n, your work won't disappear into a slide deck. You'll lead design for a product that hundreds of thousands of builders use to automate real work, sitting right where developer tools, AI agents and no-code interaction models meet. The design problems are genuinely hard and largely unsolved.\n\nYou're inheriting an established team with strong designers, not building from zero, and there's real room to shape how the team coaches, critiques, grows and works with Product and Engineering, rather than inheriting a rigid design organisation. You'll stay close enough to the craft to influence quality directly, while your main job is making the designers around you better.\n\nYou'll join a fast-growing, Europe remote-first company where autonomy, experimentation, and craft matter, at the point where n8n is scaling from a beloved open-source project into a major B2B platform. Design's contribution to product thinking is established here, and has a long way still to run.\n\nSound like a challenge you're excited to take on?\n\nApply now and help us build the future of automation.\n\nn8n is an equal opportunity employer and does not discriminate on the basis of race, religion, colour, national origin, gender, sexual orientation, gender identity, age, marital status, veteran status, or disability status.\n\nWe can sponsor visas to Germany; for any other country, you need to have existing right to work.\n\nOur company language is English.\n\nYou care about diversity and inclusion? We do too! Check out our Diversity, Inclusion and Belonging initiatives at n8n https://www.notion.so/Diversity-inclusion-and-belonging-n8n-c1bec2fff536422d868b1a438d990e35?pvs=21 (https://www.notion.so/n8n/Diversity-inclusion-and-belonging-n8n-c1bec2fff536422d868b1a438d990e35).\n\n\n\n\nLocation disclaimer: If you see multiple job postings for the same role, it is most likely because we're hiring remotely for this role and posting in different locations to make sure every potential candidate can see the role. Please apply to the location you're the most likely to work from in the future. \n\n\n\n\nBENEFITS \n\n - Competitive compensation 💸 – We offer fair and attractive pay.\n\n - Ownership 💪 – Our core value is to “empower others,” and we mean it—you’ll get a slice of n8n with equity.\n\n - Work/life balance 🏖️ – We work hard but ensure you have time to recharge:\n   \n   - Europe: 30 days of vacation, plus public holidays wherever you are.\n   \n   - US: 20 vacation days, 8 sick days, plus public holidays wherever you are.\n\n - Health & wellness 🩺 –\n   \n   - Europe: We provide benefits according to local country norms.*\n   \n   - US: Multiple low-premium, low-deductible medical plans with coverage for individuals and families—plus a no-cost premium HDHP option with a pre-seeded HSA—along with dental and vision coverage.\n\n - Future planning 💰 –\n   \n   - Europe: We provide pension contributions according to local country norms.*\n   \n   - US: 401(k) retirement plan with a 4% employer match.\n\n - Financial security 🛡️ –\n   \n   - Europe: We provide benefits according to local country norms.*\n   \n   - US: Company-paid short-term and long-term disability insurance, plus life insurance to support you and your loved ones.\n\n - Career growth 📈 – We hire rising stars who grow with us! You’ll get €1K (or equivalent) per year to spend on courses, books, events, or coaching to level up your skills.\n\n - A passionate team 🤩 – We love our product, and we prove it with regular hackathons where we see who can build the coolest thing with it!\n\n - Remote-first 🌏 – Our team works remotely across Europe, with regular off-sites for team bonding. Some roles, like sales in the US, are hybrid—please check the job description.\n\n - Giving back 🤝 – We're big fans of open source, and you'll get $100 per month to support projects you care about.\n\n - Transparency 🙏 – We all know what everyone’s working on, how the company is doing—the whole shebang.\n\n*Country and/or State specific details provided in your employment agreement.",
+      "compensation": {
+        "compensationTierSummary": null,
+        "scrapeableCompensationSalarySummary": null,
+        "compensationTiers": [],
+        "summaryComponents": []
+      }
+    },
+    {
+      "id": "dbc78a40-2efd-43ca-bb33-fb7cb0583cb8",
+      "title": "Sales Development Representative DACH",
+      "department": "Sales",
+      "team": "Sales Development",
+      "employmentType": "FullTime",
+      "location": "Berlin, Germany",
+      "shouldDisplayCompensationOnJobPostings": false,
+      "secondaryLocations": [],
+      "publishedAt": "2026-09-23T13:17:56.917+00:00",
+      "isListed": true,
+      "isRemote": true,
+      "workplaceType": "Hybrid",
+      "address": {
+        "postalAddress": {
+          "addressRegion": "Berlin-Brandenburg",
+          "addressCountry": "Germany",
+          "addressLocality": "Berlin"
+        }
+      },
+      "jobUrl": "https://jobs.ashbyhq.com/n8n/dbc78a40-2efd-43ca-bb33-fb7cb0583cb8",
+      "applyUrl": "https://jobs.ashbyhq.com/n8n/dbc78a40-2efd-43ca-bb33-fb7cb0583cb8/application",
+      "descriptionHtml": "<p style=\"min-height:1.5em\"><strong>The AI orchestration of your wildest imagination.</strong></p><p style=\"min-height:1.5em\">n8n is the open workflow orchestration platform built for the new era of AI. We give technical teams the freedom of code with the speed of no-code, so they can automate faster, smarter, and without limits. Backed by a fiercely inventive community and 500+ builder-approved integrations, we’re changing the way people bring systems together and scale ideas for impact.</p><p style=\"min-height:1.5em\"></p><p style=\"min-height:1.5em\">Since our founding in 2019, we’ve grown into a diverse team of over 450 - working across Europe and the US, connected by a shared builder spirit and with our centre of gravity in Berlin. Along the way, we’ve:</p><p style=\"min-height:1.5em\"></p><ul style=\"min-height:1.5em\"><li><p style=\"min-height:1.5em\">Cultivated a community of more than 650,000 active developers and builders</p></li><li><p style=\"min-height:1.5em\">Earned 210K+ GitHub stars, making us one of the world’s Top 40 most popular projects</p></li><li><p style=\"min-height:1.5em\">Backed by top investors, from Sequoia’s first German seed to our SAP's recent strategic investment - bringing us to a $5.2bn valuation</p></li><li><p style=\"min-height:1.5em\">Built an awesome culture (check out our latest <a target=\"_blank\" rel=\"noopener noreferrer nofollow\" href=\"https://www.youtube.com/watch?v=BepFjeYpV2k&amp;feature=youtu.be\">offsite</a>)</p></li></ul><p style=\"min-height:1.5em\"><br />That’s the company we’ve built. Now we’d love to see what <em>you </em>can build. If you’re applying, try n8n out - whether you’re technical or not - and share a screenshot of your first workflow with us. The easiest place to start is here: <a target=\"_blank\" rel=\"noopener noreferrer nofollow\" href=\"http://app.n8n.cloud/register\"><u>app.n8n.cloud/register</u></a>.</p><p style=\"min-height:1.5em\"></p><p style=\"min-height:1.5em\">We’re in a defining moment of an incredible journey. Come and build with us.</p><p style=\"min-height:1.5em\"><strong>3 days per week in our Berlin office</strong></p><p style=\"min-height:1.5em\"></p><h2><strong>Build your enterprise sales career at n8n</strong></h2><p style=\"min-height:1.5em\">n8n is growing rapidly at the intersection of <strong>AI, automation and enterprise software</strong>. More than 1.7 million active builders use n8n each month, and we’re scaling our enterprise business as more organisations look for ways to connect AI with the systems, data and workflows that run their businesses.</p><p style=\"min-height:1.5em\">We’re building our SDR team in Berlin and looking for an <strong>Enterprise Sales Development Representative</strong> to join us.</p><p style=\"min-height:1.5em\">You’ll partner closely with Enterprise Account Executives to break into some of the largest organisations in the DACH region. <strong>This isn’t about maximising email volume.</strong> You’ll take a thoughtful, account-based approach: researching strategic companies, identifying the right stakeholders, understanding their priorities, and creating relevant conversations around automation and AI.</p><p style=\"min-height:1.5em\">If you’re succeeding in an SDR/BDR role and want greater exposure to <strong>enterprise selling, strategic account planning, technical buyers and a genuine path towards AE</strong>, this could be a great next step.</p><p style=\"min-height:1.5em\"></p><h2><strong>Why n8n?</strong></h2><p style=\"min-height:1.5em\"><strong>🚀 Serious momentum.</strong> n8n has grown rapidly into a major player in workflow automation and AI, with more than $100M in ARR, 1,400+ enterprise customers, and a $5.2B valuation following strategic investment from SAP.</p><p style=\"min-height:1.5em\"><strong>📈 Build towards AE.</strong> We want the SDR role to be a platform for your next step. High-performing SDRs can develop through our structured <strong>SDR → AE programme</strong>, with live deal exposure, discovery and MEDDPICC coaching, call reviews, and opportunities to take greater ownership of real opportunities alongside experienced AEs.</p><p style=\"min-height:1.5em\"><strong>✏️ Learn enterprise selling.</strong> Work alongside Enterprise AEs on account strategy, stakeholder mapping, messaging, discovery and opportunity creation - gaining exposure to how complex enterprise deals are built from the start.</p><p style=\"min-height:1.5em\"><strong>🤖 Sell where the market is going.</strong> You’ll engage technical and executive buyers around AI, automation and some of the most important technology challenges businesses are tackling today.</p><p style=\"min-height:1.5em\"><strong>⚡Use AI to sell smarter.</strong> Experiment with AI, n8n and modern sales technology to research accounts, understand buyers, personalise outreach and improve how you work. You don’t need to be an engineer - but you should be curious about technology and excited to learn.</p><p style=\"min-height:1.5em\"></p><h2><strong>What you’ll do</strong></h2><ul style=\"min-height:1.5em\"><li><p style=\"min-height:1.5em\"><strong>Build enterprise pipeline:</strong> Prospect into a focused set of strategic accounts and create qualified opportunities.</p></li><li><p style=\"min-height:1.5em\"><strong>Develop account strategies:</strong> Partner with Enterprise AEs to identify priority companies, stakeholders, challenges, use cases and engagement strategies.</p></li><li><p style=\"min-height:1.5em\"><strong>Research your prospects:</strong> Understand the business and technical priorities of stakeholders across IT, DevOps, SecOps, Engineering and related teams.</p></li><li><p style=\"min-height:1.5em\"><strong>Create outreach that gets attention:</strong> Develop thoughtful, personalised messaging tied to real account priorities rather than generic sequences.</p></li><li><p style=\"min-height:1.5em\"><strong>Prospect across channels:</strong> Engage prospects through email, phone, LinkedIn and other relevant channels.</p></li><li><p style=\"min-height:1.5em\"><strong>Lead early-stage discovery:</strong> Understand business needs, technical environments, priorities, urgency and potential fit with n8n.</p></li><li><p style=\"min-height:1.5em\"><strong>Continuously improve:</strong> Use Salesforce, Outreach, Apollo, AI tools, coaching and performance data to sharpen your approach.</p></li></ul><p style=\"min-height:1.5em\"></p><h2><strong>What we’re looking for</strong></h2><p style=\"min-height:1.5em\">We’re looking for someone with a strong SDR foundation who wants to develop into an excellent enterprise seller.</p><p style=\"min-height:1.5em\"></p><p style=\"min-height:1.5em\">You’ll likely be a good fit if you have:</p><p style=\"min-height:1.5em\"></p><ul style=\"min-height:1.5em\"><li><p style=\"min-height:1.5em\">SDR or BDR experience in B2B SaaS, software or technology</p></li><li><p style=\"min-height:1.5em\">Experience generating pipeline through outbound prospecting within mid- market or enterprise accounts</p></li><li><p style=\"min-height:1.5em\">A strong sales track record against your targets</p></li><li><p style=\"min-height:1.5em\">Fluency in German (C1 level- fluent or bilingual)</p></li><li><p style=\"min-height:1.5em\">Confidence engaging senior business and technical stakeholders</p></li><li><p style=\"min-height:1.5em\">A thoughtful approach to account research, personalisation and qualification</p></li><li><p style=\"min-height:1.5em\">Curiosity about technical products, automation and AI</p></li><li><p style=\"min-height:1.5em\">Resilience, consistency and ownership of your results</p></li><li><p style=\"min-height:1.5em\">The ability to work from our <strong>Berlin office three days per week</strong></p></li></ul><p style=\"min-height:1.5em\"></p><p style=\"min-height:1.5em\"><strong>Bonus points if you have:</strong> experience prospecting into technical audiences; familiarity with buying committees, Salesforce, Outreach, Apollo or MEDDPICC; experience using AI or automation in your own sales workflow.</p><p style=\"min-height:1.5em\"></p><h2><strong>What success looks like</strong></h2><p style=\"min-height:1.5em\">Success here is about <strong>quality, not just activity</strong>.</p><p style=\"min-height:1.5em\">You’ll build a deep understanding of your accounts, identify the right stakeholders, create messaging that earns attention and generate qualified enterprise opportunities that can turn into meaningful revenue.</p><p style=\"min-height:1.5em\">Along the way, you’ll build experience in <strong>enterprise account strategy, technical selling, discovery, AI and automation, and complex B2B sales</strong> - giving you a strong foundation for the next stage of your career.</p><p style=\"min-height:1.5em\"></p><h2><strong>Interested?</strong></h2><p style=\"min-height:1.5em\">You don’t need to meet every requirement to apply.</p><p style=\"min-height:1.5em\">If you have a strong foundation in outbound sales, you’re curious about technology, and you’re excited by the opportunity to help build n8n’s enterprise business while developing towards your next step in sales, <strong>we’d love to hear from you.</strong></p><p style=\"min-height:1.5em\"></p><p style=\"min-height:1.5em\"><em>n8n is an equal opportunity employer and does not discriminate on the basis of race, religion, colour, national origin, gender, sexual orientation, gender identity, age, marital status, veteran status, or disability status.</em></p><p style=\"min-height:1.5em\"><em>We can sponsor visas to Germany; for any other country, you need to have existing right to work.</em></p><p style=\"min-height:1.5em\"><em><strong>Our company language is English.</strong></em></p><p style=\"min-height:1.5em\"><em>You care about diversity and inclusion? We do too! Check out our </em><a target=\"_blank\" rel=\"noopener noreferrer nofollow\" href=\"https://www.notion.so/Diversity-inclusion-and-belonging-n8n-c1bec2fff536422d868b1a438d990e35?pvs=21\"><em>Diversity, Inclusion and Belonging initiatives at n8n</em></a><em> (</em><a target=\"_blank\" rel=\"noopener noreferrer nofollow\" href=\"https://www.notion.so/n8n/Diversity-inclusion-and-belonging-n8n-c1bec2fff536422d868b1a438d990e35\"><em>https://www.notion.so/n8n/Diversity-inclusion-and-belonging-n8n-c1bec2fff536422d868b1a438d990e35</em></a><em>).</em></p><h2></h2><p style=\"min-height:1.5em\"><em><strong>Location disclaimer:</strong> If you see multiple job postings for the same role, it is most likely because we're hiring remotely for this role and posting in different locations to make sure every potential candidate can see the role. Please apply to the location you're the most likely to work from in the future. </em></p><p style=\"min-height:1.5em\"></p><h2><strong>Benefits </strong></h2><ul style=\"min-height:1.5em\"><li><p style=\"min-height:1.5em\"><strong>Competitive compensation</strong> 💸 – We offer fair and attractive pay.</p></li><li><p style=\"min-height:1.5em\"><strong>Ownership</strong> 💪 – Our core value is to “empower others,” and we mean it—you’ll get a slice of n8n with equity.</p></li><li><p style=\"min-height:1.5em\"><strong>Work/life balance</strong> 🏖️ – We work hard but ensure you have time to recharge:</p><ul style=\"min-height:1.5em\"><li><p style=\"min-height:1.5em\"><strong>Europe:</strong> 30 days of vacation, plus public holidays wherever you are.</p></li><li><p style=\"min-height:1.5em\"><strong>US:</strong> 20 vacation days, 8 sick days, plus public holidays wherever you are.</p></li></ul></li><li><p style=\"min-height:1.5em\"><strong>Health &amp; wellness</strong> 🩺 –</p><ul style=\"min-height:1.5em\"><li><p style=\"min-height:1.5em\"><strong>Europe:</strong> We provide benefits according to local country norms.*</p></li><li><p style=\"min-height:1.5em\"><strong>US</strong>: Multiple low-premium, low-deductible medical plans with coverage for individuals and families—plus a no-cost premium HDHP option with a pre-seeded HSA—along with dental and vision coverage.</p></li></ul></li><li><p style=\"min-height:1.5em\"><strong>Future planning</strong> 💰 –</p><ul style=\"min-height:1.5em\"><li><p style=\"min-height:1.5em\"><strong>Europe:</strong> We provide pension contributions according to local country norms.*</p></li><li><p style=\"min-height:1.5em\"><strong>US:</strong> 401(k) retirement plan with a 4% employer match.</p></li></ul></li><li><p style=\"min-height:1.5em\"><strong>Financial security</strong> 🛡️ –</p><ul style=\"min-height:1.5em\"><li><p style=\"min-height:1.5em\"><strong>Europe:</strong> We provide benefits according to local country norms.*</p></li><li><p style=\"min-height:1.5em\"><strong>US: </strong>Company-paid short-term and long-term disability insurance, plus life insurance to support you and your loved ones.</p></li></ul></li><li><p style=\"min-height:1.5em\"><strong>Career growth</strong> 📈 – We hire rising stars who grow with us! You’ll get €1K (or equivalent) per year to spend on courses, books, events, or coaching to level up your skills.</p></li><li><p style=\"min-height:1.5em\"><strong>A passionate team</strong> 🤩 – We love our product, and we prove it with regular hackathons where we see who can build the coolest thing with it!</p></li><li><p style=\"min-height:1.5em\"><strong>Remote-first</strong> 🌏 – Our team works remotely across Europe, with regular off-sites for team bonding. Some roles, like sales in the US, are hybrid—please check the job description.</p></li><li><p style=\"min-height:1.5em\"><strong>Giving back</strong> 🤝 – We're big fans of open source, and you'll get $100 per month to support projects you care about.</p></li><li><p style=\"min-height:1.5em\"><strong>Transparency</strong> 🙏 – We all know what everyone’s working on, how the company is doing—the whole shebang.</p></li></ul><p style=\"min-height:1.5em\"><em>*Country and/or State specific details provided in your employment agreement.</em></p>",
+      "descriptionPlain": "The AI orchestration of your wildest imagination.\n\nn8n is the open workflow orchestration platform built for the new era of AI. We give technical teams the freedom of code with the speed of no-code, so they can automate faster, smarter, and without limits. Backed by a fiercely inventive community and 500+ builder-approved integrations, we’re changing the way people bring systems together and scale ideas for impact.\n\n\n\nSince our founding in 2019, we’ve grown into a diverse team of over 450 - working across Europe and the US, connected by a shared builder spirit and with our centre of gravity in Berlin. Along the way, we’ve:\n\n\n\n - Cultivated a community of more than 650,000 active developers and builders\n\n - Earned 210K+ GitHub stars, making us one of the world’s Top 40 most popular projects\n\n - Backed by top investors, from Sequoia’s first German seed to our SAP's recent strategic investment - bringing us to a $5.2bn valuation\n\n - Built an awesome culture (check out our latest offsite https://www.youtube.com/watch?v=BepFjeYpV2k&feature=youtu.be)\n\n\nThat’s the company we’ve built. Now we’d love to see what you can build. If you’re applying, try n8n out - whether you’re technical or not - and share a screenshot of your first workflow with us. The easiest place to start is here: app.n8n.cloud/register http://app.n8n.cloud/register.\n\n\n\nWe’re in a defining moment of an incredible journey. Come and build with us.\n\n3 days per week in our Berlin office\n\n\n\n\nBUILD YOUR ENTERPRISE SALES CAREER AT N8N\n\nn8n is growing rapidly at the intersection of AI, automation and enterprise software. More than 1.7 million active builders use n8n each month, and we’re scaling our enterprise business as more organisations look for ways to connect AI with the systems, data and workflows that run their businesses.\n\nWe’re building our SDR team in Berlin and looking for an Enterprise Sales Development Representative to join us.\n\nYou’ll partner closely with Enterprise Account Executives to break into some of the largest organisations in the DACH region. This isn’t about maximising email volume. You’ll take a thoughtful, account-based approach: researching strategic companies, identifying the right stakeholders, understanding their priorities, and creating relevant conversations around automation and AI.\n\nIf you’re succeeding in an SDR/BDR role and want greater exposure to enterprise selling, strategic account planning, technical buyers and a genuine path towards AE, this could be a great next step.\n\n\n\n\nWHY N8N?\n\n🚀 Serious momentum. n8n has grown rapidly into a major player in workflow automation and AI, with more than $100M in ARR, 1,400+ enterprise customers, and a $5.2B valuation following strategic investment from SAP.\n\n📈 Build towards AE. We want the SDR role to be a platform for your next step. High-performing SDRs can develop through our structured SDR → AE programme, with live deal exposure, discovery and MEDDPICC coaching, call reviews, and opportunities to take greater ownership of real opportunities alongside experienced AEs.\n\n✏️ Learn enterprise selling. Work alongside Enterprise AEs on account strategy, stakeholder mapping, messaging, discovery and opportunity creation - gaining exposure to how complex enterprise deals are built from the start.\n\n🤖 Sell where the market is going. You’ll engage technical and executive buyers around AI, automation and some of the most important technology challenges businesses are tackling today.\n\n⚡Use AI to sell smarter. Experiment with AI, n8n and modern sales technology to research accounts, understand buyers, personalise outreach and improve how you work. You don’t need to be an engineer - but you should be curious about technology and excited to learn.\n\n\n\n\nWHAT YOU’LL DO\n\n - Build enterprise pipeline: Prospect into a focused set of strategic accounts and create qualified opportunities.\n\n - Develop account strategies: Partner with Enterprise AEs to identify priority companies, stakeholders, challenges, use cases and engagement strategies.\n\n - Research your prospects: Understand the business and technical priorities of stakeholders across IT, DevOps, SecOps, Engineering and related teams.\n\n - Create outreach that gets attention: Develop thoughtful, personalised messaging tied to real account priorities rather than generic sequences.\n\n - Prospect across channels: Engage prospects through email, phone, LinkedIn and other relevant channels.\n\n - Lead early-stage discovery: Understand business needs, technical environments, priorities, urgency and potential fit with n8n.\n\n - Continuously improve: Use Salesforce, Outreach, Apollo, AI tools, coaching and performance data to sharpen your approach.\n\n\n\n\nWHAT WE’RE LOOKING FOR\n\nWe’re looking for someone with a strong SDR foundation who wants to develop into an excellent enterprise seller.\n\n\n\nYou’ll likely be a good fit if you have:\n\n\n\n - SDR or BDR experience in B2B SaaS, software or technology\n\n - Experience generating pipeline through outbound prospecting within mid- market or enterprise accounts\n\n - A strong sales track record against your targets\n\n - Fluency in German (C1 level- fluent or bilingual)\n\n - Confidence engaging senior business and technical stakeholders\n\n - A thoughtful approach to account research, personalisation and qualification\n\n - Curiosity about technical products, automation and AI\n\n - Resilience, consistency and ownership of your results\n\n - The ability to work from our Berlin office three days per week\n\n\n\nBonus points if you have: experience prospecting into technical audiences; familiarity with buying committees, Salesforce, Outreach, Apollo or MEDDPICC; experience using AI or automation in your own sales workflow.\n\n\n\n\nWHAT SUCCESS LOOKS LIKE\n\nSuccess here is about quality, not just activity.\n\nYou’ll build a deep understanding of your accounts, identify the right stakeholders, create messaging that earns attention and generate qualified enterprise opportunities that can turn into meaningful revenue.\n\nAlong the way, you’ll build experience in enterprise account strategy, technical selling, discovery, AI and automation, and complex B2B sales - giving you a strong foundation for the next stage of your career.\n\n\n\n\nINTERESTED?\n\nYou don’t need to meet every requirement to apply.\n\nIf you have a strong foundation in outbound sales, you’re curious about technology, and you’re excited by the opportunity to help build n8n’s enterprise business while developing towards your next step in sales, we’d love to hear from you.\n\n\n\nn8n is an equal opportunity employer and does not discriminate on the basis of race, religion, colour, national origin, gender, sexual orientation, gender identity, age, marital status, veteran status, or disability status.\n\nWe can sponsor visas to Germany; for any other country, you need to have existing right to work.\n\nOur company language is English.\n\nYou care about diversity and inclusion? We do too! Check out our Diversity, Inclusion and Belonging initiatives at n8n https://www.notion.so/Diversity-inclusion-and-belonging-n8n-c1bec2fff536422d868b1a438d990e35?pvs=21 (https://www.notion.so/n8n/Diversity-inclusion-and-belonging-n8n-c1bec2fff536422d868b1a438d990e35).\n\n\n\n\nLocation disclaimer: If you see multiple job postings for the same role, it is most likely because we're hiring remotely for this role and posting in different locations to make sure every potential candidate can see the role. Please apply to the location you're the most likely to work from in the future. \n\n\n\n\nBENEFITS \n\n - Competitive compensation 💸 – We offer fair and attractive pay.\n\n - Ownership 💪 – Our core value is to “empower others,” and we mean it—you’ll get a slice of n8n with equity.\n\n - Work/life balance 🏖️ – We work hard but ensure you have time to recharge:\n   \n   - Europe: 30 days of vacation, plus public holidays wherever you are.\n   \n   - US: 20 vacation days, 8 sick days, plus public holidays wherever you are.\n\n - Health & wellness 🩺 –\n   \n   - Europe: We provide benefits according to local country norms.*\n   \n   - US: Multiple low-premium, low-deductible medical plans with coverage for individuals and families—plus a no-cost premium HDHP option with a pre-seeded HSA—along with dental and vision coverage.\n\n - Future planning 💰 –\n   \n   - Europe: We provide pension contributions according to local country norms.*\n   \n   - US: 401(k) retirement plan with a 4% employer match.\n\n - Financial security 🛡️ –\n   \n   - Europe: We provide benefits according to local country norms.*\n   \n   - US: Company-paid short-term and long-term disability insurance, plus life insurance to support you and your loved ones.\n\n - Career growth 📈 – We hire rising stars who grow with us! You’ll get €1K (or equivalent) per year to spend on courses, books, events, or coaching to level up your skills.\n\n - A passionate team 🤩 – We love our product, and we prove it with regular hackathons where we see who can build the coolest thing with it!\n\n - Remote-first 🌏 – Our team works remotely across Europe, with regular off-sites for team bonding. Some roles, like sales in the US, are hybrid—please check the job description.\n\n - Giving back 🤝 – We're big fans of open source, and you'll get $100 per month to support projects you care about.\n\n - Transparency 🙏 – We all know what everyone’s working on, how the company is doing—the whole shebang.\n\n*Country and/or State specific details provided in your employment agreement.",
+      "compensation": {
+        "compensationTierSummary": null,
+        "scrapeableCompensationSalarySummary": null,
+        "compensationTiers": [],
+        "summaryComponents": []
+      }
+    }
+  ],
+  "apiVersion": "1"
+}

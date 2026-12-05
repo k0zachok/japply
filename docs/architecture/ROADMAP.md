@@ -503,3 +503,24 @@ Recorded 2026-12-05 by the maintainers for M2 slice M2d (Ashby).
   `Contract`, `Temporary`) maps by exact case-insensitive match; other values leave `employment_types` empty.
   Locations come from `location` and `secondaryLocations[].location`, de-duplicated, without a country, because
   the `addressCountry` format is undocumented; `address.postalAddress` is not mapped.
+
+Recorded 2026-12-05 by the maintainers: first Ashby recording session.
+
+- **Session:** boards `n8n` and `linear` plus one unknown-board probe (`jobman-probe-nonexistent`), 3 requests, no
+  retries, recorded with `jobman fixtures record --dev`. Both fixtures are trimmed to 6 postings (n8n 6 of 87,
+  linear 6 of 30), whole postings removed only; see `tests_jobman/fixtures/README.md`.
+- **`id` confirmed present** on every job, although the docs' field table omits it. This resolves the M2d "item id
+  unconfirmed" point; no connector change.
+- **Unknown board answers 404.** This resolves the M2d unknown-board point: `BoardNotFoundError` is raised and
+  `BOARD_GONE` works for Ashby targets.
+- **Compensation:**
+  - `compensation` is a per-job object (not top-level as the docs' example shows) and is present on every job.
+  - Tiers can be empty even when `shouldDisplayCompensationOnJobPostings` is true (Linear's Deal Desk).
+  - A "Total OTE" figure is typed `Salary` (n8n's US East Coast solutions engineer, next to Commission and
+    EquityCashValue components). This is input for the salary slice; salary mapping stays deferred.
+- **Country:** `addressCountry` holds country names and regions ("Germany", "European Union"), not ISO codes, so
+  `Location.country` stays unmapped until geocoding (M4).
+- **publishedAt** remains open as recorded in the M2d block; one recording cannot settle it.
+- **Tests:** `test_ashby.py` replays both recordings through the connector. The scrub-to-itself check now covers
+  every committed fixture file (`test_scrub.py` globs `tests_jobman/fixtures/**/*.json` and asserts that at least
+  6 files are found), so new fixtures are checked without editing a list.

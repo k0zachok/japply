@@ -1,6 +1,7 @@
 """Fixture scrubbing: e-mail addresses and phone numbers (ADR 0004, tests_jobman/fixtures/README.md)."""
 
 import copy
+from pathlib import Path
 
 import pytest
 from pydantic import JsonValue
@@ -13,7 +14,7 @@ from jobman.fixtures.scrub import (
     scrub_json,
     scrub_text,
 )
-from tests_jobman.conftest import load_fixture
+from tests_jobman.conftest import FIXTURES, load_fixture
 
 
 def test_plain_address() -> None:
@@ -140,10 +141,17 @@ def test_scrub_json_recurses_into_values_only() -> None:
     assert counts == ScrubCounts(emails=1, phones=2)
 
 
+COMMITTED_FIXTURES = sorted(FIXTURES.rglob("*.json"))
+
+
+def test_fixture_glob_finds_the_committed_files() -> None:
+    # An empty or broken glob would make the parametrized test below pass by running nothing.
+    assert len(COMMITTED_FIXTURES) >= 6
+
+
 @pytest.mark.parametrize(
-    ("source", "board"),
-    [("greenhouse", "bitmovin"), ("greenhouse", "storyblok"), ("lever", "spotify"), ("lever", "unzer")],
+    "path", COMMITTED_FIXTURES, ids=[p.relative_to(FIXTURES).as_posix() for p in COMMITTED_FIXTURES]
 )
-def test_committed_fixtures_are_already_scrubbed(source: str, board: str) -> None:
-    body = load_fixture(source, board)
+def test_committed_fixtures_are_already_scrubbed(path: Path) -> None:
+    body = load_fixture(path.parent.name, path.stem)
     assert scrub_json(body) == (body, ScrubCounts())

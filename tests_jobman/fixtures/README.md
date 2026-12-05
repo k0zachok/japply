@@ -10,6 +10,11 @@ respx; tests never touch the network). Recorded in one confirmed recording sessi
   list). Trimming removed whole postings only; each kept posting is byte-identical to the recorded JSON after
   scrubbing. Files are re-serialized with 2-space indentation and UTF-8 (`ensure_ascii=False`).
 - Greenhouse `meta.total` is the board's total at recording time, not the number of postings in the file.
+- Ashby was recorded in a second confirmed recording session on 2026-12-05 with `jobman fixtures record --dev`
+  (Ashby's terms are `to_verify`): one request per board, no retries (both boards answered 200 on the first
+  request). One extra request to an unknown board (`jobman-probe-nonexistent`) answered 404 and was not saved.
+  Ashby files keep the response's top-level object with `jobs` and `apiVersion`; trimming removed whole postings
+  only.
 
 | File | Request | Host | Postings |
 |---|---|---|---|
@@ -17,6 +22,8 @@ respx; tests never touch the network). Recorded in one confirmed recording sessi
 | `greenhouse/storyblok.json` | `GET https://boards-api.greenhouse.io/v1/boards/storyblok/jobs?content=true` | boards-api.greenhouse.io | trimmed to 6 of 11 postings, whole postings removed only |
 | `lever/spotify.json` | `GET https://api.lever.co/v0/postings/spotify?mode=json` | api.lever.co (US) | trimmed to 6 of 98 postings, whole postings removed only |
 | `lever/unzer.json` | `GET https://api.eu.lever.co/v0/postings/unzer?mode=json` | api.eu.lever.co (EU) | trimmed to 6 of 16 postings, whole postings removed only |
+| `ashby/n8n.json` | `GET https://api.ashbyhq.com/posting-api/job-board/n8n?includeCompensation=true` | api.ashbyhq.com | trimmed to 6 of 87 postings, whole postings removed only |
+| `ashby/linear.json` | `GET https://api.ashbyhq.com/posting-api/job-board/linear?includeCompensation=true` | api.ashbyhq.com | trimmed to 6 of 30 postings, whole postings removed only |
 
 Why these postings were kept:
 
@@ -27,6 +34,14 @@ Why these postings were kept:
   commitments, postings without commitment, and a plain single-location posting.
 - unzer: EU host board; hybrid and onsite, full-time and part-time, AT/DE/DK/LU, an m/w/d title, and the
   non-place location "Some Unzer Locations".
+- n8n: the Remote Europe solutions engineer with 32 `secondaryLocations`; the US East Coast solutions engineer
+  with populated OTE compensation (Salary, Commission and EquityCashValue components); Head of Product Design
+  with populated compensation; the "GTM (German-speaking) Talent Pool" pseudo-posting; Product Design Manager
+  (plain, no compensation); and Sales Development Representative DACH (Hybrid, Berlin).
+- linear: "Senior / Staff Product Engineer" in Europe and in North America (same title, two locations); Product
+  Marketing Manager (London, with compensation); Product Support Specialist APAC (Australia, one secondary
+  location); Deal Desk (`shouldDisplayCompensationOnJobPostings` true but no tiers); and Account Executive,
+  Enterprise (Singapore, Hybrid).
 
 ## Scrubbing
 
@@ -45,6 +60,11 @@ Applied to every string value of the recorded JSON before anything was written t
   manager, talent acquisition, LinkedIn/XING profile links, plus the structured `metadata`, `offices` and
   `data_compliance` fields). Only roles are mentioned ("a TA Partner", "Your recruiter"); no person is named,
   so nothing was removed.
+- Ashby findings: `linear.json` contained one mailbox, replaced in every posting three times (a `mailto:` href,
+  its link text and a "suspicious messages can be reported to" line), 18 replacements over the 6 postings.
+  `n8n.json` contained no e-mail address. The phrase "an @linear.app" is a domain, not an address, and stays.
+  No phone numbers in either file. No person is named: n8n mentions "our recruiter" and "the hiring manager" only
+  as roles.
 
 Re-recording follows the same rule: only in a confirmed recording session, then the same scrubbing and review
 before files are saved here.

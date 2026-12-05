@@ -22,6 +22,11 @@ def test_every_connector_declares_terms() -> None:
     assert {source: connector.terms for source, connector in REGISTRY.items()} == {
         "greenhouse": _verified("https://docs.greenhouse.io/job-board.html"),
         "lever": _verified("https://github.com/lever/postings-api"),
+        "ashby": SourceTerms(
+            status=TermsStatus.TO_VERIFY,
+            url="https://developers.ashbyhq.com/docs/public-job-posting-api",
+            checked_on=date(2026, 12, 5),
+        ),
     }
 
 

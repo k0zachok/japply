@@ -462,3 +462,44 @@ Recorded 2026-11-30 by the maintainers for M2 slice M2c (fixture recorder).
     scrubbing applied to text nodes.
 - **No live recording in M2c:** the recorder is tested with respx only; the first live recording happens in a
   confirmed recording session as decided for M1.
+
+Recorded 2026-12-05 by the maintainers for M2 slice M2d (Ashby).
+
+- **Terms check, Ashby to_verify:** the official Job Postings API docs give a keyless GET example for populating
+  a careers page, but do not state that the data is public, who may read it, or any rate limit. Ashby's Customer
+  Terms of Service bind customers only and contain no clause on public job boards, the posting API or automated
+  access. Nothing forbids third-party reading and nothing permits it, so the source stays `to_verify`: recording
+  and development with `--dev` only, no scheduled runs. Path to verified: written confirmation from Ashby, or an
+  explicit statement in their docs, that third parties may read the endpoint.
+  URL: https://developers.ashbyhq.com/docs/public-job-posting-api.
+- **Unlisted postings:** items with `isListed` explicitly `false` are skipped as not part of the listing, without
+  making it incomplete; one `listing_unlisted_skipped` line logs their count. Closed detection treats absence as
+  closure, which is the right outcome for postings the employer unlisted. A missing or non-boolean `isListed`
+  counts as listed.
+- **Item id unconfirmed:** the docs' per-job field table has no `id` (other Ashby docs say postings are
+  identified by an id). The connector takes ids from `item_id` like Greenhouse and Lever, with no fallback; an
+  item without an id makes the listing incomplete and logs `listing_item_without_id`. The first recording
+  confirms whether `id` exists.
+- **Unknown board behaviour unconfirmed:** the docs do not state what an unknown board returns. The connector
+  maps 404 to `BoardNotFoundError` like the other connectors. If Ashby instead answers 200 with an empty `jobs`
+  list, `BOARD_GONE` never triggers for Ashby targets and the empty-listing safeguard is the only guard. The
+  probe request in the first recording session settles this.
+- **publishedAt:** `publishedAt` is mapped to `date_posted` per ADR 0002. The docs describe it as "when the job
+  was last published", which may differ from the first publication date if an employer re-publishes. This is an
+  open point: it can only be settled by comparing repeated crawls of the same postings (does `publishedAt` change
+  for an unchanged posting?), not by a single recording. Re-check once two crawls of a board exist; if
+  `publishedAt` does move, remap it to `source_updated_at` in a follow-up and record that as a Decision. Do not
+  decide it from the first recording.
+- **Salary mapping deferred:** `compensation` is not mapped to `base_salary` in this slice, because its shapes
+  need real fixtures (the docs' field table puts `compensation` under `jobs[]`, their example at the top level,
+  and the tier and component fields are documented only by example).
+- **includeCompensation=true is sent:** the recorder runs the connector's own `list_postings`, so only this way
+  do the first fixtures contain compensation for the salary slice. It costs no extra request, and switching the
+  parameter later would change every raw payload (a new `raw_posting` row and `content_hash` for every Ashby
+  posting on the next crawl). Until mapped, compensation lives only in the raw store.
+- **Other mapping choices:** `workplaceType` (`OnSite`, `Remote`, `Hybrid`, case-insensitive) sets
+  `remote_policy`; when it is missing or unknown, `isRemote: false` means `ONSITE` and anything else `UNKNOWN`,
+  because `isRemote` is true for Remote and Hybrid alike. `employmentType` (`FullTime`, `PartTime`, `Intern`,
+  `Contract`, `Temporary`) maps by exact case-insensitive match; other values leave `employment_types` empty.
+  Locations come from `location` and `secondaryLocations[].location`, de-duplicated, without a country, because
+  the `addressCountry` format is undocumented; `address.postalAddress` is not mapped.

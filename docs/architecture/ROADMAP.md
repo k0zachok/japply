@@ -588,3 +588,52 @@ Recorded 2026-12-06 by the maintainers for M2 slice M2e (Workable).
   - `workplace_type` coverage across jobs and its relation to `telecommuting`.
   - Whether the account `name` should become the employer name (it would need to reach `normalize()` in a way that
     survives renormalization from the raw store).
+
+Recorded 2026-12-08 by the maintainers: first Workable recording session.
+
+- **Session:** boards `huggingface` and `prosapient` plus one unknown-board probe (`jobman-probe-nonexistent`),
+  3 requests, no retries, recorded with `jobman fixtures record --dev` (terms are `to_verify`). Both fixtures are
+  trimmed to 6 postings (huggingface 6 of 9, prosapient 6 of 21), whole postings removed only; see
+  `tests_jobman/fixtures/README.md`.
+- **Resolved points:**
+  - Unknown board answers 404, so `BoardNotFoundError` is raised and `BOARD_GONE` works for Workable targets.
+  - `shortcode` is present and unique on 30 of 30 recorded postings; there is no `id` field and `code` is always
+    `""`. The shortcode-as-id decision stands.
+  - `url` vs `application_url`: on all 30, `url` equals `shortlink` (`https://apply.workable.com/j/<shortcode>`) and
+    `application_url` is `url` + `/apply`. The docs' descriptions of the two fields are inverted; the connector's
+    mapping (`url` to `url`, `application_url` to `apply_url`) is confirmed, no change.
+  - Redirect: the `http_request` log line shows host `apply.workable.com` for the `www.workable.com` URL, consistent
+    with a redirect that the existing client follows.
+  - Dates: `published_on` and `created_at` are date-only strings (`YYYY-MM-DD`) on all 30, read as 00:00 UTC.
+    `created_at` differs from `published_on` on 11 of 30 (e.g. Hugging Face Wild Card: published 2024-10-17,
+    created 2022-10-19), so it stays unmapped and is never a fallback for `date_posted`.
+- **Findings:**
+  - `workplace_type` is absent on all 30 postings although documented, so `remote_policy` is `UNKNOWN` for every
+    Workable posting.
+  - `telecommuting` is true on 9 of 9 huggingface postings (titles say Remote) and on 1 of 21 prosapient postings
+    (4D7938CC55), false on the other 20; it is not used. proSapient 456DD3DA39 (Toronto) is a hybrid role recorded
+    with `telecommuting` false (its description says "Hybrid Model – In Office Mon/Tues/Thurs"), which supports
+    leaving `telecommuting` unused.
+  - Maintainer check: the public page of 4D7938CC55 (`telecommuting` true) shows the label "Remote" (checked
+    2026-12-08). Together with the 9 Hugging Face postings titled Remote (all `telecommuting` true),
+    `telecommuting` true matched Remote in every case checked, and `telecommuting` false is not On-site (Toronto is
+    Hybrid). The mapping is unchanged in this slice.
+  - `employment_type` values seen: "Full-time" and "" (empty, 2 of 21 on prosapient) only.
+  - Each posting carries an undocumented `locations` array (`country`, `countryCode` as ISO code, `city`, `region`,
+    `hidden`), plus undocumented `education`, `experience`, `function` and `industry` fields.
+  - The top-level `city`/`state` may still carry a hidden location (huggingface 2EC9909936 shows New York) or be
+    empty (DB4D7C0EC8 and 2F83B48969: country France only).
+  - `country` and `state` hold names, not ISO codes; for Lisbon, `state` equals `city`.
+  - The account `name` differs from the board token ("Hugging Face" for `huggingface`, "proSapient" for
+    `prosapient`).
+- **Open points (still open):**
+  - `workplace_type` coverage on other boards, and the relation of `telecommuting` to the Remote / Hybrid / On-site
+    label on the public pages. A follow-up slice may map `telecommuting` true to `REMOTE` once more boards are
+    checked.
+  - A mapping table for `employment_type`.
+  - ISO country from `locations[].countryCode` (M4).
+  - Whether the account `name` should become the employer name.
+  - `published_on` semantics: whether it changes when an employer re-publishes needs two crawls of the same board,
+    as for Ashby's `publishedAt`.
+- **Tests:** `test_workable.py` replays both recordings through the connector. `test_scrub.py` already globs every
+  committed fixture JSON, so the new files are checked without editing it.

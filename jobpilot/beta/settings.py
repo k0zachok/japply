@@ -43,7 +43,14 @@ _ALLOWED = {
         "availability",
         "availability_de",
     },
-    "search": {"target_roles", "keywords", "cities", "countries", "title_terms_extra"},
+    "search": {
+        "target_roles",
+        "keywords",
+        "cities",
+        "countries",
+        "title_terms_extra",
+        "keep_unknown_location",
+    },
     "output": {"top_n"},
     "llm": {"provider", "base_url", "model", "batch_size", "max_llm_calls"},
 }
@@ -90,6 +97,7 @@ class BetaSettings:
     sources: dict[str, dict[str, object]] = field(default_factory=dict)
     companies: list[dict[str, object]] = field(default_factory=list)
     title_terms_extra: tuple[str, ...] = ()
+    keep_unknown_location: bool = False
 
     @property
     def title_terms(self) -> tuple[str, ...]:
@@ -237,6 +245,7 @@ def parse_settings(raw: dict[str, object]) -> BetaSettings:
         sources=source_cfgs,
         companies=companies,
         title_terms_extra=_title_terms_extra(search),
+        keep_unknown_location=_bool(search, "search.keep_unknown_location"),
     )
 
 
@@ -283,6 +292,13 @@ def _title_terms_extra(search: dict[str, object]) -> tuple[str, ...]:
     if not isinstance(raw, list) or not all(isinstance(x, str) and x.strip() for x in raw):
         raise BetaConfigError("search.title_terms_extra must be a list of non-empty strings")
     return tuple(x.strip() for x in raw)
+
+
+def _bool(t: dict[str, object], key: str) -> bool:
+    v = t.get(key.rsplit(".", 1)[-1], False)
+    if not isinstance(v, bool):
+        raise BetaConfigError(f"{key} must be true or false")
+    return v
 
 
 def _int(t: dict[str, object], key: str, default: int, lo: int, hi: int) -> int:

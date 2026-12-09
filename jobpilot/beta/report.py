@@ -46,6 +46,9 @@ class RunSummary:
     unique_postings: int = 0
     per_country: dict[str, int] = field(default_factory=lambda: {"DE": 0, "AT": 0, "other": 0, "unknown": 0})
     after_prefilter: int = 0
+    prefilter: dict[str, int] = field(
+        default_factory=lambda: {"dropped_title": 0, "dropped_location": 0, "kept": 0}
+    )
     scored: int = 0
     reused_scores: int = 0
     not_scored_cost_limit: int = 0
@@ -110,6 +113,7 @@ def format_summary(s: RunSummary) -> str:
     )
     countries = ", ".join(f"{k} {v}" for k, v in s.per_country.items())
     tok = s.token_usage
+    pf = s.prefilter
     tokens = (
         f"{tok.get('input', 0)} in / {tok.get('output', 0)} out / {tok.get('total', 0)} total"
         if tok.get("calls_reporting")
@@ -119,7 +123,8 @@ def format_summary(s: RunSummary) -> str:
         f"Beta run for {s.user_id} — {s.date} (model {s.model})",
         f"  fetched per source:  {src}",
         f"  unique postings:     {s.unique_postings}  ({countries})",
-        f"  after pre-filter:    {s.after_prefilter}",
+        f"  pre-filter:          dropped {pf['dropped_title']} by title, "
+        f"{pf['dropped_location']} by location, kept {pf['kept']}",
         f"  scored:              {s.scored} new, {s.reused_scores} from earlier runs"
         + (f", {s.not_scored_cost_limit} not scored (cost limit)" if s.not_scored_cost_limit else ""),
         f"  shortlisted:         {s.shortlisted}, tailored {s.tailored}",

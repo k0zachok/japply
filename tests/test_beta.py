@@ -28,7 +28,7 @@ from jobpilot.beta.errors import (
     MissingApiKeyError,
     WorkspaceError,
 )
-from jobpilot.beta.filters import country_of, drop_reason, title_matches
+from jobpilot.beta.filters import countries_in, country_of, drop_reason, title_matches
 from jobpilot.beta.llm import BetaLLM
 from jobpilot.beta.report import RunSummary
 from jobpilot.beta.runner import run_user
@@ -78,7 +78,7 @@ target_roles = ["data analyst", "business analyst", "datenanalyst"]
 keywords = ["sql"]
 cities = ["Wien", "Graz"]
 countries = ["AT", "DE"]
-
+{search_extra}
 [output]
 top_n = {top_n}
 
@@ -108,13 +108,21 @@ def make_workspace(
     batch_size: int = 5,
     max_calls: int = 300,
     extra: str = "",
+    search_extra: str = "",
 ) -> Path:
     from docx import Document
 
     ws = users_root / user_id
     ws.mkdir(parents=True)
     (ws / "config.toml").write_text(
-        CONFIG.format(name=name, top_n=top_n, batch_size=batch_size, max_calls=max_calls, extra=extra),
+        CONFIG.format(
+            name=name,
+            top_n=top_n,
+            batch_size=batch_size,
+            max_calls=max_calls,
+            extra=extra,
+            search_extra=search_extra,
+        ),
         encoding="utf-8",
     )
     doc = Document()
@@ -412,6 +420,51 @@ class TitleRule(unittest.TestCase):
                 self.terms(title_terms_extra=bad)
 
 
+class LocationRule(BetaCase):
+    TERMS = ("data analyst",)
+
+    def reason(self, location: str, *, keep_unknown: bool = False) -> str | None:
+        return drop_reason("Data Analyst", location, self.TERMS, ("AT",), (), keep_unknown)
+
+    def test_any_named_country_counts(self) -> None:
+        self.assertEqual(countries_in("Budapest, Vienna"), {"other", "AT"})
+        self.assertIsNone(self.reason("Budapest, Vienna"))
+        self.assertEqual(country_of("Budapest, Vienna"), "other")
+        self.assertEqual(country_of("Budapest, Vienna", ["AT"]), "AT")
+        self.assertEqual(country_of("Budapest, Vienna", ["DE"]), "other")
+
+    def test_regions_and_codes(self) -> None:
+        cases = {
+            "Parsdorf, Bavaria": "DE",
+            "Stuttgart, Baden-Württemberg": "DE",
+            "Utrecht, Nederland": "other",
+            "Elsbethen, AT": "AT",
+            "Graz, Steiermark": "AT",
+            "Innsbruck, Tyrol": "AT",
+            "Wien, Österreich": "AT",
+        }
+        for loc, want in cases.items():
+            with self.subTest(location=loc):
+                self.assertEqual(country_of(loc), want)
+        self.assertIsNotNone(self.reason("Utrecht, Nederland"))
+
+    def test_empty_and_remote_need_keep_unknown(self) -> None:
+        for loc in ("", "Remote", "Home Office", "remote job"):
+            with self.subTest(location=loc):
+                self.assertIsNotNone(self.reason(loc))
+                self.assertIsNone(self.reason(loc, keep_unknown=True))
+        self.assertIsNotNone(self.reason("Remote — US", keep_unknown=True))
+
+    def test_keep_unknown_location_setting_reaches_the_run(self) -> None:
+        make_workspace(self.users, "anna", search_extra="keep_unknown_location = true")
+        summary, _, _ = self.run_beta("anna")
+        self.assertEqual(summary.prefilter, {"dropped_title": 1, "dropped_location": 2, "kept": 6})
+
+    def test_keep_unknown_location_must_be_a_bool(self) -> None:
+        with self.assertRaises(BetaConfigError):
+            parse_settings(raw_config({"keep_unknown_location": "yes"}))
+
+
 class MissingApiKey(BetaCase):
     def test_missing_key_fails_clearly_before_fetching(self) -> None:
         make_workspace(self.users, "anna")
@@ -544,6 +597,7 @@ class Outputs(BetaCase):
             "unique_postings",
             "per_country",
             "after_prefilter",
+            "prefilter",
             "scored",
             "tailored",
             "llm_calls",
@@ -559,6 +613,7 @@ class Outputs(BetaCase):
         self.assertEqual(
             (data["unique_postings"], data["after_prefilter"], data["scored"], data["tailored"]), (9, 5, 5, 3)
         )
+        self.assertEqual(data["prefilter"], {"dropped_title": 1, "dropped_location": 3, "kept": 5})
         self.assertEqual(data["llm_calls"], len(fake.prompts))
         self.assertEqual(data["token_usage"]["total"], 120 * len(fake.prompts))
 

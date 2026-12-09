@@ -37,6 +37,21 @@ _PLACES: dict[Country, tuple[str, ...]] = {
         "wiener neustadt",
         "mödling",
         "schwechat",
+        "niederösterreich",
+        "niederoesterreich",
+        "lower austria",
+        "oberösterreich",
+        "oberoesterreich",
+        "upper austria",
+        "steiermark",
+        "styria",
+        "tirol",
+        "tyrol",
+        "kärnten",
+        "kaernten",
+        "carinthia",
+        "vorarlberg",
+        "burgenland",
     ),
     "DE": (
         "germany",
@@ -90,6 +105,17 @@ _PLACES: dict[Country, tuple[str, ...]] = {
         "ulm",
         "würzburg",
         "rostock",
+        "bayern",
+        "bavaria",
+        "baden württemberg",
+        "nordrhein westfalen",
+        "north rhine westphalia",
+        "sachsen",
+        "saxony",
+        "niedersachsen",
+        "lower saxony",
+        "hessen",
+        "hesse",
     ),
     "other": (
         "switzerland",
@@ -152,6 +178,19 @@ _PLACES: dict[Country, tuple[str, ...]] = {
         "americas",
         "north america",
         "apac",
+        "nederland",
+        "utrecht",
+        "noord holland",
+        "zuid holland",
+        "gelderland",
+        "noord brabant",
+        "overijssel",
+        "friesland",
+        "groningen",
+        "drenthe",
+        "zeeland",
+        "flevoland",
+        "limburg",
     ),
 }
 # Two-letter codes count only as the last word ("Berlin, DE"), so "Rio de Janeiro" is not Germany.
@@ -191,20 +230,32 @@ def _padded(text: str) -> str:
     return f" {norm(text)} "
 
 
-def country_of(location: str) -> Country:
-    """DE, AT, other, or unknown (empty or unrecognised). The earliest place named wins."""
+def _named(location: str) -> list[tuple[int, Country]]:
+    """Every place named in the location with its position, earliest first. A trailing two-letter
+    code ("Elsbethen, AT") counts only when no place is named."""
     loc = _padded(location)
-    if not loc.strip():
-        return "unknown"
-    best: tuple[int, Country] | None = None
-    for country, places in _PLACES.items():
-        for place in places:
-            i = loc.find(_padded(place))
-            if i >= 0 and (best is None or i < best[0]):
-                best = (i, country)
-    if best:
-        return best[1]
-    return _CODES.get(loc.split()[-1], "unknown")
+    found = [
+        (i, country)
+        for country, places in _PLACES.items()
+        for place in places
+        if (i := loc.find(_padded(place))) >= 0
+    ]
+    if not found and (code := _CODES.get(loc.split()[-1] if loc.strip() else "")):
+        found = [(0, code)]
+    return sorted(found)
+
+
+def countries_in(location: str) -> frozenset[str]:
+    """Every country the location names ("Budapest, Vienna" is other and AT); empty if none is recognised."""
+    return frozenset(country for _, country in _named(location))
+
+
+def country_of(location: str, preferred: Iterable[str] = ()) -> Country:
+    """DE, AT, other, or unknown (empty or unrecognised). If any named place is in a preferred country, the
+    earliest of those wins ("Budapest, Vienna" is AT for an AT user); otherwise the earliest place named."""
+    named = _named(location)
+    wanted = set(preferred)
+    return next((c for _, c in named if c in wanted), named[0][1] if named else "unknown")
 
 
 BUILTIN_TITLE_TERMS: tuple[str, ...] = (
@@ -228,6 +279,7 @@ BUILTIN_TITLE_TERMS: tuple[str, ...] = (
 removes obvious misses, and the LLM scoring is the real relevance filter."""
 
 SHORT_TERM = 3  # terms up to this many characters match on word boundaries only ("ai" is not "maintenance")
+REMOTE_MARKERS = ("remote", "remote job", "homeoffice", "home office")
 TITLE_REASON = "title matches no target role or keyword"
 
 
@@ -244,12 +296,28 @@ def title_matches(title: str, terms: Iterable[str]) -> bool:
     return any((n := norm(term)) and (f" {n} " if len(n) <= SHORT_TERM else n) in t for term in terms)
 
 
+def _unplaced(location: str) -> bool:
+    """No location at all, or only a remote marker."""
+    return norm(location) in ("", *REMOTE_MARKERS)
+
+
 def drop_reason(
-    title: str, location: str, title_terms: Iterable[str], countries: Iterable[str], cities: Iterable[str]
+    title: str,
+    location: str,
+    title_terms: Iterable[str],
+    countries: Iterable[str],
+    cities: Iterable[str],
+    keep_unknown: bool = False,
 ) -> str | None:
-    """None if the posting goes on to scoring, else why it was dropped."""
+    """None if the posting goes on to scoring, else why it was dropped. The location passes if it names
+    any of the countries, one of the cities, or (with keep_unknown) nothing but a remote marker."""
     if not title_matches(title, title_terms):
         return TITLE_REASON
-    if country_of(location) in tuple(countries) or _mentions(location, cities):
+    countries = tuple(countries)
+    if (
+        not set(countries).isdisjoint(countries_in(location))
+        or _mentions(location, cities)
+        or (keep_unknown and _unplaced(location))
+    ):
         return None
     return f"location '{location or '(none)'}' is not in {'/'.join(countries)} or one of your cities"

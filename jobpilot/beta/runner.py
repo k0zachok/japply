@@ -23,7 +23,7 @@ from ..match import scoring_profile
 from ..pipeline import ensure_description, fetch
 from ..tailor import _slug, docx_bytes, tailor
 from .errors import ApiKeyRejectedError, BetaError, CostLimitReachedError, InvalidLLMOutputError
-from .filters import country_of, drop_reason
+from .filters import TITLE_REASON, country_of, drop_reason
 from .llm import API_KEY_ENV, BetaLLM
 from .report import (
     RunError,
@@ -172,17 +172,24 @@ class _Run:
         ]
         s.unique_postings = len(rows)
         for r in rows:
-            s.per_country[country_of(r["location"] or "")] += 1
+            s.per_country[country_of(r["location"] or "", self.settings.countries)] += 1
         return rows
 
     def _prefilter(self, con: sqlite3.Connection, rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
         st = self.settings
         kept: list[dict[str, Any]] = []
+        dropped = {"dropped_title": 0, "dropped_location": 0}
         for r in rows:
             reason = drop_reason(
-                r["title"] or "", r["location"] or "", st.title_terms, st.countries, st.cities
+                r["title"] or "",
+                r["location"] or "",
+                st.title_terms,
+                st.countries,
+                st.cities,
+                st.keep_unknown_location,
             )
             if reason:
+                dropped["dropped_title" if reason == TITLE_REASON else "dropped_location"] += 1
                 con.execute(
                     "UPDATE jobs SET status='filtered', notes=? WHERE id=? AND status != 'shortlisted'",
                     (reason, r["id"]),
@@ -194,6 +201,7 @@ class _Run:
             kept.append(r)
         con.commit()
         self.summary.after_prefilter = len(kept)
+        self.summary.prefilter = {**dropped, "kept": len(kept)}
         self.say(f"  pre-filter: kept {len(kept)} of {len(rows)} postings")
         return kept
 
@@ -303,7 +311,7 @@ class _Run:
                     title=r["title"] or "",
                     company=r["company"] or "",
                     city=r["location"] or "",
-                    country=country_of(r["location"] or ""),
+                    country=country_of(r["location"] or "", self.settings.countries),
                     score=int(r["ai_score"]),
                     why=str(ai.get("why", "")),
                     gaps=str(ai.get("gaps", "")),

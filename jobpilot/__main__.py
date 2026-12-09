@@ -13,6 +13,7 @@
   python -m jobpilot inbox               read your inbox for confirmations, invitations and rejections
   python -m jobpilot finish [JOB_ID]     fill the form in a visible window; you check it and click Submit
   python -m jobpilot rescore             re-apply filters/keyword scores to every job (after editing config)
+  python -m jobpilot beta-run --user ID  concierge beta: shortlist + documents for users/ID/ (see users/README.md)
 """
 from __future__ import annotations
 
@@ -44,7 +45,12 @@ def main(argv=None):
     s.add_argument("--text"); s.add_argument("--title", default=""); s.add_argument("--company", default="")
     s = sub.add_parser("discover"); s.add_argument("names", nargs="+")
     s = sub.add_parser("status"); s.add_argument("job_id"); s.add_argument("value")
+    s = sub.add_parser("beta-run"); s.add_argument("--user", required=True); s.add_argument("--users-root", default=None)
     a = ap.parse_args(argv)
+    if a.cmd == "beta-run":             # uses only users/<id>/config.toml, never the root config.toml
+        from pathlib import Path
+        from .beta.runner import main as beta_main
+        sys.exit(beta_main(a.user, Path(a.users_root) if a.users_root else None))
     cfg = load_config(a.config)
 
     if a.cmd == "run":

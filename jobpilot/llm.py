@@ -20,6 +20,7 @@ class LLM:
         # strongest first; one entry is fine
         self.models = [m for m in (c.get("models") or [self.model]) if m]
         self.last_model = ""
+        self.last_usage: dict = {}   # token counts of the last reply, as the provider reports them
         # models whose daily quota is used up are remembered on disk until the quota resets, so later runs
         # the same day don't waste time on them
         self._state = Path(cfg.get("_path", ".")).parent / "llm_quota.json"
@@ -96,6 +97,7 @@ class LLM:
             if json_mode:
                 body["format"] = "json"
             d = get_json(f"{self.base or 'http://localhost:11434'}/api/chat", data=body, timeout=300, retries=0)
+            self.last_usage = {"input_tokens": d.get("prompt_eval_count"), "output_tokens": d.get("eval_count")}
             return d["message"]["content"]
         if self.provider == "openai":
             body = {"model": model, "messages": msgs, "temperature": 0.3,
@@ -104,11 +106,13 @@ class LLM:
                 body["response_format"] = {"type": "json_object"}
             d = get_json(f"{self.base or 'https://api.openai.com/v1'}/chat/completions", data=body, timeout=90,
                          retries=0, headers={"Authorization": f"Bearer {self.key}"})
+            self.last_usage = d.get("usage") or {}
             return d["choices"][0]["message"].get("content") or ""
         if self.provider == "anthropic":
             d = get_json(f"{self.base or 'https://api.anthropic.com'}/v1/messages", timeout=180, data={
                 "model": model, "max_tokens": max_tokens, "messages": msgs},
                 headers={"x-api-key": self.key, "anthropic-version": "2023-06-01"})
+            self.last_usage = d.get("usage") or {}
             return "".join(b.get("text", "") for b in d.get("content", []))
         raise RuntimeError("LLM disabled (set [llm] provider in config.toml)")
 

@@ -15,6 +15,11 @@ respx; tests never touch the network). Recorded in one confirmed recording sessi
   request). One extra request to an unknown board (`jobman-probe-nonexistent`) answered 404 and was not saved.
   Ashby files keep the response's top-level object with `jobs` and `apiVersion`; trimming removed whole postings
   only.
+- Workable was recorded in a third confirmed recording session on 2026-12-08 with `jobman fixtures record --dev`
+  (Workable's terms are `to_verify`): one request per board, no retries (both boards answered 200 on the first
+  request). One extra request to an unknown board (`jobman-probe-nonexistent`) answered 404 and was not saved.
+  Workable files keep the response's top-level object with `name`, `description` and `jobs`; trimming removed whole
+  postings only.
 
 | File | Request | Host | Postings |
 |---|---|---|---|
@@ -24,6 +29,8 @@ respx; tests never touch the network). Recorded in one confirmed recording sessi
 | `lever/unzer.json` | `GET https://api.eu.lever.co/v0/postings/unzer?mode=json` | api.eu.lever.co (EU) | trimmed to 6 of 16 postings, whole postings removed only |
 | `ashby/n8n.json` | `GET https://api.ashbyhq.com/posting-api/job-board/n8n?includeCompensation=true` | api.ashbyhq.com | trimmed to 6 of 87 postings, whole postings removed only |
 | `ashby/linear.json` | `GET https://api.ashbyhq.com/posting-api/job-board/linear?includeCompensation=true` | api.ashbyhq.com | trimmed to 6 of 30 postings, whole postings removed only |
+| `workable/huggingface.json` | `GET https://www.workable.com/api/accounts/huggingface?details=true` | www.workable.com (answered via apply.workable.com per the log) | trimmed to 6 of 9 postings, whole postings removed only |
+| `workable/prosapient.json` | `GET https://www.workable.com/api/accounts/prosapient?details=true` | www.workable.com (answered via apply.workable.com per the log) | trimmed to 6 of 21 postings, whole postings removed only |
 
 Why these postings were kept:
 
@@ -42,6 +49,18 @@ Why these postings were kept:
   Marketing Manager (London, with compensation); Product Support Specialist APAC (Australia, one secondary
   location); Deal Desk (`shouldDisplayCompensationOnJobPostings` true but no tiers); and Account Executive,
   Enterprise (Singapore, Hybrid).
+- huggingface: Open-Source Machine Learning Engineer in Paris (81B46579FE, function Engineering, visible location)
+  and in New York (19A136F8E2): same description, titles differ only by the region suffix (EMEA Remote / US
+  Remote); the Senior Open-Source Python Engineer (DB4D7C0EC8, France only, hidden location, longest description,
+  with links); the Bot Detection engineer pair, 2F83B48969 (France only, hidden location) and 2EC9909936 (New York,
+  hidden location that still carries a city): same description, titles differ only by the region suffix (EMEA
+  Remote / US Remote); and Wild Card (0BD8C06DB3, United States only, published 2024-10-17 but created 2022-10-19,
+  short description).
+- prosapient: Client Services Associate (Entry Level - 2027 Start) in London (019A1441E6) and in Lisbon (51ECCE7D5E,
+  same title, state equal to the city); the Dutch Speaking title style (940864A6AD, London); Toronto (456DD3DA39,
+  Ontario, Canada, longest description, function Customer Service); Commercial Development Executive (3BCC510385,
+  empty `employment_type`, London); and Search & AI Retrieval Lead (4D7938CC55, `telecommuting` true, Tech &
+  Product, created 2026-03-16 long before its publication on 2026-09-28).
 
 ## Scrubbing
 
@@ -65,6 +84,11 @@ Applied to every string value of the recorded JSON before anything was written t
   `n8n.json` contained no e-mail address. The phrase "an @linear.app" is a domain, not an address, and stays.
   No phone numbers in either file. No person is named: n8n mentions "our recruiter" and "the hiring manager" only
   as roles.
+- Workable findings: no e-mail addresses (0) and no phone numbers (0) in either file; no person is named. The only
+  occurrence of "contact" is "experts you contact" (proSapient 456DD3DA39). Links: proSapient links are its own
+  Notion pages; Hugging Face links are its own sites (huggingface.co, gradio.dev) and public open-source
+  repositories on GitHub. One repository path contains a GitHub owner handle (`Kludex/starlette`), a public project
+  path and not a contact; it is kept unchanged because trimming removes whole postings only.
 
 Re-recording follows the same rule: only in a confirmed recording session, then the same scrubbing and review
 before files are saved here.

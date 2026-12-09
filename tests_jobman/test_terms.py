@@ -27,6 +27,11 @@ def test_every_connector_declares_terms() -> None:
             url="https://developers.ashbyhq.com/docs/public-job-posting-api",
             checked_on=date(2026, 12, 5),
         ),
+        "workable": SourceTerms(
+            status=TermsStatus.TO_VERIFY,
+            url="https://workable.readme.io/reference/jobs-1",
+            checked_on=date(2026, 12, 6),
+        ),
     }
 
 

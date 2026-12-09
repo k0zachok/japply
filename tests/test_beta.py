@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import json
 import re
+import sqlite3
 import subprocess
 import sys
 import tempfile
@@ -33,8 +34,8 @@ from jobpilot.beta.llm import BetaLLM
 from jobpilot.beta.report import RunSummary
 from jobpilot.beta.runner import run_user
 from jobpilot.beta.scoring import UNTRUSTED_NOTE, parse_batch, validate_result
-from jobpilot.beta.settings import parse_settings
-from jobpilot.beta.workspace import validate_user_id
+from jobpilot.beta.settings import load_settings, parse_settings
+from jobpilot.beta.workspace import open_workspace, validate_user_id
 from jobpilot.core import Job, norm
 
 DAY = date(2026, 12, 9)
@@ -81,7 +82,7 @@ countries = ["AT", "DE"]
 {search_extra}
 [output]
 top_n = {top_n}
-
+{output_extra}
 [llm]
 model = "test-model"
 batch_size = {batch_size}
@@ -109,6 +110,7 @@ def make_workspace(
     max_calls: int = 300,
     extra: str = "",
     search_extra: str = "",
+    min_score: int | None = 0,
 ) -> Path:
     from docx import Document
 
@@ -122,6 +124,7 @@ def make_workspace(
             max_calls=max_calls,
             extra=extra,
             search_extra=search_extra,
+            output_extra="" if min_score is None else f"min_score = {min_score}\n",
         ),
         encoding="utf-8",
     )
@@ -463,6 +466,53 @@ class LocationRule(BetaCase):
     def test_keep_unknown_location_must_be_a_bool(self) -> None:
         with self.assertRaises(BetaConfigError):
             parse_settings(raw_config({"keep_unknown_location": "yes"}))
+
+
+class MinScore(BetaCase):
+    @staticmethod
+    def low_for_a_and_b(ref: str, block: str) -> dict[str, Any] | None:
+        reply = default_scorer(ref, block)
+        assert reply is not None
+        reply["score"] = 30 if re.search(r"Company: Firma [AB]\b", block) else 70
+        return reply
+
+    def folders(self, summary: RunSummary) -> list[str]:
+        return sorted(p.name for p in Path(summary.output_dir).iterdir() if p.is_dir())
+
+    def test_below_threshold_gets_no_folder_and_no_tailoring(self) -> None:
+        make_workspace(self.users, "anna", top_n=5, min_score=40)
+        summary, fake, _ = self.run_beta("anna", FakeLLM(self.low_for_a_and_b))
+        self.assertEqual((summary.scored, summary.shortlisted, summary.tailored), (5, 3, 3))
+        self.assertEqual(summary.below_min_score, 2)
+        self.assertEqual(len(self.folders(summary)), 3)
+        self.assertEqual(len([p for p in fake.prompts if p.startswith("Prepare a job application")]), 3)
+        data = json.loads((Path(summary.output_dir) / "summary.json").read_text("utf-8"))
+        self.assertEqual(data["below_min_score"], 2)
+
+    def test_below_threshold_keeps_score_in_the_database(self) -> None:
+        make_workspace(self.users, "anna", top_n=5, min_score=40)
+        self.run_beta("anna", FakeLLM(self.low_for_a_and_b))
+        con = sqlite3.connect(self.users / "anna" / "jobpilot.db")
+        rows = con.execute(
+            "SELECT ai_score, status, app_dir FROM jobs WHERE company IN ('Firma A', 'Firma B')"
+        )
+        self.assertEqual(sorted(rows.fetchall()), [(30, "scored", None), (30, "scored", None)])
+
+    def test_zero_restores_previous_behaviour(self) -> None:
+        make_workspace(self.users, "anna", top_n=5, min_score=0)
+        summary, _, _ = self.run_beta("anna", FakeLLM(self.low_for_a_and_b))
+        self.assertEqual((summary.shortlisted, summary.below_min_score), (5, 0))
+        self.assertEqual(len(self.folders(summary)), 5)
+
+    def test_out_of_range_is_a_config_error(self) -> None:
+        for bad in (101, -1, "40", True):
+            with self.subTest(value=bad), self.assertRaisesRegex(BetaConfigError, "output.min_score"):
+                parse_settings(raw_config(output={"min_score": bad}))
+
+    def test_default_is_40(self) -> None:
+        self.assertEqual(parse_settings(raw_config()).min_score, 40)
+        make_workspace(self.users, "anna", min_score=None)
+        self.assertEqual(load_settings(open_workspace(self.users, "anna")).min_score, 40)
 
 
 class MissingApiKey(BetaCase):

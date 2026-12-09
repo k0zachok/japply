@@ -52,6 +52,7 @@ class RunSummary:
     scored: int = 0
     reused_scores: int = 0
     not_scored_cost_limit: int = 0
+    below_min_score: int = 0
     shortlisted: int = 0
     tailored: int = 0
     llm_calls: int = 0
@@ -127,7 +128,8 @@ def format_summary(s: RunSummary) -> str:
         f"{pf['dropped_location']} by location, kept {pf['kept']}",
         f"  scored:              {s.scored} new, {s.reused_scores} from earlier runs"
         + (f", {s.not_scored_cost_limit} not scored (cost limit)" if s.not_scored_cost_limit else ""),
-        f"  shortlisted:         {s.shortlisted}, tailored {s.tailored}",
+        f"  shortlisted:         {s.shortlisted}, tailored {s.tailored}"
+        + (f"; {s.below_min_score} scored below min_score" if s.below_min_score else ""),
         f"  LLM calls:           {s.llm_calls} of {s.llm_call_limit}"
         + (" — limit reached" if s.cost_limit_reached else ""),
         f"  tokens:              {tokens}",

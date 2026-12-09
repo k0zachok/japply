@@ -18,6 +18,7 @@ DEFAULT_PROVIDER = "openai"
 DEFAULT_BASE_URL = "https://generativelanguage.googleapis.com/v1beta/openai"
 DEFAULT_MODEL = "gemini-3.5-flash"
 COUNTRIES = ("DE", "AT")
+DEFAULT_MIN_SCORE = 40  # postings scored below this get no documents
 PROVIDERS = ("openai", "anthropic")
 
 # Not available in beta mode: page scraping of karriere.at, and anything that reads a mailbox.
@@ -51,7 +52,7 @@ _ALLOWED = {
         "title_terms_extra",
         "keep_unknown_location",
     },
-    "output": {"top_n"},
+    "output": {"top_n", "min_score"},
     "llm": {"provider", "base_url", "model", "batch_size", "max_llm_calls"},
 }
 
@@ -93,6 +94,7 @@ class BetaSettings:
     cities: tuple[str, ...]
     countries: tuple[str, ...]
     top_n: int
+    min_score: int
     llm: LLMSettings
     sources: dict[str, dict[str, object]] = field(default_factory=dict)
     companies: list[dict[str, object]] = field(default_factory=list)
@@ -241,6 +243,7 @@ def parse_settings(raw: dict[str, object]) -> BetaSettings:
         cities=_str_list(search, "search.cities"),
         countries=countries,
         top_n=_int(output, "output.top_n", 15, 1, 100),
+        min_score=_int(output, "output.min_score", DEFAULT_MIN_SCORE, 0, 100),
         llm=llm_settings,
         sources=source_cfgs,
         companies=companies,

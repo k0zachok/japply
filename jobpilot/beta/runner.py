@@ -286,14 +286,17 @@ class _Run:
 
     def _shortlist(self, con: sqlite3.Connection, kept: list[dict[str, Any]]) -> list[ShortlistEntry]:
         ids = {r["id"] for r in kept}
-        rows = [
+        scored = [
             dict(r)
             for r in con.execute(
                 "SELECT * FROM jobs WHERE ai_score IS NOT NULL AND status != 'shortlisted' "
                 "ORDER BY ai_score DESC, first_seen ASC"
             )
             if r["id"] in ids
-        ][: self.settings.top_n]
+        ]
+        floor = self.settings.min_score
+        self.summary.below_min_score = sum(r["ai_score"] < floor for r in scored)
+        rows = [r for r in scored if r["ai_score"] >= floor][: self.settings.top_n]
         if rows:
             self.say(f"Writing documents for the top {len(rows)}…")
         entries: list[ShortlistEntry] = []

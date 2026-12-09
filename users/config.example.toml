@@ -16,10 +16,13 @@ availability = ""                   # optional, English version (only used if a 
 target_roles = ["data analyst", "business analyst", "datenanalyst"]   # job titles the user wants
 keywords = ["sql", "power bi", "python", "reporting"]                 # search terms for keyword sources; titles must contain a role or a keyword
 cities = ["Wien", "Vienna", "Graz"]      # postings in these places pass the pre-filter even outside the countries below
-countries = ["AT", "DE"]                 # DE and/or AT; postings located in these countries pass the pre-filter
+countries = ["AT", "DE"]                 # DE and/or AT; postings naming one of these countries (or a region of it) pass the pre-filter
+title_terms_extra = []                   # optional, more title words on top of the built-in broad list (data, daten, python, entwickler, ki, ml, …); e.g. ["controller"]
+keep_unknown_location = false            # true: postings with no location, or only "remote" / "homeoffice", also pass the pre-filter
 
 [output]
 top_n = 15                          # jobs in the shortlist; each gets a tailored CV and a German cover letter
+min_score = 40                      # 0-100; postings scored below this get no documents (they stay in the database with their score)
 
 [llm]
 # Billed key only, read from the JOBPILOT_BETA_API_KEY environment variable. One model, no rotation.

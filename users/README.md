@@ -31,12 +31,21 @@ export JOBPILOT_ADZUNA_APP_ID="…" JOBPILOT_ADZUNA_APP_KEY="…"
 python -m jobpilot beta-run --user anna
 ```
 
-A run: fetch from the enabled sources → dedupe → pre-filter on title (target roles + keywords) and location
-(countries DE/AT or the configured cities), no LLM involved → LLM scoring in batches → top N → a tailored CV and a
+A run: fetch from the enabled sources → dedupe → pre-filter on title (target roles + keywords + a built-in broad list) and location
+(a named country DE/AT, a region of it, or a configured city), no LLM involved → LLM scoring in batches → postings
+scoring at least `min_score` → top N → a tailored CV and a
 German cover letter per job → summary printed and written to `summary.json`.
 
 - **Cost guard:** at most `max_llm_calls` per run. Scoring stops at `max_llm_calls - (top_n + 1)` so the
   documents for the top jobs always fit; unscored postings are counted in the summary.
+- **Title pre-filter:** a title must contain a target role, a keyword, or a term from a built-in list that is
+  intentionally broad (data, daten, python, entwickler, ki, ml, …); the LLM scoring is the real relevance filter.
+  Terms of up to 3 characters match whole words only. `[search] title_terms_extra = ["controller"]` adds more terms.
+- **Location pre-filter:** a posting passes if it names any of your `countries` ("Budapest, Vienna" passes for AT),
+  including German and Austrian states, or one of your `cities`. Postings with no location or only "remote" /
+  "homeoffice" are dropped unless `[search] keep_unknown_location = true`.
+- **Minimum score:** `[output] min_score` (0–100, default 40). Only postings scored at least this get documents, up to
+  `top_n`; the rest stay in the database with their score, and the summary counts them. `0` shortlists regardless of score.
 - **Earlier runs:** postings scored before are not scored again; jobs already shortlisted are not shortlisted again.
 - **Invalid model output** (score not a number or out of 0–100, missing fields) skips that posting with the
   reason in the summary.

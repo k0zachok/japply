@@ -3,10 +3,11 @@ from __future__ import annotations
 
 import json
 import re
+from collections.abc import Callable
 from datetime import date
 from pathlib import Path
 
-from .core import load_cv_text, resolve
+from .core import load_cv_text, norm, resolve
 
 RULES = """STRICT RULES:
 - Use ONLY facts that appear in the CV. Never invent employers, dates, numbers, degrees, tools or achievements.
@@ -89,7 +90,8 @@ Return ONLY JSON: {{"letter": "<the full letter>", "summary": "<the new summary>
 
 TRANSLATE_PROMPT = """Translate this CV (Markdown) into {lang_name}. Keep the exact Markdown structure, every fact,
 number, date, name, employer, tool and link unchanged. Do not add, drop or embellish anything. Keep proper nouns
-and technology names as they are. Return only the Markdown.
+and technology names as they are. Keep every heading marker ("## "), every bullet marker ("- ") and the line
+structure unchanged. Return only the Markdown.
 
 {cv}"""
 
@@ -123,12 +125,24 @@ def base_cv(cfg: dict, lang: str, llm, log=print) -> str:
     return out
 
 
-def _with_summary(cv_md: str, summary: str) -> str:
-    """Swap the body of the CV's first '## ' section (the summary) for the tailored one."""
+SUMMARY_HEADINGS = {"summary", "professional summary", "profile summary", "profile", "profil", "kurzprofil",
+                    "berufsprofil", "persönliches profil", "zusammenfassung", "beruflicher überblick",
+                    "über mich"}
+
+
+def _with_summary(cv_md: str, summary: str, lang: str = "en", log: Callable[[str], None] = print) -> str:
+    """Swap the body of the CV's summary section for the tailored one; a CV without one gets a new section."""
     if not summary:
+        log("  ⚠ the AI returned no CV summary; the CV stays as it is")
         return cv_md
-    m = re.search(r"(^## [^\n]*\n)(.*?)(?=^## )", cv_md, re.S | re.M)
-    return cv_md[:m.start(2)] + summary + "\n\n" + cv_md[m.end(2):] if m else cv_md
+    for m in re.finditer(r"^## ([^\n]*)\n(.*?)(?=^##? |\Z)", cv_md, re.S | re.M):
+        if norm(m[1]) in SUMMARY_HEADINGS:
+            return cv_md[:m.start(2)] + summary + "\n\n" + cv_md[m.end(2):]
+    section = f"## {'Profil' if lang == 'de' else 'Summary'}\n{summary}\n\n"
+    if first := re.search(r"^## ", cv_md, re.M):
+        return cv_md[:first.start()] + section + cv_md[first.start():]
+    name_line = re.match(r"\s*[^\n]*\n?", cv_md).end()
+    return cv_md[:name_line] + "\n" + section + cv_md[name_line:]
 
 
 def tailor(cfg: dict, job: dict, llm, log=print, strict: bool = False) -> Path:
@@ -154,7 +168,7 @@ def tailor(cfg: dict, job: dict, llm, log=print, strict: bool = False) -> Path:
             letter = str(res.get("letter") or "").strip()
             if len(letter.split()) < 120:
                 raise ValueError("letter too short")
-            cv_md = _with_summary(base, str(res.get("summary") or "").strip())
+            cv_md = _with_summary(base, str(res.get("summary") or "").strip(), lang=lang, log=log)
         except Exception as e:
             if getattr(e, "status", 0) == 429:
                 raise

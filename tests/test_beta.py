@@ -7,6 +7,7 @@ replaced by fakes, and any socket connection fails the test."""
 from __future__ import annotations
 
 import json
+import os
 import re
 import sqlite3
 import subprocess
@@ -16,7 +17,7 @@ import unittest
 from collections.abc import Callable, Iterator
 from datetime import date
 from pathlib import Path
-from typing import Any
+from typing import TYPE_CHECKING, Any
 from unittest import mock
 
 from jobpilot import sources
@@ -35,8 +36,13 @@ from jobpilot.beta.report import RunSummary
 from jobpilot.beta.runner import run_user
 from jobpilot.beta.scoring import UNTRUSTED_NOTE, parse_batch, validate_result
 from jobpilot.beta.settings import load_settings, parse_settings
-from jobpilot.beta.workspace import open_workspace, validate_user_id
+from jobpilot.beta.workspace import open_workspace, prepare_cv, validate_user_id
 from jobpilot.core import Job, norm
+from jobpilot.tailor import TRANSLATE_PROMPT, _docx_from_md, _with_summary, base_cv
+
+if TYPE_CHECKING:
+    from docx.document import Document as DocxDocument
+    from docx.oxml.xmlchemy import BaseOxmlElement
 
 DAY = date(2026, 12, 9)
 ENV = {"JOBPILOT_BETA_API_KEY": "test-key"}
@@ -709,6 +715,190 @@ class Outputs(BetaCase):
         alerts.assert_not_called()
         self.assertEqual(list(summary.fetched_per_source), ["arbeitnow"])
         self.assertEqual(len([e for e in summary.errors if e.stage == "sources"]), 2)
+
+
+class CvConverter(BetaCase):
+    """DOCX → Markdown: sections and bullets are recognised without Word's Heading and List styles."""
+
+    FILLER = "Built reports with SQL and Python for the finance and the sales teams of the company. " * 3
+
+    def convert(self, build: Callable[[DocxDocument], None]) -> list[str]:
+        from docx import Document
+
+        ws = make_workspace(self.users, "anna")
+        doc = Document()
+        build(doc)
+        doc.add_paragraph(self.FILLER)
+        doc.save(str(ws / "cv.docx"))
+        return prepare_cv(open_workspace(self.users, "anna"), "cv.docx").read_text("utf-8").splitlines()
+
+    @staticmethod
+    def number(element: BaseOxmlElement, num_id: int) -> None:
+        num = element.get_or_add_pPr().get_or_add_numPr()
+        num.get_or_add_ilvl().val = 0
+        num.get_or_add_numId().val = num_id
+
+    def test_normal_style_section_lines_become_headings(self) -> None:
+        def build(doc: DocxDocument) -> None:
+            for text in (
+                "ANNA BEISPIEL",
+                "PROFESSIONAL SUMMARY",
+                "Berufliche Erfahrung",
+                "IT & DATA / BI-TOOLS 2025",
+                "Kenntnisse:",
+                "Example GmbH",
+                "ONE TWO THREE FOUR FIVE SIX SEVEN",
+                "2023 / 2025",
+                "VIENNA\nAUSTRIA",
+            ):
+                doc.add_paragraph(text)
+
+        lines = self.convert(build)
+        self.assertEqual(
+            [line for line in lines if line.startswith("#")],
+            [
+                "## PROFESSIONAL SUMMARY",
+                "## Berufliche Erfahrung",
+                "## IT & DATA / BI-TOOLS 2025",
+                "## Kenntnisse:",
+            ],
+        )
+        self.assertEqual(lines[0], "ANNA BEISPIEL", "the name line must not become a heading")
+
+    def test_numbered_paragraphs_become_bullets(self) -> None:
+        def build(doc: DocxDocument) -> None:
+            from docx.enum.style import WD_STYLE_TYPE
+
+            base = doc.styles.add_style("Numbered Base", WD_STYLE_TYPE.PARAGRAPH)
+            self.number(base.element, 1)
+            child = doc.styles.add_style("Numbered Child", WD_STYLE_TYPE.PARAGRAPH)
+            child.base_style = base
+            doc.add_paragraph("Anna Beispiel")
+            self.number(doc.add_paragraph("Built dashboards")._p, 1)
+            self.number(doc.add_paragraph("SQL")._p, 1)
+            doc.add_paragraph("Automated reports", style="Numbered Child")
+            self.number(doc.add_paragraph("Numbering switched off", style="Numbered Child")._p, 0)
+
+        self.assertEqual(
+            self.convert(build)[:5],
+            [
+                "Anna Beispiel",
+                "- Built dashboards",
+                "- SQL",
+                "- Automated reports",
+                "Numbering switched off",
+            ],
+        )
+
+    def test_heading_and_list_styles_convert_as_before(self) -> None:
+        make_workspace(self.users, "anna")
+        text = prepare_cv(open_workspace(self.users, "anna"), "cv.docx").read_text("utf-8")
+        self.assertEqual(
+            text,
+            "# Anna Beispiel\n\n## Summary\n"
+            "Data analyst with two years of experience building reports with SQL and Python "
+            "for the finance and the sales teams.\n\n## Experience\n"
+            "- Reporting analyst at Example GmbH, Vienna, 2023 to 2025: built dashboards in Power BI "
+            "and automated the monthly reporting with Python and SQL.\n\n## Languages\n"
+            "- German B2, English C1, Ukrainian native\n",
+        )
+
+    def test_converter_version_change_refreshes_cv_and_translation(self) -> None:
+        root = make_workspace(self.users, "anna")
+        ws = open_workspace(self.users, "anna")
+        cv = prepare_cv(ws, "cv.docx")
+        cfg = {"_path": str(ws.config), "profile": {"cv_file": str(cv)}}
+        llm = mock.Mock()
+        llm.chat.side_effect = lambda prompt, **_: prompt.split("Return only the Markdown.\n\n", 1)[1]
+        base_cv(cfg, "de", llm, log=lambda _: None)
+        fresh = cv.read_text("utf-8")
+        cv.write_text("old conversion", encoding="utf-8")
+        for path, age in ((root / "cv.docx", 300), (cv, 200), (ws.cache / "cv.de.md", 100)):
+            stamp = path.stat().st_mtime - age
+            os.utime(path, (stamp, stamp))
+
+        prepare_cv(ws, "cv.docx")
+        self.assertEqual(cv.read_text("utf-8"), "old conversion", "same version, older CV: cache is reused")
+        base_cv(cfg, "de", llm, log=lambda _: None)
+        self.assertEqual(llm.chat.call_count, 1)
+
+        with mock.patch("jobpilot.beta.workspace.CONVERTER_VERSION", "next"):
+            prepare_cv(ws, "cv.docx")
+        self.assertEqual(cv.read_text("utf-8"), fresh)
+        base_cv(cfg, "de", llm, log=lambda _: None)
+        self.assertEqual(llm.chat.call_count, 2, "the translation must follow the refreshed cv.md")
+
+    def test_cache_without_version_file_is_refreshed(self) -> None:
+        make_workspace(self.users, "anna")
+        ws = open_workspace(self.users, "anna")
+        (ws.cache / "cv.md").write_text("from an earlier release", encoding="utf-8")
+        self.assertIn("## Summary", prepare_cv(ws, "cv.docx").read_text("utf-8"))
+
+
+class TailoredSummary(unittest.TestCase):
+    """tailor._with_summary: only a summary section is ever replaced."""
+
+    def test_replaces_summary_and_keeps_the_rest(self) -> None:
+        cv = "# Anna\n\n## Summary\nOld.\n\n## Experience\n- Job\n"
+        self.assertEqual(_with_summary(cv, "New."), "# Anna\n\n## Summary\nNew.\n\n## Experience\n- Job\n")
+
+    def test_replaces_summary_that_is_not_the_first_section(self) -> None:
+        cv = "Anna\n## Experience\n- Job\n## Profil\nOld.\n## Skills\nSQL\n"
+        self.assertEqual(
+            _with_summary(cv, "New."), "Anna\n## Experience\n- Job\n## Profil\nNew.\n\n## Skills\nSQL\n"
+        )
+
+    def test_translated_and_uppercase_headings_count_as_summary(self) -> None:
+        for heading in (
+            "BERUFLICHER ÜBERBLICK",
+            "Berufsprofil",
+            "Persönliches Profil",
+            "Über mich",
+            "Profile Summary:",
+        ):
+            with self.subTest(heading=heading):
+                out = _with_summary(f"Anna\n\n## {heading}\nAlt.\n\n## AUSBILDUNG\nMSc\n", "Neu.", lang="de")
+                self.assertEqual(out, f"Anna\n\n## {heading}\nNeu.\n\n## AUSBILDUNG\nMSc\n")
+
+    def test_inserts_section_before_first_heading_when_there_is_no_summary(self) -> None:
+        cv = "Anna\nWien\n\n## Experience\n- Job\n"
+        self.assertEqual(
+            _with_summary(cv, "New."), "Anna\nWien\n\n## Summary\nNew.\n\n## Experience\n- Job\n"
+        )
+        self.assertIn("\n## Profil\nNeu.\n\n## Experience\n- Job\n", _with_summary(cv, "Neu.", lang="de"))
+
+    def test_inserts_after_first_line_without_headings(self) -> None:
+        self.assertEqual(
+            _with_summary("\nAnna\nWien\nSQL\n", "New."), "\nAnna\n\n## Summary\nNew.\n\nWien\nSQL\n"
+        )
+
+    def test_last_summary_section_ends_at_level_one_heading_or_end(self) -> None:
+        self.assertEqual(
+            _with_summary("## Summary\nOld.\n# Experience\n- Job\n", "New."),
+            "## Summary\nNew.\n\n# Experience\n- Job\n",
+        )
+        self.assertEqual(_with_summary("Anna\n## Summary\nOld.\n", "New."), "Anna\n## Summary\nNew.\n\n")
+
+    def test_empty_summary_keeps_the_cv_and_warns(self) -> None:
+        log = mock.Mock()
+        cv = "# Anna\n\n## Summary\nOld.\n\n## Experience\n- Job\n"
+        self.assertEqual(_with_summary(cv, "", log=log), cv)
+        log.assert_called_once()
+        self.assertIn("summary", log.call_args.args[0])
+
+    def test_translation_prompt_names_the_markdown_to_keep(self) -> None:
+        for marker in ('"## "', '"- "', "line"):
+            self.assertIn(marker, TRANSLATE_PROMPT)
+
+    def test_docx_writer_renders_headings_and_bullets(self) -> None:
+        from docx import Document
+
+        out = Path(tempfile.mkdtemp()) / "cv.docx"
+        _docx_from_md("Anna\n\n## PROFIL\nText\n- Punkt\n", out)
+        self.assertEqual(
+            [(p.style.name, p.text) for p in Document(str(out)).paragraphs],
+            [("Normal", "Anna"), ("Heading 2", "PROFIL"), ("Normal", "Text"), ("List Bullet", "Punkt")],
+        )
 
 
 class PromptHygiene(BetaCase):

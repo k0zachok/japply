@@ -10,11 +10,49 @@ import zipfile
 from dataclasses import dataclass
 from datetime import date
 from pathlib import Path
+from typing import TYPE_CHECKING
 
+from ..core import norm
 from .errors import InvalidUserIdError, WorkspaceError
+
+if TYPE_CHECKING:
+    from docx.text.paragraph import Paragraph
 
 USER_ID_RE = re.compile(r"[a-z0-9_-]{1,64}")
 CV_SUFFIXES = (".pdf", ".docx")
+CONVERTER_VERSION = (
+    "2"  # raise it when the Markdown made from a CV changes: cached CVs are then converted again
+)
+MAX_HEADING_WORDS = 6
+SECTION_NAMES = frozenset(
+    {
+        "summary",
+        "professional summary",
+        "profile",
+        "experience",
+        "professional experience",
+        "work experience",
+        "education",
+        "skills",
+        "certifications",
+        "languages",
+        "projects",
+        "additional information",
+        "berufserfahrung",
+        "berufliche erfahrung",
+        "beruflicher überblick",
+        "profil",
+        "kurzprofil",
+        "zusammenfassung",
+        "ausbildung",
+        "kenntnisse",
+        "fähigkeiten",
+        "zertifizierungen",
+        "sprachen",
+        "projekte",
+        "zusätzliche informationen",
+    }
+)
 
 
 @dataclass(frozen=True)
@@ -88,14 +126,17 @@ def new_output_dir(ws: Workspace, day: date) -> Path:
 
 
 def prepare_cv(ws: Workspace, cv_file: str) -> Path:
-    """The CV (PDF or DOCX) as Markdown text in cache/cv.md, re-extracted only when the CV file is newer."""
+    """The CV (PDF or DOCX) as Markdown text in cache/cv.md, re-extracted only when the CV file is newer
+    or the cache was written by another CONVERTER_VERSION (kept in cache/cv.md.meta)."""
     src = ws.inside(cv_file)
     if src.suffix.lower() not in CV_SUFFIXES:
         raise WorkspaceError(f"CV must be a .pdf or .docx file, got '{cv_file}'")
     if not src.is_file():
         raise WorkspaceError(f"CV file not found: {src}")
     out = ws.cache / "cv.md"
-    if out.is_file() and out.stat().st_mtime >= src.stat().st_mtime:
+    meta = ws.cache / "cv.md.meta"
+    same_version = meta.is_file() and meta.read_text(encoding="utf-8").strip() == CONVERTER_VERSION
+    if same_version and out.is_file() and out.stat().st_mtime >= src.stat().st_mtime:
         return out
     text = _pdf_text(src) if src.suffix.lower() == ".pdf" else _docx_text(src)
     if len(text.split()) < 30:
@@ -103,6 +144,7 @@ def prepare_cv(ws: Workspace, cv_file: str) -> Path:
             f"could not read enough text from {src.name} (scanned image? export it as text PDF)"
         )
     out.write_text(text, encoding="utf-8")
+    meta.write_text(CONVERTER_VERSION + "\n", encoding="utf-8")
     return out
 
 
@@ -117,8 +159,8 @@ def _pdf_text(src: Path) -> str:
 
 
 def _docx_text(src: Path) -> str:
-    """Headings become Markdown headings (so the tailored CV keeps its sections),
-    list items become bullets."""
+    """Headings become Markdown headings (so the tailored CV keeps its sections), list items become
+    bullets; both are also recognised when the CV does not use Word's Heading and List styles."""
     from docx import Document
     from docx.opc.exceptions import PackageNotFoundError
 
@@ -136,8 +178,10 @@ def _docx_text(src: Path) -> str:
             lines.append(f"# {text}")
         elif style.startswith("Heading"):
             lines.append(f"\n## {text}")
-        elif "List" in style:
+        elif "List" in style or _is_numbered(para):
             lines.append(f"- {text}")
+        elif lines and _is_section_heading(text):  # the first line is the name
+            lines.append(f"\n## {text}")
         else:
             lines.append(text)
     for table in doc.tables:  # many CV templates lay out sections in tables
@@ -146,3 +190,24 @@ def _docx_text(src: Path) -> str:
             if cells:
                 lines.append(" | ".join(cells))
     return "\n".join(lines).strip() + "\n"
+
+
+def _is_numbered(para: Paragraph) -> bool:
+    """Word numbering set on the paragraph or inherited from its style; numId 0 switches it off."""
+    elements, style = [para._p], para.style
+    while style is not None:
+        elements.append(style.element)
+        style = style.base_style
+    for element in elements:
+        num = element.pPr.numPr if element.pPr is not None else None
+        if num is not None and num.numId is not None:
+            return num.numId.val != 0
+    return False
+
+
+def _is_section_heading(text: str) -> bool:
+    """A short line in capitals ("WORK EXPERIENCE") or a usual section name in any case ("Kenntnisse:")."""
+    if "\n" in text or len(text.split()) > MAX_HEADING_WORDS:
+        return False
+    letters = re.sub(r"[\d\s&/-]", "", text)
+    return (letters.isalpha() and letters.isupper()) or norm(text) in SECTION_NAMES

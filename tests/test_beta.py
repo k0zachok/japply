@@ -28,14 +28,14 @@ from jobpilot.beta.errors import (
     MissingApiKeyError,
     WorkspaceError,
 )
-from jobpilot.beta.filters import country_of, drop_reason
+from jobpilot.beta.filters import country_of, drop_reason, title_matches
 from jobpilot.beta.llm import BetaLLM
 from jobpilot.beta.report import RunSummary
 from jobpilot.beta.runner import run_user
 from jobpilot.beta.scoring import UNTRUSTED_NOTE, parse_batch, validate_result
 from jobpilot.beta.settings import parse_settings
 from jobpilot.beta.workspace import validate_user_id
-from jobpilot.core import Job
+from jobpilot.core import Job, norm
 
 DAY = date(2026, 12, 9)
 ENV = {"JOBPILOT_BETA_API_KEY": "test-key"}
@@ -359,6 +359,57 @@ class Prefilter(unittest.TestCase):
         for loc, want in cases.items():
             with self.subTest(location=loc):
                 self.assertEqual(country_of(loc), want)
+
+
+def raw_config(search: dict[str, Any] | None = None, output: dict[str, Any] | None = None) -> dict[str, Any]:
+    return {
+        "user": {"name": "Anna", "cv_file": "cv.docx"},
+        "search": {"target_roles": ["data analyst"], **(search or {})},
+        "output": output or {},
+    }
+
+
+class TitleRule(unittest.TestCase):
+    def terms(self, **search: object) -> tuple[str, ...]:
+        return parse_settings(raw_config(search)).title_terms
+
+    def test_german_and_generic_titles_pass(self) -> None:
+        terms = self.terms()
+        for title in (
+            "Dateningenieur (m/w/d)",
+            "Datenwissenschaftler:in",
+            "KI-Ingenieur",
+            "Softwareentwickler",
+            "Python-Entwickler",
+            "Data Architect (w/m/d)",
+            "Analytics Engineer",
+        ):
+            with self.subTest(title=title):
+                self.assertTrue(title_matches(title, terms))
+
+    def test_unrelated_titles_fail(self) -> None:
+        terms = self.terms()
+        for title in ("Maintenance Technician", "HTML Designer", "Sales Manager"):
+            with self.subTest(title=title):
+                self.assertFalse(title_matches(title, terms))
+
+    def test_short_terms_match_whole_words_only(self) -> None:
+        self.assertTrue(title_matches("Head of AI", ("ai",)))
+        self.assertFalse(title_matches("Maintenance", ("ai",)))
+        self.assertTrue(title_matches("Dataanalyse", ("analyse",)))
+
+    def test_terms_are_deduplicated(self) -> None:
+        terms = self.terms(target_roles=["Data Analyst", "python"], keywords=["data analyst", "PYTHON"])
+        keys = [norm(t) for t in terms]
+        self.assertEqual(len(keys), len(set(keys)))
+        self.assertEqual(terms[:2], ("Data Analyst", "python"))
+
+    def test_title_terms_extra_is_applied_and_validated(self) -> None:
+        self.assertFalse(title_matches("Controller", self.terms()))
+        self.assertTrue(title_matches("Controller", self.terms(title_terms_extra=["controller", "Python"])))
+        for bad in ([""], [" "], "controller", [3]):
+            with self.subTest(value=bad), self.assertRaises(BetaConfigError):
+                self.terms(title_terms_extra=bad)
 
 
 class MissingApiKey(BetaCase):

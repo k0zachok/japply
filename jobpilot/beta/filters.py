@@ -207,19 +207,49 @@ def country_of(location: str) -> Country:
     return _CODES.get(loc.split()[-1], "unknown")
 
 
-def _mentions(text: str, terms: Iterable[str], whole_words: bool) -> bool:
-    """Titles match word parts ("entwickler" in "Softwareentwickler");
-    places match whole words ("Ulm", not "Ulmen")."""
+BUILTIN_TITLE_TERMS: tuple[str, ...] = (
+    "data",
+    "daten",
+    "analytics",
+    "python",
+    "softwareentwickl",
+    "software engineer",
+    "software developer",
+    "entwickler",
+    "dateningenieur",
+    "ki ingenieur",
+    "machine learning",
+    "mlops",
+    "ai",
+    "ki",
+    "ml",
+)
+"""Title terms added to every user's target_roles and keywords. Intentionally broad: the title rule only
+removes obvious misses, and the LLM scoring is the real relevance filter."""
+
+SHORT_TERM = 3  # terms up to this many characters match on word boundaries only ("ai" is not "maintenance")
+TITLE_REASON = "title matches no target role or keyword"
+
+
+def _mentions(text: str, terms: Iterable[str]) -> bool:
+    """Whole-word match, so "Ulm" is not "Ulmen"."""
     t = _padded(text)
-    return any((n := norm(term)) and (f" {n} " if whole_words else n) in t for term in terms)
+    return any((n := norm(term)) and f" {n} " in t for term in terms)
+
+
+def title_matches(title: str, terms: Iterable[str]) -> bool:
+    """Terms longer than SHORT_TERM match as parts of the normalised title ("entwickler" in
+    "Softwareentwickler"); shorter ones match whole words only ("html" is not "ml")."""
+    t = _padded(title)
+    return any((n := norm(term)) and (f" {n} " if len(n) <= SHORT_TERM else n) in t for term in terms)
 
 
 def drop_reason(
     title: str, location: str, title_terms: Iterable[str], countries: Iterable[str], cities: Iterable[str]
 ) -> str | None:
     """None if the posting goes on to scoring, else why it was dropped."""
-    if not _mentions(title, title_terms, whole_words=False):
-        return "title matches no target role or keyword"
-    if country_of(location) in tuple(countries) or _mentions(location, cities, whole_words=True):
+    if not title_matches(title, title_terms):
+        return TITLE_REASON
+    if country_of(location) in tuple(countries) or _mentions(location, cities):
         return None
     return f"location '{location or '(none)'}' is not in {'/'.join(countries)} or one of your cities"

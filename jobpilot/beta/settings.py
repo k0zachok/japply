@@ -8,8 +8,10 @@ from collections.abc import Mapping
 from dataclasses import dataclass, field
 from pathlib import Path
 
+from ..core import norm
 from ..sources import REGISTRY
 from .errors import BetaConfigError
+from .filters import BUILTIN_TITLE_TERMS
 from .workspace import Workspace
 
 DEFAULT_PROVIDER = "openai"
@@ -41,7 +43,7 @@ _ALLOWED = {
         "availability",
         "availability_de",
     },
-    "search": {"target_roles", "keywords", "cities", "countries"},
+    "search": {"target_roles", "keywords", "cities", "countries", "title_terms_extra"},
     "output": {"top_n"},
     "llm": {"provider", "base_url", "model", "batch_size", "max_llm_calls"},
 }
@@ -87,10 +89,17 @@ class BetaSettings:
     llm: LLMSettings
     sources: dict[str, dict[str, object]] = field(default_factory=dict)
     companies: list[dict[str, object]] = field(default_factory=list)
+    title_terms_extra: tuple[str, ...] = ()
 
     @property
     def title_terms(self) -> tuple[str, ...]:
-        return self.target_roles + self.keywords
+        """target_roles, keywords, the built-in expansion and title_terms_extra, without duplicates."""
+        terms = self.target_roles + self.keywords + BUILTIN_TITLE_TERMS + self.title_terms_extra
+        unique: dict[str, str] = {}
+        for term in terms:
+            if key := norm(term):
+                unique.setdefault(key, term)
+        return tuple(unique.values())
 
     @property
     def tailoring_reserve(self) -> int:
@@ -227,6 +236,7 @@ def parse_settings(raw: dict[str, object]) -> BetaSettings:
         llm=llm_settings,
         sources=source_cfgs,
         companies=companies,
+        title_terms_extra=_title_terms_extra(search),
     )
 
 
@@ -266,6 +276,13 @@ def _str_list(t: dict[str, object], key: str) -> tuple[str, ...]:
     if not isinstance(v, list) or not all(isinstance(x, str) for x in v):
         raise BetaConfigError(f"{key} must be a list of strings")
     return tuple(x.strip() for x in v if x.strip())
+
+
+def _title_terms_extra(search: dict[str, object]) -> tuple[str, ...]:
+    raw = search.get("title_terms_extra", [])
+    if not isinstance(raw, list) or not all(isinstance(x, str) and x.strip() for x in raw):
+        raise BetaConfigError("search.title_terms_extra must be a list of non-empty strings")
+    return tuple(x.strip() for x in raw)
 
 
 def _int(t: dict[str, object], key: str, default: int, lo: int, hi: int) -> int:

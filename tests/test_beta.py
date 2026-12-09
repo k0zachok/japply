@@ -19,6 +19,7 @@ from datetime import date
 from pathlib import Path
 from typing import TYPE_CHECKING, Any
 from unittest import mock
+from urllib.error import URLError
 
 from jobpilot import sources
 from jobpilot.__main__ import main as cli_main
@@ -38,7 +39,7 @@ from jobpilot.beta.runner import run_user
 from jobpilot.beta.scoring import UNTRUSTED_NOTE, parse_batch, validate_result
 from jobpilot.beta.settings import load_settings, parse_settings
 from jobpilot.beta.workspace import open_workspace, prepare_cv, validate_user_id
-from jobpilot.core import Job, norm
+from jobpilot.core import HttpError, Job, norm
 from jobpilot.tailor import TRANSLATE_PROMPT, _docx_from_md, _with_summary, availability, base_cv, tailor
 
 if TYPE_CHECKING:
@@ -637,6 +638,124 @@ class CostGuard(BetaCase):
             with self.assertRaises(CostLimitReachedError):
                 llm.chat("c")
         self.assertEqual(llm.budget.used, 2)
+
+
+class Retries(BetaCase):
+    """BetaLLM.chat repeats a request after transient errors; every attempt counts against the budget."""
+
+    URL = "https://llm.invalid/v1/chat/completions"
+
+    def chat(self, *replies: object, limit: int = 10) -> tuple[BetaLLM, mock.Mock, mock.Mock, object]:
+        """(client, the faked request, the faked sleep, reply or exception) of one chat() call."""
+        sleep = mock.Mock()
+        llm = BetaLLM("openai", "m", "https://llm.invalid", limit, env=ENV, sleep=sleep)
+        with mock.patch.object(BetaLLM, "_call", side_effect=list(replies)) as call:
+            try:
+                result: object = llm.chat("hello")
+            except (HttpError, OSError, CostLimitReachedError) as e:
+                result = e
+        return llm, call, sleep, result
+
+    def test_transient_error_then_success(self) -> None:
+        error = HttpError(503, self.URL, "overloaded")
+        llm, _, sleep, result = self.chat(error, "ok")
+        self.assertEqual(result, "ok")
+        self.assertEqual(llm.budget.used, 2)
+        self.assertIs(llm.last_error, error)
+        sleep.assert_called_once_with(2)
+
+    def test_gives_up_after_three_attempts(self) -> None:
+        errors = [HttpError(503, self.URL, str(n)) for n in range(3)]
+        llm, call, sleep, result = self.chat(*errors, "too late")
+        self.assertIs(result, errors[2])
+        self.assertIs(llm.last_error, errors[2])
+        self.assertEqual((call.call_count, llm.budget.used), (3, 3))
+        self.assertEqual(sleep.call_args_list, [mock.call(2), mock.call(6)])
+
+    def test_which_errors_are_retried(self) -> None:
+        minute = "Quota exceeded: GenerateRequestsPerMinutePerProjectPerModel"
+        for error in (
+            *(HttpError(status, self.URL) for status in (500, 502, 504)),
+            HttpError(429, self.URL, minute),
+            TimeoutError("timed out"),
+            URLError("unreachable"),
+            ConnectionResetError("reset"),
+        ):
+            with self.subTest(error=repr(error), body=getattr(error, "body", "")):
+                self.assertEqual(self.chat(error, "ok")[3], "ok")
+        for error in (
+            *(HttpError(status, self.URL) for status in (400, 401, 403)),
+            HttpError(429, self.URL, "Quota exceeded: GenerateRequestsPerDayPerProjectPerModel"),
+            HttpError(429, self.URL, "Rate limit reached: 200 requests per day"),
+            HttpError(429, self.URL, "You exceeded your daily quota"),
+        ):
+            with self.subTest(error=repr(error), body=error.body):
+                llm, call, sleep, result = self.chat(error, "ok")
+                self.assertIs(result, error)
+                self.assertEqual((call.call_count, llm.budget.used), (1, 1))
+                sleep.assert_not_called()
+
+    def test_budget_running_out_stops_the_retries(self) -> None:
+        llm, call, _, result = self.chat(*[HttpError(503, self.URL)] * 3, limit=2)
+        self.assertIsInstance(result, CostLimitReachedError)
+        self.assertEqual((call.call_count, llm.budget.used), (2, 2))
+
+    def run_with_failing_letter(self, error: Exception, max_calls: int = 300) -> RunSummary:
+        make_workspace(self.users, "anna", top_n=1, max_calls=max_calls)
+        fake = FakeLLM()
+
+        def call(llm: BetaLLM, model: str, prompt: str, json_mode: bool, max_tokens: int) -> str:
+            if prompt.startswith("Prepare a job application"):
+                raise error
+            return fake(llm, model, prompt, json_mode, max_tokens)
+
+        with (
+            mock.patch.dict(sources.REGISTRY, {"arbeitnow": fake_fetcher(POSTINGS)}),
+            mock.patch.object(BetaLLM, "_call", autospec=True, side_effect=call),
+        ):
+            return run_user("anna", self.users, today=DAY, env=ENV, sleep=lambda _: None)
+
+    def test_tailoring_error_names_a_timeout(self) -> None:
+        summary = self.run_with_failing_letter(TimeoutError("The read operation timed out"))
+        [error] = [e for e in summary.errors if e.stage == "tailor"]
+        self.assertEqual(error.reason, "tailoring failed: TimeoutError: The read operation timed out")
+        self.assertIn("TimeoutError", Path(summary.output_dir, "shortlist.md").read_text("utf-8"))
+
+    def test_tailoring_error_shows_the_providers_message(self) -> None:
+        summary = self.run_with_failing_letter(HttpError(503, self.URL, '{"error":\n "model overloaded"}'))
+        [error] = [e for e in summary.errors if e.stage == "tailor"]
+        self.assertIn(f"HTTP 503 for {self.URL}", error.reason)
+        self.assertIn('{"error": "model overloaded"}', error.reason)
+
+    def test_budget_running_out_during_a_letter_is_reported_as_cost_limit(self) -> None:
+        # 4 calls: CV profile, one scoring batch, CV translation, first attempt at the letter
+        summary = self.run_with_failing_letter(HttpError(503, self.URL), max_calls=4)
+        self.assertEqual((summary.llm_calls, summary.tailored), (4, 0))
+        self.assertTrue(summary.cost_limit_reached)
+        [error] = [e for e in summary.errors if e.stage == "tailor"]
+        self.assertIn("reached max_llm_calls (4)", error.reason)
+
+    def test_strict_tailoring_error_is_chained(self) -> None:
+        root = Path(tempfile.mkdtemp())
+        (root / "cv.md").write_text("Anna\nExperience with the data.", "utf-8")
+        cfg = {
+            "_path": str(root / "config.toml"),
+            "profile": {"name": "Anna", "cv_file": "cv.md"},
+            "app": {"applications_dir": "applications"},
+        }
+        cause = TimeoutError("timed out")
+        llm = mock.Mock(enabled=True)
+        llm.json.side_effect = cause
+        job = {"title": "Analyst", "ai_json": json.dumps({"language": "en"})}
+        with self.assertRaises(HttpError) as cm:
+            tailor(cfg, job, llm, log=lambda _: None, strict=True)
+        self.assertEqual(cm.exception.status, 503)
+        self.assertIs(cm.exception.__cause__, cause)
+        self.assertIn("TimeoutError: timed out", cm.exception.body)
+        llm.enabled = False
+        with self.assertRaises(HttpError) as cm:
+            tailor(cfg, job, llm, log=lambda _: None, strict=True)
+        self.assertEqual(cm.exception.body, "the AI could not write a tailored letter right now")
 
 
 class Outputs(BetaCase):

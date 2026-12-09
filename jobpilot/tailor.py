@@ -156,7 +156,7 @@ def tailor(cfg: dict, job: dict, llm, log=print, strict: bool = False) -> Path:
     avail = availability(job.get("types", ""), lang, cfg)
     folder = app_folder(cfg, job)
 
-    letter = cv_md = None
+    letter = cv_md = cause = None
     if llm.enabled:
         base = base_cv(cfg, lang, llm, log)            # your CV in the job's language (translated once, cached)
         prompt = BOTH_PROMPT if avail else BOTH_PROMPT.replace("then availability ({availability}), ", "")
@@ -174,11 +174,12 @@ def tailor(cfg: dict, job: dict, llm, log=print, strict: bool = False) -> Path:
         except Exception as e:
             if getattr(e, "status", 0) == 429:
                 raise
-            letter = None
+            letter, cause = None, e
     if letter is None:
         if strict:
             from .core import HttpError
-            raise HttpError(503, "llm", "the AI could not write a tailored letter right now")
+            why = f" ({type(cause).__name__}: {str(cause)[:200]})" if cause else ""
+            raise HttpError(503, "llm", f"the AI could not write a tailored letter right now{why}") from cause
         letter = _template_letter(cfg, job, lang, avail)
         cv_md = cv
     (folder / ".template").unlink(missing_ok=True) if cv_md is not cv else (folder / ".template").write_text("1")

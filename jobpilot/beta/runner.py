@@ -12,6 +12,7 @@ import os
 import shutil
 import sqlite3
 import sys
+import time
 from collections.abc import Callable, Mapping
 from dataclasses import asdict
 from datetime import date
@@ -50,13 +51,19 @@ def run_user(
     today: date | None = None,
     env: Mapping[str, str] = os.environ,
     echo: Echo | None = None,
+    sleep: Callable[[float], None] = time.sleep,
 ) -> RunSummary:
     """One beta run for one user. Raises a BetaError subclass for problems the operator must fix
     (bad id, missing workspace/config/CV, missing or rejected API key)."""
     ws = open_workspace(users_root, user_id)
     settings = load_settings(ws)
     llm = BetaLLM(
-        settings.llm.provider, settings.llm.model, settings.llm.base_url, settings.llm.max_llm_calls, env
+        settings.llm.provider,
+        settings.llm.model,
+        settings.llm.base_url,
+        settings.llm.max_llm_calls,
+        env,
+        sleep,
     )
     cv_md = prepare_cv(ws, settings.user.cv_file)
     day = today or date.today()
@@ -90,6 +97,12 @@ def _open_log(ws: Workspace, day: date) -> logging.Logger:
     handler.setFormatter(logging.Formatter("%(asctime)s %(message)s"))
     logger.addHandler(handler)
     return logger
+
+
+def _describe(e: BaseException) -> str:
+    """Type and message of an error, with the provider's reply for HTTP errors (str() leaves it out)."""
+    body = one_line(e.body)[:200] if isinstance(e, HttpError) else ""
+    return f"{type(e).__name__}: {e}" + (f" ({body})" if body else "")
 
 
 class _Run:
@@ -356,7 +369,11 @@ class _Run:
             self.summary.cost_limit_reached = True
             reason = str(e)
         except (HttpError, BetaError, ValueError, OSError) as e:
-            reason = f"tailoring failed: {e}"
+            # tailor() wraps whatever went wrong in a generic HTTP 503; the cause is what helps
+            cause = e.__cause__ or e
+            if isinstance(cause, CostLimitReachedError):
+                self.summary.cost_limit_reached = True
+            reason = f"tailoring failed: {_describe(cause)}"
         else:
             (folder / ".template").unlink(missing_ok=True)  # prototype dashboard marker, meaningless here
             self.summary.tailored += 1

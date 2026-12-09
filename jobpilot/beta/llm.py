@@ -4,13 +4,20 @@ a hard cap on calls per run and token accounting."""
 from __future__ import annotations
 
 import os
-from collections.abc import Mapping
+import re
+import time
+from collections.abc import Callable, Mapping
 from dataclasses import dataclass
+from urllib.error import URLError
 
+from ..core import HttpError
 from ..llm import LLM
 from .errors import CostLimitReachedError, InvalidLLMOutputError, MissingApiKeyError
 
 API_KEY_ENV = "JOBPILOT_BETA_API_KEY"
+RETRY_WAITS = (2, 6)  # seconds before the second and the third attempt
+RETRY_STATUSES = frozenset({429, 500, 502, 503, 504})
+_DAILY_QUOTA = re.compile(r"per[ _-]?day|daily", re.I)
 
 
 @dataclass
@@ -52,7 +59,13 @@ class BetaLLM(LLM):
     """Reuses LLM._call (the HTTP request for each provider); everything around it is replaced."""
 
     def __init__(
-        self, provider: str, model: str, base_url: str, max_calls: int, env: Mapping[str, str] = os.environ
+        self,
+        provider: str,
+        model: str,
+        base_url: str,
+        max_calls: int,
+        env: Mapping[str, str] = os.environ,
+        sleep: Callable[[float], None] = time.sleep,
     ) -> None:
         key = env.get(API_KEY_ENV, "").strip()
         if not key:
@@ -69,18 +82,42 @@ class BetaLLM(LLM):
         self.last_usage: dict[str, object] = {}
         self.budget = CallBudget(max_calls)
         self.usage = TokenUsage()
+        self.sleep = sleep
+        self.last_error: Exception | None = None
 
     def chat(
         self, prompt: str, *, json_mode: bool = False, max_tokens: int = 1500, best: bool = False
     ) -> str:
-        """One request to the configured model.
+        """Asks the configured model, up to three times if the provider is overloaded or unreachable.
 
         `best` is accepted for compatibility; there is only one model."""
+        for wait in RETRY_WAITS:
+            try:
+                return self._attempt(prompt, json_mode, max_tokens)
+            except (HttpError, OSError) as e:
+                if not _is_transient(e):
+                    raise
+            self.sleep(wait)
+        return self._attempt(prompt, json_mode, max_tokens)
+
+    def _attempt(self, prompt: str, json_mode: bool, max_tokens: int) -> str:
+        """One request, counted against the budget. Its error, if any, is kept in last_error."""
         self.budget.spend()
         self.last_usage = {}
-        out = self._call(self.model, prompt, json_mode, max_tokens)
+        try:
+            out = self._call(self.model, prompt, json_mode, max_tokens)
+        except Exception as e:
+            self.last_error = e
+            raise
         self.usage.add(self.last_usage)
         self.last_model = self.model
         if not out.strip():
             raise InvalidLLMOutputError("the model returned an empty reply")
         return out
+
+
+def _is_transient(e: Exception) -> bool:
+    """Worth another attempt: overload, rate limit or network trouble, but not a used-up daily quota."""
+    if isinstance(e, HttpError):
+        return e.status in RETRY_STATUSES and not (e.status == 429 and _DAILY_QUOTA.search(e.body))
+    return isinstance(e, (TimeoutError, URLError, ConnectionError))

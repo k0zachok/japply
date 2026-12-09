@@ -162,6 +162,9 @@ class BetaSettings:
                 "situation": " ".join(filter(None, [u.situation, languages])),
                 "availability": u.availability,
                 "availability_de": u.availability_de,
+                # used for student jobs; without them tailor.availability() would fall back to its own default
+                "availability_student": u.availability,
+                "availability_student_de": u.availability_de,
             },
             "search": {"keywords": list(self.keywords or self.target_roles), "max_days_old": 30},
             "sources": {**sources, "email_alerts": {"enabled": False}},

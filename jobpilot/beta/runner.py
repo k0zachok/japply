@@ -21,7 +21,8 @@ from typing import Any
 from ..core import ROOT, HttpError, connect, now_iso
 from ..match import scoring_profile
 from ..pipeline import ensure_description, fetch
-from ..tailor import _slug, docx_bytes, tailor
+from ..tailor import _slug, availability, docx_bytes, tailor
+from .checks import check_letter
 from .errors import ApiKeyRejectedError, BetaError, CostLimitReachedError, InvalidLLMOutputError
 from .filters import TITLE_REASON, country_of, drop_reason
 from .llm import API_KEY_ENV, BetaLLM
@@ -328,7 +329,8 @@ class _Run:
         return entries
 
     def _tailor(self, rank: int, r: dict[str, Any], ai: dict[str, Any]) -> tuple[str | None, str | None]:
-        """(folder name, None) or (None, reason). Letter and CV are written in German."""
+        """(folder name, issues to review in the letter or None), or (None, reason) if no documents were
+        written. Letter and CV are written in German."""
         if self.llm.budget.used >= self.llm.budget.limit:
             self.summary.cost_limit_reached = True
             reason = f"cost guard: max_llm_calls ({self.llm.budget.limit}) reached"
@@ -358,7 +360,31 @@ class _Run:
         else:
             (folder / ".template").unlink(missing_ok=True)  # prototype dashboard marker, meaningless here
             self.summary.tailored += 1
-            return name, None
+            return name, self._review_letter(folder, r)
         shutil.rmtree(folder)
         self.error("tailor", r["id"], reason)
         return None, reason
+
+    def _review_letter(self, folder: Path, r: dict[str, Any]) -> str | None:
+        """What check_letter finds in the letter just written, as one line; None if it is fine."""
+        issues = check_letter(
+            (folder / "cover_letter.txt").read_text(encoding="utf-8"),
+            self._cv_texts(),
+            "\n".join(r[k] or "" for k in ("title", "company", "location", "description")),
+            self.settings.user.name,
+            bool(availability(r["types"] or "", "de", self.cfg)),
+        )
+        if not issues:
+            return None
+        self.summary.letters_flagged += 1
+        review = "; ".join(issues)
+        self.say(f"  ⚠ [review] {r['id']}: {review}")
+        return review
+
+    def _cv_texts(self) -> list[str]:
+        """The CV and, if tailor.base_cv() made or reused one for these letters, its German translation."""
+        texts = [self.cv_md.read_text(encoding="utf-8")]
+        translated = self.cv_md.with_name(f"{self.cv_md.stem}.de.md")
+        if translated.is_file() and translated.stat().st_mtime >= self.cv_md.stat().st_mtime:
+            texts.append(translated.read_text(encoding="utf-8"))
+        return texts

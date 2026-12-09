@@ -30,7 +30,7 @@ class ShortlistEntry:
     url: str
     source: str
     documents: str | None  # folder name inside the output folder, None if none were written
-    documents_error: str | None = None
+    documents_error: str | None = None  # why none were written, or what to review in the letter
 
 
 @dataclass
@@ -55,6 +55,7 @@ class RunSummary:
     below_min_score: int = 0
     shortlisted: int = 0
     tailored: int = 0
+    letters_flagged: int = 0
     llm_calls: int = 0
     cost_limit_reached: bool = False
     token_usage: dict[str, int] = field(default_factory=dict)
@@ -83,6 +84,8 @@ def write_shortlist_md(entries: list[ShortlistEntry], name: str, day: str, out_d
             if e.documents
             else f"not generated ({e.documents_error})"
         )
+        if e.documents and e.documents_error:
+            docs += f" — **needs review:** {one_line(e.documents_error)}"
         lines += [
             f"## {e.rank}. {one_line(e.title)} — {one_line(e.company) or 'company not stated'}",
             "",
@@ -129,6 +132,7 @@ def format_summary(s: RunSummary) -> str:
         f"  scored:              {s.scored} new, {s.reused_scores} from earlier runs"
         + (f", {s.not_scored_cost_limit} not scored (cost limit)" if s.not_scored_cost_limit else ""),
         f"  shortlisted:         {s.shortlisted}, tailored {s.tailored}"
+        + (f" ({s.letters_flagged} need review)" if s.letters_flagged else "")
         + (f"; {s.below_min_score} scored below min_score" if s.below_min_score else ""),
         f"  LLM calls:           {s.llm_calls} of {s.llm_call_limit}"
         + (" — limit reached" if s.cost_limit_reached else ""),

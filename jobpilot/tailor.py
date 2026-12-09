@@ -56,14 +56,15 @@ def detect_lang(text: str) -> str:
 
 
 def availability(types: str, lang: str, cfg: dict | None = None) -> str:
-    """The availability sentence of the letter, from [profile] availability_* in config.toml."""
+    """The availability sentence of the letter, from [profile] availability_* in config.toml.
+    A key set to "" means no statement; only a missing key gets the default."""
     p = (cfg or {}).get("profile", {})
     student = any(t in (types or "") for t in ("working_student", "internship", "thesis", "part_time"))
     key = ("availability_student" if student else "availability") + ("_de" if lang == "de" else "")
     default = {"availability": "available to start soon", "availability_de": "kurzfristig verfügbar",
                "availability_student": "available part-time alongside my studies",
                "availability_student_de": "neben meinem Studium flexibel verfügbar"}
-    return p.get(key) or default[key]
+    return p.get(key, default[key])
 
 
 BOTH_PROMPT = """Prepare a job application in {lang_name}: a cover letter and a new summary paragraph for the CV.
@@ -158,8 +159,9 @@ def tailor(cfg: dict, job: dict, llm, log=print, strict: bool = False) -> Path:
     letter = cv_md = None
     if llm.enabled:
         base = base_cv(cfg, lang, llm, log)            # your CV in the job's language (translated once, cached)
+        prompt = BOTH_PROMPT if avail else BOTH_PROMPT.replace("then availability ({availability}), ", "")
         try:                                           # one call: letter + a new CV summary. The rest of the CV
-            res = llm.json(BOTH_PROMPT.format(         # stays word for word, so nothing can be invented there.
+            res = llm.json(prompt.format(              # stays word for word, so nothing can be invented there.
                 cv=base, title=job["title"], company=job.get("company") or "the company",
                 location=job.get("location", ""), desc=desc, rules=RULES, lang_name=lang_name, name=name,
                 availability=avail, length="250–330 words" if lang == "en" else "250–330 Wörter",
@@ -196,15 +198,16 @@ def _template_letter(cfg, job, lang, avail) -> str:
     skills = [nice.get(s, s.capitalize() if s.islower() and " " not in s else s)
               for s in cfg["profile"]["skills"] if re.search(rf"(?<![a-z]){re.escape(s)}(?![a-z])", d)][:5]
     name, p = cfg["profile"]["name"], cfg["profile"]
+    avail = avail and f"{'Ich bin' if lang == 'de' else 'I am'} {avail}.\n\n"
     if lang == "de":
         return (f"Sehr geehrte Damen und Herren,\n\nmit großem Interesse habe ich Ihre Ausschreibung „{job['title']}“ "
                 f"bei {job.get('company') or 'Ihrem Unternehmen'} gelesen.\n\n{p.get('highlight_de') or p.get('highlight') or ''} "
                 f"{('Besonders passen meine Erfahrungen mit ' + ', '.join(skills) + '. ') if skills else ''}"
-                f"\n\nIch bin {avail}.\n\nIch freue mich auf ein Gespräch.\n\nMit freundlichen Grüßen\n{name}")
+                f"\n\n{avail}Ich freue mich auf ein Gespräch.\n\nMit freundlichen Grüßen\n{name}")
     return (f"Dear Hiring Team,\n\nI'd like to apply for the {job['title']} role at {job.get('company') or 'your company'}.\n\n"
             f"{p.get('highlight') or ''} "
             f"{('This role asks for ' + ', '.join(skills) + ', which I use day to day. ') if skills else ''}"
-            f"\n\nI am {avail}.\n\nI'd welcome the chance to talk.\n\nKind regards\n{name}")
+            f"\n\n{avail}I'd welcome the chance to talk.\n\nKind regards\n{name}")
 
 
 def _slug(s: str) -> str:

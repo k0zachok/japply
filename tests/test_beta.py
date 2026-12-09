@@ -22,6 +22,7 @@ from unittest import mock
 
 from jobpilot import sources
 from jobpilot.__main__ import main as cli_main
+from jobpilot.beta.checks import check_letter
 from jobpilot.beta.errors import (
     BetaConfigError,
     CostLimitReachedError,
@@ -32,13 +33,13 @@ from jobpilot.beta.errors import (
 )
 from jobpilot.beta.filters import countries_in, country_of, drop_reason, title_matches
 from jobpilot.beta.llm import BetaLLM
-from jobpilot.beta.report import RunSummary
+from jobpilot.beta.report import RunSummary, format_summary
 from jobpilot.beta.runner import run_user
 from jobpilot.beta.scoring import UNTRUSTED_NOTE, parse_batch, validate_result
 from jobpilot.beta.settings import load_settings, parse_settings
 from jobpilot.beta.workspace import open_workspace, prepare_cv, validate_user_id
 from jobpilot.core import Job, norm
-from jobpilot.tailor import TRANSLATE_PROMPT, _docx_from_md, _with_summary, base_cv
+from jobpilot.tailor import TRANSLATE_PROMPT, _docx_from_md, _with_summary, availability, base_cv, tailor
 
 if TYPE_CHECKING:
     from docx.document import Document as DocxDocument
@@ -173,8 +174,9 @@ class FakeLLM:
         self,
         scorer: Callable[[str, str], dict[str, Any] | None] = default_scorer,
         batch_reply: str | None = None,
+        letter: str = LETTER,
     ) -> None:
-        self.scorer, self.batch_reply = scorer, batch_reply
+        self.scorer, self.batch_reply, self.letter = scorer, batch_reply, letter
         self.prompts: list[str] = []
 
     def __call__(self, llm: BetaLLM, model: str, prompt: str, json_mode: bool, max_tokens: int) -> str:
@@ -185,7 +187,9 @@ class FakeLLM:
         if prompt.startswith("Translate this CV"):
             return prompt.split("Return only the Markdown.\n\n", 1)[1]
         if prompt.startswith("Prepare a job application"):
-            return json.dumps({"letter": LETTER, "summary": "Datenanalystin mit SQL- und Python-Erfahrung."})
+            return json.dumps(
+                {"letter": self.letter, "summary": "Datenanalystin mit SQL- und Python-Erfahrung."}
+            )
         if "EACH of the jobs" in prompt:
             if self.batch_reply is not None:
                 return self.batch_reply
@@ -899,6 +903,185 @@ class TailoredSummary(unittest.TestCase):
             [(p.style.name, p.text) for p in Document(str(out)).paragraphs],
             [("Normal", "Anna"), ("Heading 2", "PROFIL"), ("Normal", "Text"), ("List Bullet", "Punkt")],
         )
+
+
+class Availability(BetaCase):
+    """An explicit empty availability means "say nothing"; only a missing key keeps the prototype default."""
+
+    JOB = {"title": "Data Analyst", "company": "Firma A", "location": "Wien", "description": DESC}  # noqa: RUF012
+
+    def write(
+        self, profile: dict[str, str], types: str = "", lang: str = "de", reply: str = LETTER
+    ) -> tuple[str, str]:
+        """(prompt sent to the model, letter written) for one job."""
+        root = Path(tempfile.mkdtemp())
+        (root / "cv.md").write_text("Anna\n\n## Profil\n" + "Erfahrung mit und für die Daten. " * 10, "utf-8")
+        cfg = {
+            "_path": str(root / "config.toml"),
+            "profile": {"name": "Anna", "cv_file": "cv.md", "skills": [], **profile},
+            "app": {"applications_dir": "applications"},
+        }
+        llm = mock.Mock(enabled=True)
+        llm.chat.side_effect = lambda prompt, **_: "Anna\n\n## Summary\n" + "Experience with the data. " * 20
+        llm.json.return_value = {"letter": reply, "summary": "Neu."}
+        job = {**self.JOB, "types": types, "ai_json": json.dumps({"language": lang})}
+        folder = tailor(cfg, job, llm, log=lambda _: None)
+        return llm.json.call_args.args[0], (folder / "cover_letter.txt").read_text("utf-8")
+
+    def test_empty_value_removes_the_clause_from_the_prompt(self) -> None:
+        for key, types, lang in (
+            ("availability_de", "", "de"),
+            ("availability", "", "en"),
+            ("availability_student_de", "internship", "de"),
+            ("availability_student", "part_time", "en"),
+        ):
+            with self.subTest(key=key):
+                self.assertEqual(availability(types, lang, {"profile": {key: ""}}), "")
+                prompt, _ = self.write({key: ""}, types, lang)
+                self.assertNotIn("availability", prompt)
+                self.assertIn("(name the project or experience), then a short closing.", prompt)
+
+    def test_missing_key_keeps_the_default(self) -> None:
+        for types, lang, default in (
+            ("", "de", "kurzfristig verfügbar"),
+            ("", "en", "available to start soon"),
+            ("internship", "de", "neben meinem Studium flexibel verfügbar"),
+            ("part_time", "en", "available part-time alongside my studies"),
+        ):
+            with self.subTest(types=types, lang=lang):
+                self.assertEqual(availability(types, lang, {"profile": {}}), default)
+                prompt, _ = self.write({}, types, lang)
+                self.assertIn(f"then availability ({default}), then a short closing.", prompt)
+
+    def test_template_letter_leaves_out_an_empty_statement(self) -> None:
+        _, letter = self.write({"availability_de": ""}, reply="zu kurz")
+        self.assertNotIn("Ich bin", letter)
+        self.assertIn("\n\nIch freue mich auf ein Gespräch.", letter)
+        self.assertNotIn("\n\n\n", letter)
+        _, letter = self.write({"availability": ""}, lang="en", reply="too short")
+        self.assertNotIn("I am", letter)
+        _, letter = self.write({}, reply="zu kurz")
+        self.assertIn("\n\nIch bin kurzfristig verfügbar.\n\nIch freue mich auf ein Gespräch.", letter)
+
+    def test_beta_student_postings_use_only_the_configured_sentence(self) -> None:
+        make_workspace(self.users, "anna")
+        ws = open_workspace(self.users, "anna")
+        for value in ("", "ab März verfügbar"):
+            raw = raw_config()
+            raw["user"]["availability_de"] = value
+            cfg = parse_settings(raw).to_prototype_cfg(ws, ws.cache / "cv.md", ws.output, {})
+            for types in ("", "internship", "part_time"):
+                with self.subTest(value=value, types=types):
+                    self.assertEqual(availability(types, "de", cfg), value)
+
+
+class LetterChecks(BetaCase):
+    CV = "Reduced errors by 60%, 1,400,000 articles, 1,000+ profiles, 03.2023 to 02.2025, accuracy 93.5 %"
+
+    def check(
+        self, text: str, *, configured: bool = False, posting: str = "", name: str = "Anna"
+    ) -> list[str]:
+        return check_letter(
+            f"{text}\n\nMit freundlichen Grüßen\nAnna\n", [self.CV], posting, name, configured
+        )
+
+    def test_availability_phrases_need_a_configured_value(self) -> None:
+        for text in (
+            "Ich bin kurzfristig verfügbar.",
+            "Mein Eintrittstermin ist offen.",
+            "Ich kann AB SOFORT beginnen.",
+            "I am available\nimmediately.",
+            "My notice period is short.",
+        ):
+            with self.subTest(text=text):
+                self.assertTrue(self.check(text))
+                self.assertEqual(self.check(text, configured=True), [])
+        self.assertIn("verfügbar", " ".join(self.check("Ich bin kurzfristig verfügbar.")))
+
+    def test_similar_words_are_not_availability(self) -> None:
+        for text in (
+            "We turn available data into reports.",
+            "Ich nutze verfügbare Daten.",
+            "Der Markteintritt.",
+        ):
+            with self.subTest(text=text):
+                self.assertEqual(self.check(text), [])
+
+    def test_wrong_signature_is_flagged(self) -> None:
+        [issue] = self.check("Text.", name="Anna Beispiel")
+        self.assertIn("Anna Beispiel", issue)
+        self.assertTrue(check_letter("", [], "", "Anna", True))
+
+    def test_numbers_from_cv_or_posting_pass_in_any_notation(self) -> None:
+        for text in (
+            "1.400.000 Artikel",
+            "1\u00a0400\u00a0000 Artikel",
+            "1.000+ Profile",
+            "60 % weniger Fehler",
+            "60 Prozent weniger Fehler",
+            "60% weniger",
+            "seit 2023",
+            "93,5 % Genauigkeit",
+            "5 Teams",
+        ):
+            with self.subTest(text=text):
+                self.assertEqual(self.check(text), [])
+        self.assertEqual(self.check("Team von 250 Personen", posting="Wir sind 250 Leute."), [])
+
+    def test_unsupported_numbers_are_flagged_once(self) -> None:
+        for text, number in (
+            ("30.000 Nutzer und nochmals 30.000", "30.000"),
+            ("75 % schneller", "75 %"),
+            ("1.400 Artikel", "1.400"),
+            ("2025% mehr", "2025%"),
+        ):
+            with self.subTest(text=text):
+                [issue] = self.check(text)
+                self.assertIn(number, issue)
+
+    def test_flagged_letter_is_marked_needs_review(self) -> None:
+        make_workspace(self.users, "anna", name="Anna", top_n=2)
+        fake = FakeLLM(letter="Ich bin kurzfristig verfügbar und spare 77 % Zeit. " + LETTER)
+        summary, _, _ = self.run_beta("anna", fake)
+        out = Path(summary.output_dir)
+        self.assertEqual((summary.tailored, summary.letters_flagged), (2, 2))
+        self.assertEqual(json.loads((out / "summary.json").read_text("utf-8"))["letters_flagged"], 2)
+        self.assertIn("tailored 2 (2 need review)", format_summary(summary))
+        md = (out / "shortlist.md").read_text("utf-8")
+        self.assertEqual(md.count("**needs review:**"), 2)
+        self.assertIn("77 %", md)
+        self.assertIn("cover_letter.docx", md)
+        self.assertEqual(len([p for p in out.iterdir() if p.is_dir()]), 2, "documents are kept")
+        self.assertEqual(len([p for p in fake.prompts if p.startswith("Prepare a job application")]), 2)
+
+    def test_clean_letter_is_not_flagged(self) -> None:
+        root = make_workspace(self.users, "anna", name="Anna", top_n=1)
+        summary, _, _ = self.run_beta("anna")
+        self.assertEqual(summary.letters_flagged, 0)
+        self.assertNotIn("need review", format_summary(summary))
+        self.assertNotIn("needs review", Path(summary.output_dir, "shortlist.md").read_text("utf-8"))
+
+        config = (root / "config.toml").read_text("utf-8")
+        configured = config.replace("[search]", 'availability_de = "kurzfristig verfügbar"\n[search]', 1)
+        (root / "config.toml").write_text(configured, encoding="utf-8")
+        summary, _, _ = self.run_beta("anna", FakeLLM(letter="Ich bin kurzfristig verfügbar. " + LETTER))
+        self.assertEqual((summary.tailored, summary.letters_flagged), (1, 0))
+
+    def test_numbers_of_the_translated_cv_count_as_supported(self) -> None:
+        make_workspace(self.users, "anna", name="Anna", top_n=1)
+        fake = FakeLLM(letter="Ich habe 12 Dashboards gebaut. " + LETTER)
+        translate = "Translate this CV"
+
+        def call(llm: BetaLLM, model: str, prompt: str, json_mode: bool, max_tokens: int) -> str:
+            reply = fake(llm, model, prompt, json_mode, max_tokens)
+            return reply + "\n- 12 Dashboards" if prompt.startswith(translate) else reply
+
+        with (
+            mock.patch.dict(sources.REGISTRY, {"arbeitnow": fake_fetcher(POSTINGS)}),
+            mock.patch.object(BetaLLM, "_call", autospec=True, side_effect=call),
+        ):
+            summary = run_user("anna", self.users, today=DAY, env=ENV)
+        self.assertEqual((summary.tailored, summary.letters_flagged), (1, 0))
 
 
 class PromptHygiene(BetaCase):

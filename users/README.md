@@ -47,6 +47,9 @@ German cover letter per job → summary printed and written to `summary.json`.
 - **Minimum score:** `[output] min_score` (0–100, default 40). Only postings scored at least this get documents, up to
   `top_n`; the rest stay in the database with their score, and the summary counts them. `0` shortlists regardless of score.
 - **Earlier runs:** postings scored before are not scored again; jobs already shortlisted are not shortlisted again.
+- **Letter review:** each letter is checked for availability statements when `availability_de` is empty, for a wrong
+  signature, and for numbers found neither in the CV nor in the posting. Such jobs keep their documents but are marked
+  **needs review** in `shortlist.md` and counted in the summary; read those letters before sending them.
 - **Invalid model output** (score not a number or out of 0–100, missing fields) skips that posting with the
   reason in the summary.
 

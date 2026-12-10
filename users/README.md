@@ -54,7 +54,8 @@ cover letter per job → summary printed and written to `summary.json`.
 - **Language:** letter and CV are written in the language of the posting (German or English), wherever the job is and
   whatever the user's German level. Set both `availability_de` and `availability` if the letters should state one.
 - **Letter review:** each letter is checked for availability statements when none is configured for its language, for a wrong
-  signature, and for numbers found neither in the CV nor in the posting. Such jobs keep their documents but are marked
+  signature, and for numbers found neither in the CV nor in the posting
+  ("1,4 Millionen", "1.4M" and "1,400,000" count as the same number). Such jobs keep their documents but are marked
   **needs review** in `shortlist.md` and counted in the summary; read those letters before sending them.
 - **Invalid model output** (score not a number or out of 0–100, missing fields) skips that posting with the
   reason in the summary.

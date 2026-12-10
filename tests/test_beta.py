@@ -1304,6 +1304,39 @@ class LetterChecks(BetaCase):
                 [issue] = self.check(text)
                 self.assertIn(number, issue)
 
+    def test_numbers_with_units_are_compared_by_value(self) -> None:
+        groups = (
+            (
+                *("1,4 Millionen", "1,4 Mio.", "1.4 million", "1.4M", "1,400,000", "1.400.000"),
+                *("1.400.000+", "1\u00a0400\u00a0000", "1,40 Mio", "1.400 Tsd."),
+            ),
+            ("25k", "~25k", "25K+", "25.000", "25,000", "25 Tausend", "25 thousand"),
+            ("57M+", "57 Mio.", "57 million", "57.000.000"),
+            ("5 Millionen", "5M", "5,000,000"),
+            ("2,5 Mrd.", "2.5 billion", "2,5 Milliarden", "2,500 million"),
+        )
+        for group in groups:
+            for cv in group:
+                for letter in group:
+                    with self.subTest(cv=cv, letter=letter):
+                        text = f"Ich betreute {letter} Kunden.\nAnna"
+                        self.assertEqual(check_letter(text, [f"Handled {cv} records"], "", "Anna", True), [])
+
+    def test_absent_numbers_are_flagged_with_and_without_units(self) -> None:
+        cv = "1,400,000 articles, ~25k users, 57M+ rows, 5 teams, 30 m"
+        for text, written in (
+            ("99 Kunden", "99"),
+            ("1,4 Artikel", "1,4"),
+            ("1,5 Millionen Artikel", "1,5 Millionen"),
+            ("25 Millionen Nutzer", "25 Millionen"),
+            ("57k Zeilen", "57k"),
+            ("5 Millionen Zeilen", "5 Millionen"),
+            ("30M Zeilen", "30M"),
+        ):
+            with self.subTest(text=text):
+                [issue] = check_letter(f"{text}\nAnna", [cv], "", "Anna", True)
+                self.assertIn(f"'{written}'", issue)
+
     def test_flagged_letter_is_marked_needs_review(self) -> None:
         make_workspace(self.users, "anna", name="Anna", top_n=2)
         fake = FakeLLM(letter="Ich bin kurzfristig verfügbar und spare 77 % Zeit. " + LETTER)

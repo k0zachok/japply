@@ -3,6 +3,7 @@ a hard cap on calls per run and token accounting."""
 
 from __future__ import annotations
 
+import json
 import os
 import re
 import time
@@ -10,13 +11,16 @@ from collections.abc import Callable, Mapping
 from dataclasses import dataclass
 from urllib.error import URLError
 
-from ..core import HttpError
+from ..core import HttpError, get_json
 from ..llm import LLM
 from .errors import CostLimitReachedError, InvalidLLMOutputError, MissingApiKeyError
 
 API_KEY_ENV = "JOBPILOT_BETA_API_KEY"
 RETRY_WAITS = (2, 6)  # seconds before the second and the third attempt
 RETRY_STATUSES = frozenset({429, 500, 502, 503, 504})
+THINKING_HEADROOM = 4000  # OpenAI-compatible "thinking" models spend max_tokens before they answer
+JSON_RETRY_TOKENS = 4000  # more room for the second try: the same cap would cut the reply off again
+TRUNCATED = frozenset({"length", "max_tokens"})  # finish reasons (OpenAI, Anthropic) of a cut-off reply
 _DAILY_QUOTA = re.compile(r"per[ _-]?day|daily", re.I)
 
 
@@ -56,7 +60,7 @@ class CallBudget:
 
 
 class BetaLLM(LLM):
-    """Reuses LLM._call (the HTTP request for each provider); everything around it is replaced."""
+    """LLM's interface for one model: every attempt is counted, and the finish reason of a reply is kept."""
 
     def __init__(
         self,
@@ -80,10 +84,12 @@ class BetaLLM(LLM):
         self.key = key
         self.last_model = ""
         self.last_usage: dict[str, object] = {}
+        self.finish_reason = ""  # why the last reply ended, as the provider reports it
         self.budget = CallBudget(max_calls)
         self.usage = TokenUsage()
         self.sleep = sleep
         self.last_error: Exception | None = None
+        self.log: Callable[[str], None] = lambda _: None  # the runner sends this to the user's run log
 
     def chat(
         self, prompt: str, *, json_mode: bool = False, max_tokens: int = 1500, best: bool = False
@@ -91,19 +97,66 @@ class BetaLLM(LLM):
         """Asks the configured model, up to three times if the provider is overloaded or unreachable.
 
         `best` is accepted for compatibility; there is only one model."""
+        cap = max_tokens + (THINKING_HEADROOM if self.provider == "openai" else 0)
         for wait in RETRY_WAITS:
             try:
-                return self._attempt(prompt, json_mode, max_tokens)
+                return self._attempt(prompt, json_mode, cap)
             except (HttpError, OSError) as e:
                 if not _is_transient(e):
                     raise
             self.sleep(wait)
-        return self._attempt(prompt, json_mode, max_tokens)
+        return self._attempt(prompt, json_mode, cap)
+
+    def json(self, prompt: str, *, best: bool = False, max_tokens: int = 600) -> dict[str, object]:
+        """The model's reply as a JSON object. A cut-off, empty or unparseable reply is logged and asked for
+        once more, with more room; the error raised after that does not quote the reply."""
+        problem = ""
+        for extra in (0, JSON_RETRY_TOKENS):
+            reply = ""
+            try:
+                reply = self.chat(prompt, json_mode=True, max_tokens=max_tokens + extra, best=best)
+                return self._parse_json(reply)
+            except InvalidLLMOutputError as e:
+                problem = f"{e} (finish reason: {self.finish_reason or 'not reported'})"
+                self.log(f"  unusable JSON reply: {problem}: {reply[:300]!r}")
+        raise InvalidLLMOutputError(f"{problem}, also after a second try")
+
+    def _parse_json(self, reply: str) -> dict[str, object]:
+        if not (found := re.search(r"\{.*\}", reply, re.S)):
+            raise InvalidLLMOutputError("no JSON object in the reply")
+        if self.finish_reason in TRUNCATED:
+            raise InvalidLLMOutputError("the reply was cut off")
+        try:
+            return json.loads(found[0])
+        except ValueError as e:
+            raise InvalidLLMOutputError(f"invalid JSON in the reply: {e}") from e
+
+    def _call(self, model: str, prompt: str, json_mode: bool, max_tokens: int) -> str:
+        """Mirrors LLM._call's request shape and must be kept in sync with it; keeps the finish reason."""
+        messages = [{"role": "user", "content": prompt}]
+        body: dict[str, object] = {"model": model, "messages": messages, "max_tokens": max_tokens}
+        if self.provider == "anthropic":
+            headers = {"x-api-key": self.key, "anthropic-version": "2023-06-01"}
+            d = get_json(f"{self.base}/v1/messages", data=body, timeout=180, retries=0, headers=headers)
+            self.finish_reason = d.get("stop_reason") or ""
+            text = "".join(block.get("text", "") for block in d.get("content", []))
+        else:
+            body["temperature"] = 0.3
+            if json_mode:
+                body["response_format"] = {"type": "json_object"}
+            headers = {"Authorization": f"Bearer {self.key}"}
+            d = get_json(f"{self.base}/chat/completions", data=body, timeout=90, retries=0, headers=headers)
+            choice = (d.get("choices") or [{}])[0]
+            self.finish_reason = choice.get("finish_reason") or ""
+            text = (choice.get("message") or {}).get("content") or ""
+        self.last_usage = d.get("usage") or {}
+        return text
 
     def _attempt(self, prompt: str, json_mode: bool, max_tokens: int) -> str:
         """One request, counted against the budget. Its error, if any, is kept in last_error."""
         self.budget.spend()
         self.last_usage = {}
+        self.finish_reason = ""
         try:
             out = self._call(self.model, prompt, json_mode, max_tokens)
         except Exception as e:

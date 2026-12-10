@@ -40,6 +40,8 @@ German cover letter per job → summary printed and written to `summary.json`.
   documents for the top jobs always fit; unscored postings are counted in the summary.
 - **Retries:** a request that fails with a rate limit, a server error or a timeout is repeated up to twice (after 2 s and
   6 s). Each attempt counts towards `max_llm_calls`. A used-up daily quota or a rejected key is not retried.
+  A reply that should be JSON but is cut off or unreadable is asked for once more, with a higher token limit; the run
+  log keeps its first 300 characters and the provider's finish reason.
 - **Title pre-filter:** a title must contain a target role, a keyword, or a term from a built-in list that is
   intentionally broad (data, daten, python, entwickler, ki, ml, …); the LLM scoring is the real relevance filter.
   Terms of up to 3 characters match whole words only. `[search] title_terms_extra = ["controller"]` adds more terms.

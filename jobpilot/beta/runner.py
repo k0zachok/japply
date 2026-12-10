@@ -121,6 +121,7 @@ class _Run:
         self.ws, self.settings, self.llm, self.cv_md = ws, settings, llm, cv_md
         self.out_dir, self.day, self.logger, self.echo, self.env = out_dir, day, logger, echo, env
         self.cfg: dict[str, Any] = {}
+        llm.log = self.log_only
         self.summary = RunSummary(
             user_id=ws.user_id,
             date=day.isoformat(),

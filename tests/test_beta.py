@@ -758,6 +758,111 @@ class Retries(BetaCase):
         self.assertEqual(cm.exception.body, "the AI could not write a tailored letter right now")
 
 
+class JsonReplies(BetaCase):
+    """BetaLLM.json: JSON mode is requested, and a truncated or unparseable reply is asked for once more."""
+
+    GOOD = json.dumps({"letter": LETTER, "summary": "Neu."})
+    CUT = '{"letter": "Sehr geehrte Damen und Herren, GEHEIM'
+
+    @staticmethod
+    def reply(content: str | None, finish: str = "stop") -> dict[str, Any]:
+        return {"choices": [{"message": {"content": content}, "finish_reason": finish}], "usage": {}}
+
+    def ask(
+        self, *replies: dict[str, Any], provider: str = "openai", limit: int = 10
+    ) -> tuple[BetaLLM, mock.Mock, list[str], object]:
+        """(client, the faked HTTP call, the log lines, result or exception) of one json() call."""
+        llm = BetaLLM(provider, "m", "https://llm.invalid", limit, env=ENV, sleep=lambda _: None)
+        lines: list[str] = []
+        llm.log = lines.append
+        with mock.patch("jobpilot.beta.llm.get_json", side_effect=list(replies)) as call:
+            try:
+                result: object = llm.json("hello", max_tokens=2200)
+            except (InvalidLLMOutputError, CostLimitReachedError) as e:
+                result = e
+        return llm, call, lines, result
+
+    def test_json_mode_and_headroom_are_sent(self) -> None:
+        _, call, lines, result = self.ask(self.reply(self.GOOD))
+        self.assertEqual(result, json.loads(self.GOOD))
+        body = call.call_args.kwargs["data"]
+        self.assertEqual(body["response_format"], {"type": "json_object"})
+        self.assertEqual(body["max_tokens"], 6200)
+        self.assertEqual(call.call_args.kwargs["retries"], 0)
+        self.assertEqual(lines, [])
+
+    def test_truncated_then_valid_succeeds_with_two_calls(self) -> None:
+        llm, call, lines, result = self.ask(self.reply(self.CUT, "length"), self.reply(self.GOOD))
+        self.assertEqual(result, json.loads(self.GOOD))
+        self.assertEqual(llm.budget.used, 2)
+        first, second = (c.kwargs["data"]["max_tokens"] for c in call.call_args_list)
+        self.assertGreater(second, first, "the same cap would cut the reply off again")
+        [line] = lines
+        self.assertIn("length", line)
+        self.assertIn("Sehr geehrte", line)
+
+    def test_other_unusable_replies_are_asked_for_again(self) -> None:
+        for bad in (
+            self.reply("komplexer (135) Betriebsdaten (136)"),
+            self.reply('{"letter": "a" "b"}'),
+            self.reply(None, "length"),
+            self.reply('{"letter": "a"}', "length"),
+        ):
+            with self.subTest(reply=bad):
+                llm, _, _, result = self.ask(bad, self.reply(self.GOOD))
+                self.assertEqual(result, json.loads(self.GOOD))
+                self.assertEqual(llm.budget.used, 2)
+
+    def test_two_failures_give_one_error_without_the_reply(self) -> None:
+        llm, _, lines, result = self.ask(self.reply(self.CUT, "length"), self.reply("GEHEIM" * 100))
+        self.assertIsInstance(result, InvalidLLMOutputError)
+        self.assertRegex(str(result), "no JSON object.*finish reason: stop")
+        self.assertNotIn("GEHEIM", str(result))
+        self.assertEqual((llm.budget.used, len(lines)), (2, 2))
+        self.assertLess(len(lines[1]), 450)
+        _, _, _, result = self.ask(*[self.reply(self.CUT, "length")] * 2)
+        self.assertIn("finish reason: length", str(result))
+
+    def test_budget_is_spent_per_attempt(self) -> None:
+        llm, call, _, result = self.ask(self.reply(self.CUT, "length"), self.reply(self.GOOD), limit=1)
+        self.assertIsInstance(result, CostLimitReachedError)
+        self.assertEqual((call.call_count, llm.budget.used), (1, 1))
+
+    def test_anthropic_stop_reason_is_read(self) -> None:
+        def reply(text: str, stop: str) -> dict[str, Any]:
+            return {"content": [{"type": "text", "text": text}], "stop_reason": stop, "usage": {}}
+
+        llm, call, _, result = self.ask(
+            reply(self.CUT, "max_tokens"), reply(self.GOOD, "end_turn"), provider="anthropic"
+        )
+        self.assertEqual(result, json.loads(self.GOOD))
+        self.assertEqual((llm.budget.used, llm.finish_reason), (2, "end_turn"))
+        self.assertEqual(call.call_args_list[0].kwargs["data"]["max_tokens"], 2200)
+        self.assertEqual(call.call_args.kwargs["retries"], 0)
+
+    def test_unparseable_letter_is_in_the_log_but_not_in_the_results(self) -> None:
+        make_workspace(self.users, "anna", top_n=1)
+        fake = FakeLLM()
+
+        def call(llm: BetaLLM, model: str, prompt: str, json_mode: bool, max_tokens: int) -> str:
+            reply = fake(llm, model, prompt, json_mode, max_tokens)
+            llm.finish_reason = "length" if json_mode and "cover letter" in prompt else "stop"
+            return self.CUT if llm.finish_reason == "length" else reply
+
+        with (
+            mock.patch.dict(sources.REGISTRY, {"arbeitnow": fake_fetcher(POSTINGS)}),
+            mock.patch.object(BetaLLM, "_call", autospec=True, side_effect=call),
+        ):
+            summary = run_user("anna", self.users, today=DAY, env=ENV)
+        [error] = [e for e in summary.errors if e.stage == "tailor"]
+        self.assertIn("finish reason: length", error.reason)
+        out = Path(summary.output_dir)
+        self.assertNotIn("GEHEIM", (out / "shortlist.md").read_text("utf-8"))
+        self.assertNotIn("GEHEIM", (out / "summary.json").read_text("utf-8"))
+        log = (self.users / "anna" / "logs" / f"{DAY.isoformat()}.log").read_text("utf-8")
+        self.assertEqual(log.count("GEHEIM"), 2)
+
+
 class Outputs(BetaCase):
     def test_shortlist_and_summary_have_expected_fields(self) -> None:
         make_workspace(self.users, "anna", top_n=3)

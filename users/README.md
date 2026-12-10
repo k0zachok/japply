@@ -9,13 +9,13 @@ users/<user_id>/              user_id: a-z, 0-9, _ and - only
   config.toml                 copy of users/config.example.toml, filled in
   cv.pdf | cv.docx            the user's CV (name set in [user] cv_file)
   jobpilot.db                 this user's postings and scores (created on the first run)
-  cache/                      CV text and its German translation
+  cache/                      CV text and its translation
   cv_profile.txt              short CV profile used for scoring (rewritten when the CV changes)
   logs/<date>.log             what each run did
   output/<date>/              results of a run (<date>-2, -3 … for further runs that day)
     shortlist.md              rank, title, company, city, country, score, reason, apply link, source
     summary.json              counts per source and country, LLM calls, tokens, errors
-    01-<company>-<title>/     cover_letter.docx (German), cv_tailored.docx (+ .txt / .md drafts)
+    01-<company>-<title>/     cover_letter.docx, cv_tailored.docx (+ .txt / .md drafts)
 ```
 
 Nothing is shared between users, and everything under `users/` except this README and the example config is
@@ -34,7 +34,7 @@ python -m jobpilot beta-run --user anna
 A run: fetch from the enabled sources → dedupe → pre-filter on title (target roles + keywords + a built-in broad list) and location
 (a named country DE/AT, a region of it, or a configured city), no LLM involved → LLM scoring in batches → postings
 scoring at least `min_score` → top N → a tailored CV and a
-German cover letter per job → summary printed and written to `summary.json`.
+cover letter per job → summary printed and written to `summary.json`.
 
 - **Cost guard:** at most `max_llm_calls` per run. Scoring stops at `max_llm_calls - (top_n + 1)` so the
   documents for the top jobs always fit; unscored postings are counted in the summary.
@@ -51,7 +51,9 @@ German cover letter per job → summary printed and written to `summary.json`.
 - **Minimum score:** `[output] min_score` (0–100, default 40). Only postings scored at least this get documents, up to
   `top_n`; the rest stay in the database with their score, and the summary counts them. `0` shortlists regardless of score.
 - **Earlier runs:** postings scored before are not scored again; jobs already shortlisted are not shortlisted again.
-- **Letter review:** each letter is checked for availability statements when `availability_de` is empty, for a wrong
+- **Language:** letter and CV are written in the language of the posting (German or English), wherever the job is and
+  whatever the user's German level. Set both `availability_de` and `availability` if the letters should state one.
+- **Letter review:** each letter is checked for availability statements when none is configured for its language, for a wrong
   signature, and for numbers found neither in the CV nor in the posting. Such jobs keep their documents but are marked
   **needs review** in `shortlist.md` and counted in the summary; read those letters before sending them.
 - **Invalid model output** (score not a number or out of 0–100, missing fields) skips that posting with the

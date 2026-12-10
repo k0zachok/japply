@@ -9,8 +9,8 @@ country = "Österreich"              # letter header
 german_level = "B2"                 # A1 … C2 / native
 languages = ["English C1", "Ukrainian native"]   # other languages with levels; the "English …" entry is used as English level
 situation = ""                      # optional, one or two sentences the AI should know ("Finished MSc in 2025.")
-availability_de = ""                # optional, sentence for the letter, e.g. "ab März in Vollzeit verfügbar"; empty: the letter says nothing about availability
-availability = ""                   # optional, English version (only used if a letter is written in English)
+availability_de = ""                # optional, sentence for German letters, e.g. "ab März in Vollzeit verfügbar"; empty: the letter says nothing about availability
+availability = ""                   # optional, the same for English letters (postings written in English get an English letter)
 
 [search]
 target_roles = ["data analyst", "business analyst", "datenanalyst"]   # job titles the user wants
@@ -21,7 +21,7 @@ title_terms_extra = []                   # optional, more title words on top of 
 keep_unknown_location = false            # true: postings with no location, or only "remote" / "homeoffice", also pass the pre-filter
 
 [output]
-top_n = 15                          # jobs in the shortlist; each gets a tailored CV and a German cover letter
+top_n = 15                          # jobs in the shortlist; each gets a tailored CV and a cover letter in the language of the posting
 min_score = 40                      # 0-100; postings scored below this get no documents (they stay in the database with their score)
 
 [llm]

@@ -1,4 +1,4 @@
-"""beta-run: fetch → dedupe → pre-filter → LLM score → top N → tailored CV + German cover letter, per user.
+"""beta-run: fetch → dedupe → pre-filter → LLM score → top N → tailored CV + cover letter, per user.
 
 Reuses pipeline.fetch (sources + dedupe into the user's DB), match.scoring_profile / BATCH_PROMPT and
 tailor.tailor / docx_bytes. Never imports apply, server, web, mailbox or replies.
@@ -22,7 +22,7 @@ from typing import Any
 from ..core import ROOT, HttpError, connect, now_iso
 from ..match import scoring_profile
 from ..pipeline import ensure_description, fetch
-from ..tailor import _slug, availability, docx_bytes, tailor
+from ..tailor import _slug, availability, detect_lang, docx_bytes, tailor
 from .checks import check_letter
 from .errors import ApiKeyRejectedError, BetaError, CostLimitReachedError, InvalidLLMOutputError
 from .filters import TITLE_REASON, country_of, drop_reason
@@ -344,7 +344,7 @@ class _Run:
 
     def _tailor(self, rank: int, r: dict[str, Any], ai: dict[str, Any]) -> tuple[str | None, str | None]:
         """(folder name, issues to review in the letter or None), or (None, reason) if no documents were
-        written. Letter and CV are written in German."""
+        written. Letter and CV are in the language the posting is written in."""
         if self.llm.budget.used >= self.llm.budget.limit:
             self.summary.cost_limit_reached = True
             reason = f"cost guard: max_llm_calls ({self.llm.budget.limit}) reached"
@@ -353,13 +353,15 @@ class _Run:
         name = f"{rank:02d}-{_slug(r['company'] or 'company')[:30]}-{_slug(r['title'] or 'job')[:40]}"
         folder = self.out_dir / name
         folder.mkdir()
+        # from the original text: the description passed on below starts with an English note
+        lang = detect_lang(f"{r['title']} {r['description'] or ''}")
         job = {
             **r,
             "app_dir": str(folder),
             "title": one_line(r["title"]),
             "company": one_line(r["company"]),
             "location": one_line(r["location"]),
-            "ai_json": json.dumps({**ai, "language": "de"}, ensure_ascii=False),
+            "ai_json": json.dumps({**ai, "language": lang}, ensure_ascii=False),
             "description": tailoring_description(f"r{rank}", r["description"]),
         }
         try:
@@ -378,19 +380,19 @@ class _Run:
         else:
             (folder / ".template").unlink(missing_ok=True)  # prototype dashboard marker, meaningless here
             self.summary.tailored += 1
-            return name, self._review_letter(folder, r)
+            return name, self._review_letter(folder, r, lang)
         shutil.rmtree(folder)
         self.error("tailor", r["id"], reason)
         return None, reason
 
-    def _review_letter(self, folder: Path, r: dict[str, Any]) -> str | None:
+    def _review_letter(self, folder: Path, r: dict[str, Any], lang: str) -> str | None:
         """What check_letter finds in the letter just written, as one line; None if it is fine."""
         issues = check_letter(
             (folder / "cover_letter.txt").read_text(encoding="utf-8"),
-            self._cv_texts(),
+            self._cv_texts(lang),
             "\n".join(r[k] or "" for k in ("title", "company", "location", "description")),
             self.settings.user.name,
-            bool(availability(r["types"] or "", "de", self.cfg)),
+            bool(availability(r["types"] or "", lang, self.cfg)),
         )
         if not issues:
             return None
@@ -399,10 +401,10 @@ class _Run:
         self.say(f"  ⚠ [review] {r['id']}: {review}")
         return review
 
-    def _cv_texts(self) -> list[str]:
-        """The CV and, if tailor.base_cv() made or reused one for these letters, its German translation."""
+    def _cv_texts(self, lang: str) -> list[str]:
+        """The CV and, if tailor.base_cv() made or reused one for this letter, its translation."""
         texts = [self.cv_md.read_text(encoding="utf-8")]
-        translated = self.cv_md.with_name(f"{self.cv_md.stem}.de.md")
+        translated = self.cv_md.with_name(f"{self.cv_md.stem}.{lang}.md")
         if translated.is_file() and translated.stat().st_mtime >= self.cv_md.stat().st_mtime:
             texts.append(translated.read_text(encoding="utf-8"))
         return texts

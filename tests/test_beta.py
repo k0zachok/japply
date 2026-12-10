@@ -863,6 +863,47 @@ class JsonReplies(BetaCase):
         self.assertEqual(log.count("GEHEIM"), 2)
 
 
+class PostingLanguage(BetaCase):
+    """Letter and CV follow the language of the posting, not the user's location or the model's answer."""
+
+    ENGLISH = (
+        "We are looking for a Data Analyst for our team in Vienna. You will work with SQL and Python, build "
+        "reports for the business and improve our data quality. We offer flexible working hours and a salary "
+        "from 48,000 EUR. Your experience with Power BI and your communication skills are a plus. "
+        "Please send us your CV and tell us when you can start."
+    )
+
+    def letter_prompt(self, desc: str, said_by_model: str) -> tuple[str, FakeLLM]:
+        make_workspace(self.users, "anna", top_n=1)
+        fake = FakeLLM(lambda ref, block: {**(default_scorer(ref, block) or {}), "language": said_by_model})
+        job = posting(1, "Data Analyst (m/w/d)", "Wiener Firma GmbH", "Wien, Österreich", desc)
+        self.run_beta("anna", fake, postings=[job])
+        [prompt] = [p for p in fake.prompts if p.startswith("Prepare a job application")]
+        return prompt, fake
+
+    def test_english_posting_from_a_vienna_employer_gets_an_english_letter(self) -> None:
+        prompt, fake = self.letter_prompt(self.ENGLISH, "de")
+        self.assertTrue(prompt.startswith("Prepare a job application in English"))
+        self.assertIn("Dear Hiring Team,", prompt)
+        self.assertFalse([p for p in fake.prompts if p.startswith("Translate this CV")], "the CV is English")
+
+    def test_german_posting_gets_a_german_letter(self) -> None:
+        prompt, fake = self.letter_prompt(DESC, "en")
+        self.assertTrue(prompt.startswith("Prepare a job application in German"))
+        self.assertEqual(len([p for p in fake.prompts if p.startswith("Translate this CV")]), 1)
+
+    def test_english_letter_uses_and_is_checked_against_the_english_availability(self) -> None:
+        root = make_workspace(self.users, "anna", top_n=1)
+        config = (root / "config.toml").read_text("utf-8")
+        config = config.replace("[search]", 'availability = "available from March"\n[search]', 1)
+        (root / "config.toml").write_text(config, encoding="utf-8")
+        fake = FakeLLM(letter="I am available from March. " + LETTER.replace("\nAnna", "\nAnna Beispiel"))
+        job = posting(1, "Data Analyst", "Wiener Firma GmbH", "Wien", self.ENGLISH)
+        summary, _, _ = self.run_beta("anna", fake, postings=[job])
+        self.assertEqual((summary.tailored, summary.letters_flagged), (1, 0))
+        self.assertTrue(any("then availability (available from March)" in p for p in fake.prompts))
+
+
 class Outputs(BetaCase):
     def test_shortlist_and_summary_have_expected_fields(self) -> None:
         make_workspace(self.users, "anna", top_n=3)

@@ -52,7 +52,8 @@ cover letter per job → summary printed and written to `summary.json`.
   "homeoffice" are dropped unless `[search] keep_unknown_location = true`.
 - **Minimum score:** `[output] min_score` (0–100, default 40). Only postings scored at least this get documents, up to
   `top_n`; the rest stay in the database with their score, and the summary counts them. `0` shortlists regardless of score.
-- **Earlier runs:** postings scored before are not scored again; jobs already shortlisted are not shortlisted again.
+- **Earlier runs:** postings scored before are not scored again; jobs that got documents are not shortlisted again.
+  A shortlisted job whose documents failed competes again in the next run that finds the posting, with its old score.
 - **Language:** letter and CV are written in the language of the posting (German or English), wherever the job is and
   whatever the user's German level. Set both `availability_de` and `availability` if the letters should state one.
 - **Letter review:** each letter is checked for availability statements when none is configured for its language, for a wrong

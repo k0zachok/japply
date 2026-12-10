@@ -295,12 +295,14 @@ class _Run:
         )
 
     def _shortlist(self, con: sqlite3.Connection, kept: list[dict[str, Any]]) -> list[ShortlistEntry]:
+        """Documents for the best top_n of this run's postings that have none yet. That includes jobs
+        shortlisted earlier whose documents failed: their app_dir is empty."""
         ids = {r["id"] for r in kept}
         scored = [
             dict(r)
             for r in con.execute(
-                "SELECT * FROM jobs WHERE ai_score IS NOT NULL AND status != 'shortlisted' "
-                "ORDER BY ai_score DESC, first_seen ASC"
+                "SELECT * FROM jobs WHERE ai_score IS NOT NULL "
+                "AND (status != 'shortlisted' OR app_dir IS NULL) ORDER BY ai_score DESC, first_seen ASC"
             )
             if r["id"] in ids
         ]

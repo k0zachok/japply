@@ -1002,6 +1002,68 @@ class PostingLanguage(BetaCase):
         self.assertTrue(any("then availability (available from March)" in p for p in fake.prompts))
 
 
+class FailedDocuments(BetaCase):
+    """A shortlisted job that got no documents is tried again in the next run; one that got them never is."""
+
+    def run_failing(self, *companies: str) -> tuple[RunSummary, list[str]]:
+        """(summary, companies a letter was requested for) of a run whose letters for `companies` fail."""
+        fake = FakeLLM()
+        asked: list[str] = []
+
+        def call(llm: BetaLLM, model: str, prompt: str, json_mode: bool, max_tokens: int) -> str:
+            reply = fake(llm, model, prompt, json_mode, max_tokens)
+            if job := re.search(r"^JOB: .* at (.*) \(", prompt, re.M):
+                asked.append(job[1])
+                if job[1] in companies:
+                    raise HttpError(400, "https://llm.invalid", "bad request")
+            return reply
+
+        with (
+            mock.patch.dict(sources.REGISTRY, {"arbeitnow": fake_fetcher(POSTINGS)}),
+            mock.patch.object(BetaLLM, "_call", autospec=True, side_effect=call),
+        ):
+            summary = run_user("anna", self.users, today=DAY, env=ENV)
+        self.scoring_calls = len(fake.batch_prompts())
+        return summary, asked
+
+    def status(self, company: str) -> tuple[str, bool]:
+        con = sqlite3.connect(self.users / "anna" / "jobpilot.db")
+        row = con.execute("SELECT status, app_dir FROM jobs WHERE company=?", (company,)).fetchone()
+        con.close()
+        return row[0], bool(row[1])
+
+    def test_failed_job_gets_documents_in_the_next_run_and_the_others_are_left_alone(self) -> None:
+        make_workspace(self.users, "anna", top_n=5)
+        first, asked = self.run_failing("Firma B")
+        self.assertEqual(set(asked), KEPT_COMPANIES)
+        self.assertEqual((first.shortlisted, first.tailored), (5, 4))
+        self.assertEqual(self.status("Firma B"), ("shortlisted", False))
+
+        second, asked = self.run_failing()
+        self.assertEqual(asked, ["Firma B"])
+        self.assertEqual((second.scored, second.reused_scores, self.scoring_calls), (0, 5, 0))
+        self.assertEqual((second.shortlisted, second.tailored), (1, 1))
+        self.assertEqual(self.status("Firma B"), ("shortlisted", True))
+
+        third, asked = self.run_failing()
+        self.assertEqual((asked, third.shortlisted), ([], 0))
+
+    def test_retry_respects_min_score_and_top_n(self) -> None:
+        root = make_workspace(self.users, "anna", top_n=5)
+        self.run_failing(*KEPT_COMPANIES)
+        config = (root / "config.toml").read_text("utf-8")
+        (root / "config.toml").write_text(config.replace("top_n = 5", "top_n = 2"), encoding="utf-8")
+        con = sqlite3.connect(root / "jobpilot.db")
+        con.execute("UPDATE jobs SET ai_score = 99 WHERE company = 'Firma H'")
+        con.execute("UPDATE jobs SET ai_score = 98 WHERE company = 'Firma A'")
+        con.commit()
+        self.assertEqual(self.run_failing()[1], ["Firma H", "Firma A"])
+        config = config.replace("min_score = 0", "min_score = 95")
+        (root / "config.toml").write_text(config, encoding="utf-8")
+        summary, asked = self.run_failing()
+        self.assertEqual((asked, summary.below_min_score), ([], 3))
+
+
 class Outputs(BetaCase):
     def test_shortlist_and_summary_have_expected_fields(self) -> None:
         make_workspace(self.users, "anna", top_n=3)

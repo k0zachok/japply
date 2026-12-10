@@ -1,0 +1,74 @@
+# Beta user config. Copy to users/<user_id>/config.toml (user_id: a-z, 0-9, _ and - only).
+# Keys and passwords never go in this file: the runner refuses any api_key / app_key / password entry.
+
+[user]
+name = "Anna Beispiel"              # signs the cover letter
+cv_file = "cv.pdf"                  # .pdf or .docx, inside this user's folder
+city = "Wien"                       # where the user lives (letter header, scoring context)
+country = "Österreich"              # letter header
+german_level = "B2"                 # A1 … C2 / native
+languages = ["English C1", "Ukrainian native"]   # other languages with levels; the "English …" entry is used as English level
+situation = ""                      # optional, one or two sentences the AI should know ("Finished MSc in 2025.")
+availability_de = ""                # optional, sentence for German letters, e.g. "ab März in Vollzeit verfügbar"; empty: the letter says nothing about availability
+availability = ""                   # optional, the same for English letters (postings written in English get an English letter)
+
+[search]
+target_roles = ["data analyst", "business analyst", "datenanalyst"]   # job titles the user wants
+keywords = ["sql", "power bi", "python", "reporting"]                 # search terms for keyword sources; titles must contain a role or a keyword
+cities = ["Wien", "Vienna", "Graz"]      # postings in these places pass the pre-filter even outside the countries below
+countries = ["AT", "DE"]                 # DE and/or AT; postings naming one of these countries (or a region of it) pass the pre-filter
+title_terms_extra = []                   # optional, more title words on top of the built-in broad list (data, daten, python, entwickler, ki, ml, …); e.g. ["controller"]
+keep_unknown_location = false            # true: postings with no location, or only "remote" / "homeoffice", also pass the pre-filter
+
+[output]
+top_n = 15                          # jobs in the shortlist; each gets a tailored CV and a cover letter in the language of the posting
+min_score = 40                      # 0-100; postings scored below this get no documents (they stay in the database with their score)
+
+[llm]
+# Billed key only, read from the JOBPILOT_BETA_API_KEY environment variable. One model, no rotation.
+provider = "openai"                 # "openai" (any OpenAI-compatible API, e.g. Gemini) or "anthropic"
+base_url = "https://generativelanguage.googleapis.com/v1beta/openai"
+model = "gemini-3.5-flash"
+batch_size = 5                      # postings judged per scoring call
+max_llm_calls = 300                 # hard cap per run (scoring + documents); scoring stops at max_llm_calls - (top_n + 1)
+
+# Sources: enable what fits the user. karriere.at and job-alert e-mails are disabled in beta mode.
+[sources.arbeitnow]                 # DACH job board API, no key
+enabled = true
+pages = 15
+
+[sources.adzuna]                    # keys from JOBPILOT_ADZUNA_APP_ID / JOBPILOT_ADZUNA_APP_KEY, never from this file
+enabled = false
+country = "at"                      # "at" or "de"
+where = "Wien"
+distance_km = 30
+pages_per_keyword = 2
+
+[sources.himalayas]                 # remote board; most postings are not DE/AT and are dropped by the pre-filter
+enabled = false
+pages_per_keyword = 2
+
+[sources.jobicy]
+enabled = false
+geo = "europe"
+
+[sources.remoteok]
+enabled = false
+
+[sources.remotive]
+enabled = false
+
+[sources.weworkremotely]
+enabled = false
+feeds = []
+
+[sources.rss]
+enabled = false
+feeds = []
+
+# Company career boards (optional, any number). ats: greenhouse, lever, ashby, smartrecruiters, personio,
+# workable, workday, onlyfy, dvinci, recruitee.
+[[companies]]
+name = "Bitpanda"
+ats = "greenhouse"
+slug = "bitpanda"

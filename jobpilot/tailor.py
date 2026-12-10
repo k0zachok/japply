@@ -3,10 +3,11 @@ from __future__ import annotations
 
 import json
 import re
+from collections.abc import Callable
 from datetime import date
 from pathlib import Path
 
-from .core import load_cv_text, resolve
+from .core import load_cv_text, norm, resolve
 
 RULES = """STRICT RULES:
 - Use ONLY facts that appear in the CV. Never invent employers, dates, numbers, degrees, tools or achievements.
@@ -55,14 +56,15 @@ def detect_lang(text: str) -> str:
 
 
 def availability(types: str, lang: str, cfg: dict | None = None) -> str:
-    """The availability sentence of the letter, from [profile] availability_* in config.toml."""
+    """The availability sentence of the letter, from [profile] availability_* in config.toml.
+    A key set to "" means no statement; only a missing key gets the default."""
     p = (cfg or {}).get("profile", {})
     student = any(t in (types or "") for t in ("working_student", "internship", "thesis", "part_time"))
     key = ("availability_student" if student else "availability") + ("_de" if lang == "de" else "")
     default = {"availability": "available to start soon", "availability_de": "kurzfristig verfügbar",
                "availability_student": "available part-time alongside my studies",
                "availability_student_de": "neben meinem Studium flexibel verfügbar"}
-    return p.get(key) or default[key]
+    return p.get(key, default[key])
 
 
 BOTH_PROMPT = """Prepare a job application in {lang_name}: a cover letter and a new summary paragraph for the CV.
@@ -89,7 +91,8 @@ Return ONLY JSON: {{"letter": "<the full letter>", "summary": "<the new summary>
 
 TRANSLATE_PROMPT = """Translate this CV (Markdown) into {lang_name}. Keep the exact Markdown structure, every fact,
 number, date, name, employer, tool and link unchanged. Do not add, drop or embellish anything. Keep proper nouns
-and technology names as they are. Return only the Markdown.
+and technology names as they are. Keep every heading marker ("## "), every bullet marker ("- ") and the line
+structure unchanged. Return only the Markdown.
 
 {cv}"""
 
@@ -123,12 +126,24 @@ def base_cv(cfg: dict, lang: str, llm, log=print) -> str:
     return out
 
 
-def _with_summary(cv_md: str, summary: str) -> str:
-    """Swap the body of the CV's first '## ' section (the summary) for the tailored one."""
+SUMMARY_HEADINGS = {"summary", "professional summary", "profile summary", "profile", "profil", "kurzprofil",
+                    "berufsprofil", "persönliches profil", "zusammenfassung", "beruflicher überblick",
+                    "über mich"}
+
+
+def _with_summary(cv_md: str, summary: str, lang: str = "en", log: Callable[[str], None] = print) -> str:
+    """Swap the body of the CV's summary section for the tailored one; a CV without one gets a new section."""
     if not summary:
+        log("  ⚠ the AI returned no CV summary; the CV stays as it is")
         return cv_md
-    m = re.search(r"(^## [^\n]*\n)(.*?)(?=^## )", cv_md, re.S | re.M)
-    return cv_md[:m.start(2)] + summary + "\n\n" + cv_md[m.end(2):] if m else cv_md
+    for m in re.finditer(r"^## ([^\n]*)\n(.*?)(?=^##? |\Z)", cv_md, re.S | re.M):
+        if norm(m[1]) in SUMMARY_HEADINGS:
+            return cv_md[:m.start(2)] + summary + "\n\n" + cv_md[m.end(2):]
+    section = f"## {'Profil' if lang == 'de' else 'Summary'}\n{summary}\n\n"
+    if first := re.search(r"^## ", cv_md, re.M):
+        return cv_md[:first.start()] + section + cv_md[first.start():]
+    name_line = re.match(r"\s*[^\n]*\n?", cv_md).end()
+    return cv_md[:name_line] + "\n" + section + cv_md[name_line:]
 
 
 def tailor(cfg: dict, job: dict, llm, log=print, strict: bool = False) -> Path:
@@ -141,11 +156,12 @@ def tailor(cfg: dict, job: dict, llm, log=print, strict: bool = False) -> Path:
     avail = availability(job.get("types", ""), lang, cfg)
     folder = app_folder(cfg, job)
 
-    letter = cv_md = None
+    letter = cv_md = cause = None
     if llm.enabled:
         base = base_cv(cfg, lang, llm, log)            # your CV in the job's language (translated once, cached)
+        prompt = BOTH_PROMPT if avail else BOTH_PROMPT.replace("then availability ({availability}), ", "")
         try:                                           # one call: letter + a new CV summary. The rest of the CV
-            res = llm.json(BOTH_PROMPT.format(         # stays word for word, so nothing can be invented there.
+            res = llm.json(prompt.format(              # stays word for word, so nothing can be invented there.
                 cv=base, title=job["title"], company=job.get("company") or "the company",
                 location=job.get("location", ""), desc=desc, rules=RULES, lang_name=lang_name, name=name,
                 availability=avail, length="250–330 words" if lang == "en" else "250–330 Wörter",
@@ -154,15 +170,16 @@ def tailor(cfg: dict, job: dict, llm, log=print, strict: bool = False) -> Path:
             letter = str(res.get("letter") or "").strip()
             if len(letter.split()) < 120:
                 raise ValueError("letter too short")
-            cv_md = _with_summary(base, str(res.get("summary") or "").strip())
+            cv_md = _with_summary(base, str(res.get("summary") or "").strip(), lang=lang, log=log)
         except Exception as e:
             if getattr(e, "status", 0) == 429:
                 raise
-            letter = None
+            letter, cause = None, e
     if letter is None:
         if strict:
             from .core import HttpError
-            raise HttpError(503, "llm", "the AI could not write a tailored letter right now")
+            why = f" ({type(cause).__name__}: {str(cause)[:200]})" if cause else ""
+            raise HttpError(503, "llm", f"the AI could not write a tailored letter right now{why}") from cause
         letter = _template_letter(cfg, job, lang, avail)
         cv_md = cv
     (folder / ".template").unlink(missing_ok=True) if cv_md is not cv else (folder / ".template").write_text("1")
@@ -182,15 +199,16 @@ def _template_letter(cfg, job, lang, avail) -> str:
     skills = [nice.get(s, s.capitalize() if s.islower() and " " not in s else s)
               for s in cfg["profile"]["skills"] if re.search(rf"(?<![a-z]){re.escape(s)}(?![a-z])", d)][:5]
     name, p = cfg["profile"]["name"], cfg["profile"]
+    avail = avail and f"{'Ich bin' if lang == 'de' else 'I am'} {avail}.\n\n"
     if lang == "de":
         return (f"Sehr geehrte Damen und Herren,\n\nmit großem Interesse habe ich Ihre Ausschreibung „{job['title']}“ "
                 f"bei {job.get('company') or 'Ihrem Unternehmen'} gelesen.\n\n{p.get('highlight_de') or p.get('highlight') or ''} "
                 f"{('Besonders passen meine Erfahrungen mit ' + ', '.join(skills) + '. ') if skills else ''}"
-                f"\n\nIch bin {avail}.\n\nIch freue mich auf ein Gespräch.\n\nMit freundlichen Grüßen\n{name}")
+                f"\n\n{avail}Ich freue mich auf ein Gespräch.\n\nMit freundlichen Grüßen\n{name}")
     return (f"Dear Hiring Team,\n\nI'd like to apply for the {job['title']} role at {job.get('company') or 'your company'}.\n\n"
             f"{p.get('highlight') or ''} "
             f"{('This role asks for ' + ', '.join(skills) + ', which I use day to day. ') if skills else ''}"
-            f"\n\nI am {avail}.\n\nI'd welcome the chance to talk.\n\nKind regards\n{name}")
+            f"\n\n{avail}I'd welcome the chance to talk.\n\nKind regards\n{name}")
 
 
 def _slug(s: str) -> str:

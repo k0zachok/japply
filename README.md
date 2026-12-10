@@ -135,6 +135,9 @@ The log is `run.log`.
 .venv/bin/python -m unittest discover tests   # run the tests
 ```
 
+Concierge beta (one workspace per user, results sent by hand): `python -m jobpilot beta-run --user ID` — see
+[`users/README.md`](users/README.md).
+
 ## How it decides
 
 - **Fetching:** karriere.at, remote job boards and company career boards (Greenhouse, Lever, Ashby, SmartRecruiters,

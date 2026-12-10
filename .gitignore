@@ -25,3 +25,8 @@ sidejobs.db
 .pytest_cache/
 .mypy_cache/
 .ruff_cache/
+
+# concierge beta: one workspace per user (CVs, DBs, outputs, logs). Only the template files are tracked.
+users/*
+!users/README.md
+!users/config.example.toml

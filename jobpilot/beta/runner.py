@@ -67,9 +67,11 @@ def run_user(
     )
     cv_md = prepare_cv(ws, settings.user.cv_file)
     day = today or date.today()
-    out_dir = new_output_dir(ws, day)
     logger = _open_log(ws, day)
+    llm.log = logger.info
     try:
+        llm.preflight()
+        out_dir = new_output_dir(ws, day)
         return _Run(ws, settings, llm, cv_md, out_dir, day, logger, echo, env).execute()
     finally:
         for h in list(logger.handlers):
@@ -99,12 +101,6 @@ def _open_log(ws: Workspace, day: date) -> logging.Logger:
     return logger
 
 
-def _describe(e: BaseException) -> str:
-    """Type and message of an error, with the provider's reply for HTTP errors (str() leaves it out)."""
-    body = one_line(e.body)[:200] if isinstance(e, HttpError) else ""
-    return f"{type(e).__name__}: {e}" + (f" ({body})" if body else "")
-
-
 class _Run:
     def __init__(
         self,
@@ -121,7 +117,6 @@ class _Run:
         self.ws, self.settings, self.llm, self.cv_md = ws, settings, llm, cv_md
         self.out_dir, self.day, self.logger, self.echo, self.env = out_dir, day, logger, echo, env
         self.cfg: dict[str, Any] = {}
-        llm.log = self.log_only
         self.summary = RunSummary(
             user_id=ws.user_id,
             date=day.isoformat(),
@@ -250,7 +245,7 @@ class _Run:
             except HttpError as e:
                 if e.status in (401, 403):
                     raise ApiKeyRejectedError(
-                        f"the LLM provider rejected {API_KEY_ENV} (HTTP {e.status}); check the key"
+                        f"the LLM provider rejected {API_KEY_ENV}; check the key: {e}"
                     ) from e
                 self._batch_failed(chunk, f"LLM request failed: {e}")
                 continue
@@ -376,7 +371,7 @@ class _Run:
             cause = e.__cause__ or e
             if isinstance(cause, CostLimitReachedError):
                 self.summary.cost_limit_reached = True
-            reason = f"tailoring failed: {_describe(cause)}"
+            reason = f"tailoring failed: {type(cause).__name__}: {cause}"
         else:
             (folder / ".template").unlink(missing_ok=True)  # prototype dashboard marker, meaningless here
             self.summary.tailored += 1

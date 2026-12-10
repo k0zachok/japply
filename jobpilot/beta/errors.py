@@ -17,15 +17,15 @@ class WorkspaceError(BetaError):
 
 
 class BetaConfigError(BetaError):
-    """The user's config.toml is invalid."""
+    """The user's config.toml or the API key variable is invalid."""
 
 
-class MissingApiKeyError(BetaError):
+class MissingApiKeyError(BetaConfigError):
     """JOBPILOT_BETA_API_KEY is not set."""
 
 
 class ApiKeyRejectedError(BetaError):
-    """The LLM provider refused the key (HTTP 401/403)."""
+    """The LLM provider refused the key (HTTP 401/403, or 400 on the request that checks it)."""
 
 
 class CostLimitReachedError(BetaError):

@@ -13,9 +13,19 @@ from urllib.error import URLError
 
 from ..core import HttpError, get_json
 from ..llm import LLM
-from .errors import CostLimitReachedError, InvalidLLMOutputError, MissingApiKeyError
+from .errors import (
+    ApiKeyRejectedError,
+    BetaConfigError,
+    CostLimitReachedError,
+    InvalidLLMOutputError,
+    MissingApiKeyError,
+)
 
 API_KEY_ENV = "JOBPILOT_BETA_API_KEY"
+KEY_LENGTH = range(20, 201)
+PREFLIGHT_PROMPT = "Reply with OK."
+PREFLIGHT_TOKENS = 16
+REJECTED_STATUSES = frozenset({400, 401, 403})  # Gemini answers 400 to an invalid key
 RETRY_WAITS = (2, 6)  # seconds before the second and the third attempt
 RETRY_STATUSES = frozenset({429, 500, 502, 503, 504})
 THINKING_HEADROOM = 4000  # OpenAI-compatible "thinking" models spend max_tokens before they answer
@@ -71,12 +81,7 @@ class BetaLLM(LLM):
         env: Mapping[str, str] = os.environ,
         sleep: Callable[[float], None] = time.sleep,
     ) -> None:
-        key = env.get(API_KEY_ENV, "").strip()
-        if not key:
-            raise MissingApiKeyError(
-                f"{API_KEY_ENV} is not set. Beta runs use a billed API key from that environment variable "
-                f"only: export {API_KEY_ENV}=... (never put it in a file in the repo)"
-            )
+        key = _checked_key(env.get(API_KEY_ENV, ""))
         self.provider = provider
         self.model = model
         self.models = [model]
@@ -90,6 +95,23 @@ class BetaLLM(LLM):
         self.sleep = sleep
         self.last_error: Exception | None = None
         self.log: Callable[[str], None] = lambda _: None  # the runner sends this to the user's run log
+
+    def preflight(self) -> None:
+        """One small request that shows whether the provider accepts the key. Other failures do not stop the
+        run: later requests have their own retries and error reports."""
+        try:
+            self._attempt(PREFLIGHT_PROMPT, False, PREFLIGHT_TOKENS)
+        except InvalidLLMOutputError:
+            pass  # an empty reply: the key works, the model spent the few tokens on thinking
+        except HttpError as e:
+            if e.status in REJECTED_STATUSES:
+                raise ApiKeyRejectedError(
+                    f"the LLM provider refused the test request, nothing was fetched: {e}. "
+                    f"Check {API_KEY_ENV}, and base_url and model under [llm] in config.toml"
+                ) from e
+            self.log(f"  key check inconclusive: {e}")
+        except (OSError, ValueError) as e:
+            self.log(f"  key check inconclusive: {type(e).__name__}: {e}")
 
     def chat(
         self, prompt: str, *, json_mode: bool = False, max_tokens: int = 1500, best: bool = False
@@ -153,7 +175,8 @@ class BetaLLM(LLM):
         return text
 
     def _attempt(self, prompt: str, json_mode: bool, max_tokens: int) -> str:
-        """One request, counted against the budget. Its error, if any, is kept in last_error."""
+        """One request, counted against the budget. Its error, if any, is kept in last_error; an HttpError's
+        message then includes what the provider said."""
         self.budget.spend()
         self.last_usage = {}
         self.finish_reason = ""
@@ -161,12 +184,45 @@ class BetaLLM(LLM):
             out = self._call(self.model, prompt, json_mode, max_tokens)
         except Exception as e:
             self.last_error = e
+            if isinstance(e, HttpError) and (said := _provider_message(e.body).replace(self.key, "[key]")):
+                e.args = (f"HTTP {e.status} for {e.url}: {said[:200]}",)
             raise
         self.usage.add(self.last_usage)
         self.last_model = self.model
         if not out.strip():
             raise InvalidLLMOutputError("the model returned an empty reply")
         return out
+
+
+def _checked_key(key: str) -> str:
+    """The key, if it can be one at all; the error says what is wrong without showing it."""
+    how = (
+        f"Beta runs use a billed API key from that environment variable only: export {API_KEY_ENV}=... "
+        "(never put it in a file in the repo)"
+    )
+    if not key:
+        raise MissingApiKeyError(f"{API_KEY_ENV} is not set. {how}")
+    if not all("!" <= c <= "~" for c in key):
+        raise BetaConfigError(
+            f"{API_KEY_ENV} contains whitespace, line breaks or characters that are not plain ASCII; "
+            f"copy the key again. {how}"
+        )
+    if len(key) not in KEY_LENGTH:
+        raise BetaConfigError(
+            f"{API_KEY_ENV} has {len(key)} characters, expected {KEY_LENGTH[0]} to {KEY_LENGTH[-1]}; "
+            f"copy the key again. {how}"
+        )
+    return key
+
+
+def _provider_message(body: str) -> str:
+    """The error.message field of an error reply (Gemini wraps the object in a list), else the whole reply."""
+    try:
+        data = json.loads(body)
+        message = (data[0] if isinstance(data, list) else data)["error"]["message"]
+    except (ValueError, LookupError, TypeError):
+        message = body
+    return " ".join(str(message).split())
 
 
 def _is_transient(e: Exception) -> bool:

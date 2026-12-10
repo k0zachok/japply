@@ -6,6 +6,7 @@ replaced by fakes, and any socket connection fails the test."""
 
 from __future__ import annotations
 
+import io
 import json
 import os
 import re
@@ -14,18 +15,22 @@ import subprocess
 import sys
 import tempfile
 import unittest
+import urllib.request
 from collections.abc import Callable, Iterator
 from datetime import date
+from email.message import Message
 from pathlib import Path
 from typing import TYPE_CHECKING, Any
 from unittest import mock
-from urllib.error import URLError
+from urllib.error import HTTPError, URLError
 
 from jobpilot import sources
 from jobpilot.__main__ import main as cli_main
 from jobpilot.beta.checks import check_letter
 from jobpilot.beta.errors import (
+    ApiKeyRejectedError,
     BetaConfigError,
+    BetaError,
     CostLimitReachedError,
     InvalidLLMOutputError,
     InvalidUserIdError,
@@ -33,7 +38,7 @@ from jobpilot.beta.errors import (
     WorkspaceError,
 )
 from jobpilot.beta.filters import countries_in, country_of, drop_reason, title_matches
-from jobpilot.beta.llm import BetaLLM
+from jobpilot.beta.llm import PREFLIGHT_PROMPT, BetaLLM
 from jobpilot.beta.report import RunSummary, format_summary
 from jobpilot.beta.runner import run_user
 from jobpilot.beta.scoring import UNTRUSTED_NOTE, parse_batch, validate_result
@@ -47,7 +52,7 @@ if TYPE_CHECKING:
     from docx.oxml.xmlchemy import BaseOxmlElement
 
 DAY = date(2026, 12, 9)
-ENV = {"JOBPILOT_BETA_API_KEY": "test-key"}
+ENV = {"JOBPILOT_BETA_API_KEY": "test-key-for-the-beta-runner"}
 DESC = (
     "Wir suchen eine:n Data Analyst:in für unser Team. Du arbeitest mit SQL, Python und Power BI, baust "
     "Reports für die Fachbereiche und verbesserst Datenqualität. Wir bieten flexible Arbeitszeiten, "
@@ -183,6 +188,8 @@ class FakeLLM:
     def __call__(self, llm: BetaLLM, model: str, prompt: str, json_mode: bool, max_tokens: int) -> str:
         self.prompts.append(prompt)
         llm.last_usage = {"prompt_tokens": 100, "completion_tokens": 20, "total_tokens": 120}
+        if prompt == PREFLIGHT_PROMPT:
+            return "OK"
         if prompt.startswith("Condense this CV"):
             return PROFILE
         if prompt.startswith("Translate this CV"):
@@ -560,6 +567,97 @@ class MissingApiKey(BetaCase):
             )
 
 
+class KeyCheck(BetaCase):
+    """The API key is validated locally, then with one small request, before any posting is fetched."""
+
+    KEY = ENV["JOBPILOT_BETA_API_KEY"]
+
+    def run_with_http(
+        self, *, key: str = KEY, status: int = 0, body: str = ""
+    ) -> tuple[RunSummary | BaseException, mock.Mock, mock.Mock]:
+        """(summary or exception, the faked urlopen, the fetcher) of a run whose LLM requests all fail."""
+        make_workspace(self.users, "anna")
+        fetcher = fake_fetcher(POSTINGS)
+
+        def fail(request: urllib.request.Request, **_: object) -> None:
+            raise HTTPError(request.full_url, status, "error", Message(), io.BytesIO(body.encode()))
+
+        with (
+            mock.patch.dict(sources.REGISTRY, {"arbeitnow": fetcher}),
+            mock.patch("urllib.request.urlopen", side_effect=fail) as urlopen,
+        ):
+            try:
+                env = {"JOBPILOT_BETA_API_KEY": key}
+                result: RunSummary | BaseException = run_user(
+                    "anna", self.users, today=DAY, env=env, sleep=lambda _: None
+                )
+            except BetaError as e:
+                result = e
+        return result, urlopen, fetcher
+
+    def test_malformed_keys_stop_before_any_network_call(self) -> None:
+        for key, problem in (
+            ("", "not set"),
+            ("abcde", "5 characters"),
+            ("k" * 201, "201 characters"),
+            (self.KEY + "\n", "whitespace"),
+            (self.KEY + "\n" + self.KEY, "whitespace"),
+            ("two words in this api key", "whitespace"),
+            (self.KEY + "\x07", "whitespace"),
+            (self.KEY + "ü", "whitespace"),
+        ):
+            with self.subTest(key=key):
+                self.setUp()
+                error, urlopen, fetcher = self.run_with_http(key=key, status=400)
+                self.assertIsInstance(error, BetaConfigError)
+                self.assertIn(problem, str(error))
+                self.assertIn("export JOBPILOT_BETA_API_KEY=", str(error))
+                self.assertNotIn(key or "\0", str(error))
+                urlopen.assert_not_called()
+                fetcher.assert_not_called()
+
+    def test_rejected_key_stops_the_run_with_the_providers_message(self) -> None:
+        message = "Please pass a valid API key"
+        as_object = json.dumps({"error": {"message": message}})
+        for status, body in ((400, as_object), (400, f"[{as_object}]"), (401, as_object), (403, as_object)):
+            with self.subTest(status=status, body=body):
+                self.setUp()
+                error, urlopen, fetcher = self.run_with_http(status=status, body=body)
+                self.assertIsInstance(error, ApiKeyRejectedError)
+                self.assertIn(message, str(error))
+                self.assertIn(f"HTTP {status}", str(error))
+                self.assertIn("JOBPILOT_BETA_API_KEY", str(error))
+                self.assertEqual(urlopen.call_count, 1)
+                fetcher.assert_not_called()
+                self.assertFalse((self.users / "anna" / "output" / DAY.isoformat()).exists())
+
+    def test_the_key_is_never_shown(self) -> None:
+        body = json.dumps({"error": {"message": f"Incorrect API key provided: {self.KEY}."}})
+        error, _, _ = self.run_with_http(status=401, body=body)
+        self.assertIn("Incorrect API key provided", str(error))
+        self.assertNotIn(self.KEY, str(error))
+
+    def test_an_overloaded_provider_does_not_stop_the_run(self) -> None:
+        summary, _, fetcher = self.run_with_http(status=503, body='{"error": {"message": "try later"}}')
+        self.assertIsInstance(summary, RunSummary)
+        fetcher.assert_called_once()
+        log = (self.users / "anna" / "logs" / f"{DAY.isoformat()}.log").read_text("utf-8")
+        self.assertIn("key check", log)
+
+    def test_preflight_is_one_small_request_counted_in_the_budget(self) -> None:
+        llm = BetaLLM("openai", "m", "https://llm.invalid", 5, env=ENV)
+        reply = {"choices": [{"message": {}, "finish_reason": "length"}]}  # thinking used up the tokens: fine
+        with mock.patch("jobpilot.beta.llm.get_json", return_value=reply) as call:
+            llm.preflight()
+        self.assertEqual((call.call_count, llm.budget.used), (1, 1))
+        self.assertLessEqual(call.call_args.kwargs["data"]["max_tokens"], 20)
+
+    def test_provider_message_is_cut_at_200_characters(self) -> None:
+        error, _, _ = self.run_with_http(status=400, body=json.dumps({"error": {"message": "x" * 500}}))
+        self.assertIn("x" * 200, str(error))
+        self.assertNotIn("x" * 201, str(error))
+
+
 class InvalidLLMOutput(BetaCase):
     def test_invalid_entries_are_skipped_with_reason(self) -> None:
         make_workspace(self.users, "anna")
@@ -619,11 +717,11 @@ class InvalidLLMOutput(BetaCase):
 
 class CostGuard(BetaCase):
     def test_stops_scoring_at_limit_and_keeps_what_is_scored(self) -> None:
-        # limit 8, top 2 → 3 calls kept for documents; scoring gets 5: profile + 4 batches of 1 posting
-        make_workspace(self.users, "anna", top_n=2, batch_size=1, max_calls=8)
+        # limit 9, top 2 → 3 calls kept for documents; the other 6: key check, profile, 4 batches of 1 posting
+        make_workspace(self.users, "anna", top_n=2, batch_size=1, max_calls=9)
         summary, fake, _ = self.run_beta("anna")
-        self.assertEqual(len(fake.prompts), 8)
-        self.assertEqual(summary.llm_calls, 8)
+        self.assertEqual(len(fake.prompts), 9)
+        self.assertEqual(summary.llm_calls, 9)
         self.assertTrue(summary.cost_limit_reached)
         self.assertEqual(summary.scored, 4)
         self.assertEqual(summary.not_scored_cost_limit, 1)
@@ -728,12 +826,12 @@ class Retries(BetaCase):
         self.assertIn('{"error": "model overloaded"}', error.reason)
 
     def test_budget_running_out_during_a_letter_is_reported_as_cost_limit(self) -> None:
-        # 4 calls: CV profile, one scoring batch, CV translation, first attempt at the letter
-        summary = self.run_with_failing_letter(HttpError(503, self.URL), max_calls=4)
-        self.assertEqual((summary.llm_calls, summary.tailored), (4, 0))
+        # 5 calls: key check, CV profile, one scoring batch, CV translation, first attempt at the letter
+        summary = self.run_with_failing_letter(HttpError(503, self.URL), max_calls=5)
+        self.assertEqual((summary.llm_calls, summary.tailored), (5, 0))
         self.assertTrue(summary.cost_limit_reached)
         [error] = [e for e in summary.errors if e.stage == "tailor"]
-        self.assertIn("reached max_llm_calls (4)", error.reason)
+        self.assertIn("reached max_llm_calls (5)", error.reason)
 
     def test_strict_tailoring_error_is_chained(self) -> None:
         root = Path(tempfile.mkdtemp())

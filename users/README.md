@@ -36,6 +36,8 @@ A run: fetch from the enabled sources → dedupe → pre-filter on title (target
 scoring at least `min_score` → top N → a tailored CV and a
 cover letter per job → summary printed and written to `summary.json`.
 
+- **Key check:** the key must be 20–200 printable characters without spaces or line breaks, and one small request
+  (counted in `max_llm_calls`) must be accepted. Otherwise the run stops before fetching, with the provider's message.
 - **Cost guard:** at most `max_llm_calls` per run. Scoring stops at `max_llm_calls - (top_n + 1)` so the
   documents for the top jobs always fit; unscored postings are counted in the summary.
 - **Retries:** a request that fails with a rate limit, a server error or a timeout is repeated up to twice (after 2 s and

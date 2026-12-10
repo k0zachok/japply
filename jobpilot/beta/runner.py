@@ -22,11 +22,11 @@ from typing import Any
 from ..core import ROOT, HttpError, connect, now_iso
 from ..match import scoring_profile
 from ..pipeline import ensure_description, fetch
-from ..tailor import _slug, availability, detect_lang, docx_bytes, tailor
-from .checks import check_letter
+from ..tailor import _slug, availability, base_cv, detect_lang, docx_bytes, tailor
+from .checks import check_letter, translation_problem
 from .errors import ApiKeyRejectedError, BetaError, CostLimitReachedError, InvalidLLMOutputError
 from .filters import TITLE_REASON, country_of, drop_reason
-from .llm import API_KEY_ENV, BetaLLM
+from .llm import API_KEY_ENV, TRUNCATED, BetaLLM
 from .report import (
     RunError,
     RunSummary,
@@ -101,6 +101,11 @@ def _open_log(ws: Workspace, day: date) -> logging.Logger:
     return logger
 
 
+def _language(row: Mapping[str, Any]) -> str:
+    """The language a posting is written in, "de" or "en"."""
+    return detect_lang(f"{row['title']} {row['description'] or ''}")
+
+
 class _Run:
     def __init__(
         self,
@@ -117,6 +122,7 @@ class _Run:
         self.ws, self.settings, self.llm, self.cv_md = ws, settings, llm, cv_md
         self.out_dir, self.day, self.logger, self.echo, self.env = out_dir, day, logger, echo, env
         self.cfg: dict[str, Any] = {}
+        self.unusable_cv: dict[str, str] = {}  # language → why there is no CV in it in this run
         self.summary = RunSummary(
             user_id=ws.user_id,
             date=day.isoformat(),
@@ -311,6 +317,7 @@ class _Run:
         rows = [r for r in scored if r["ai_score"] >= floor][: self.settings.top_n]
         if rows:
             self.say(f"Writing documents for the top {len(rows)}…")
+            self._translate_cv({_language(r) for r in rows})
         entries: list[ShortlistEntry] = []
         for rank, r in enumerate(rows, 1):
             ai = json.loads(r["ai_json"] or "{}")
@@ -339,6 +346,36 @@ class _Run:
         self.summary.shortlisted = len(entries)
         return entries
 
+    def _translate_cv(self, languages: set[str]) -> None:
+        """Has tailor.base_cv() make or reuse the CV in each language needed, and checks it before any letter
+        does. An incomplete one is moved to cv.<lang>.md.rejected, so the next run translates again."""
+        source = self.cv_md.read_text(encoding="utf-8")
+        for lang in sorted(languages - {detect_lang(source)}):
+            calls = self.llm.budget.used
+            try:
+                base_cv(self.cfg, lang, self.llm, self.say)
+            except (HttpError, BetaError, ValueError, OSError) as e:
+                self.summary.cost_limit_reached |= isinstance(e, CostLimitReachedError)
+                self.unusable_cv[lang] = f"CV translation failed: {type(e).__name__}: {e}"
+                continue
+            translated = self._translation(lang)
+            if translated is None:  # base_cv() does not keep a translation below 60% of the original
+                problem: str | None = "it is much shorter than the original"
+            elif self.llm.budget.used > calls and self.llm.finish_reason in TRUNCATED:
+                problem = f"the reply was cut off (finish reason: {self.llm.finish_reason})"
+            else:
+                problem = translation_problem(source, translated.read_text(encoding="utf-8"))
+            if problem:
+                self.unusable_cv[lang] = "CV translation incomplete; re-run"
+                self.say(f"  ⚠ CV translation ({lang}) rejected: {problem}")
+                if translated:
+                    translated.replace(translated.with_name(f"{translated.name}.rejected"))
+
+    def _translation(self, lang: str) -> Path | None:
+        """The cached translation of the CV, unless it is older than the CV (tailor.base_cv()'s rule)."""
+        path = self.cv_md.with_name(f"{self.cv_md.stem}.{lang}.md")
+        return path if path.is_file() and path.stat().st_mtime >= self.cv_md.stat().st_mtime else None
+
     def _tailor(self, rank: int, r: dict[str, Any], ai: dict[str, Any]) -> tuple[str | None, str | None]:
         """(folder name, issues to review in the letter or None), or (None, reason) if no documents were
         written. Letter and CV are in the language the posting is written in."""
@@ -347,11 +384,13 @@ class _Run:
             reason = f"cost guard: max_llm_calls ({self.llm.budget.limit}) reached"
             self.error("tailor", r["id"], reason)
             return None, reason
+        lang = _language(r)  # of the original text: the description passed on below has an English note
+        if reason := self.unusable_cv.get(lang):
+            self.error("tailor", r["id"], reason)
+            return None, reason
         name = f"{rank:02d}-{_slug(r['company'] or 'company')[:30]}-{_slug(r['title'] or 'job')[:40]}"
         folder = self.out_dir / name
         folder.mkdir()
-        # from the original text: the description passed on below starts with an English note
-        lang = detect_lang(f"{r['title']} {r['description'] or ''}")
         job = {
             **r,
             "app_dir": str(folder),
@@ -401,7 +440,6 @@ class _Run:
     def _cv_texts(self, lang: str) -> list[str]:
         """The CV and, if tailor.base_cv() made or reused one for this letter, its translation."""
         texts = [self.cv_md.read_text(encoding="utf-8")]
-        translated = self.cv_md.with_name(f"{self.cv_md.stem}.{lang}.md")
-        if translated.is_file() and translated.stat().st_mtime >= self.cv_md.stat().st_mtime:
+        if translated := self._translation(lang):
             texts.append(translated.read_text(encoding="utf-8"))
         return texts

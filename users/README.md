@@ -56,6 +56,9 @@ cover letter per job → summary printed and written to `summary.json`.
   A shortlisted job whose documents failed competes again in the next run that finds the posting, with its old score.
 - **Language:** letter and CV are written in the language of the posting (German or English), wherever the job is and
   whatever the user's German level. Set both `availability_de` and `availability` if the letters should state one.
+- **CV translation:** made once per language and cached in `cache/cv.<lang>.md`. It must have the same number of
+  sections as `cache/cv.md`, about as many bullet points and at least 70% of its length. Otherwise it is moved to
+  `cv.<lang>.md.rejected`, jobs in that language get no documents, and the next run translates again.
 - **Letter review:** each letter is checked for availability statements when none is configured for its language, for a wrong
   signature, and for numbers found neither in the CV nor in the posting
   ("1,4 Millionen", "1.4M" and "1,400,000" count as the same number). Such jobs keep their documents but are marked

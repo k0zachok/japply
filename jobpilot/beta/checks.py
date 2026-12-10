@@ -1,5 +1,6 @@
-"""Checks on a finished cover letter: statements the CV, the posting and the config do not support.
-Findings are reported for review; the letter itself is never changed."""
+"""Checks on model-written documents. In a finished cover letter: statements the CV, the posting and the
+config do not support; they are reported for review and the letter is never changed. In a CV translation:
+missing parts."""
 
 from __future__ import annotations
 
@@ -24,6 +25,8 @@ AVAILABILITY_PHRASES = (
 _PHRASE = re.compile(
     r"(?<!\w)(?:" + "|".join(p.replace(" ", r"\s+") for p in AVAILABILITY_PHRASES) + r")(?!\w)", re.I
 )
+MIN_TRANSLATION_LENGTH = 0.7  # of the original
+BULLET_TOLERANCE = 0.1
 UNITS = {
     **dict.fromkeys(("k", "tsd", "tausend", "thousand"), 1_000),
     **dict.fromkeys(("m", "mio", "million", "millionen", "millions"), 1_000_000),
@@ -66,6 +69,23 @@ def check_letter(
         if checked and (value, percent) not in supported:
             issues.append(f"number '{written}' is neither in the CV nor in the posting")
     return issues
+
+
+def translation_problem(source: str, translation: str) -> str | None:
+    """Why a translated Markdown CV looks incomplete compared with its source; None if it looks complete."""
+    sections, translated_sections = _count_lines(source, "## "), _count_lines(translation, "## ")
+    if translated_sections != sections:
+        return f"it has {translated_sections} of {sections} sections"
+    bullets, translated_bullets = _count_lines(source, "- "), _count_lines(translation, "- ")
+    if abs(translated_bullets - bullets) > bullets * BULLET_TOLERANCE:
+        return f"it has {translated_bullets} bullet points instead of {bullets}"
+    if len(translation) < len(source) * MIN_TRANSLATION_LENGTH:
+        return f"it has {len(translation) / len(source):.0%} of the original's length"
+    return None
+
+
+def _count_lines(text: str, marker: str) -> int:
+    return sum(line.startswith(marker) for line in text.splitlines())
 
 
 def _numbers(text: str) -> dict[tuple[Decimal, bool], str]:

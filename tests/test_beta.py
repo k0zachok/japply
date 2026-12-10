@@ -26,7 +26,7 @@ from urllib.error import HTTPError, URLError
 
 from jobpilot import sources
 from jobpilot.__main__ import main as cli_main
-from jobpilot.beta.checks import check_letter
+from jobpilot.beta.checks import check_letter, translation_problem
 from jobpilot.beta.errors import (
     ApiKeyRejectedError,
     BetaConfigError,
@@ -1064,6 +1064,117 @@ class FailedDocuments(BetaCase):
         self.assertEqual((asked, summary.below_min_score), ([], 3))
 
 
+class CvTranslation(BetaCase):
+    """A CV translation is compared with cv.md before any letter uses it."""
+
+    ERROR = "CV translation incomplete; re-run"
+
+    def run_translating(
+        self, edit: Callable[[str], str] = str, finish: str = "stop", error: Exception | None = None
+    ) -> tuple[RunSummary, FakeLLM]:
+        """A run with one English and two German postings; the fake's translation goes through `edit`."""
+        fake = FakeLLM()
+
+        def call(llm: BetaLLM, model: str, prompt: str, json_mode: bool, max_tokens: int) -> str:
+            reply = fake(llm, model, prompt, json_mode, max_tokens)
+            llm.finish_reason = "stop"
+            if prompt.startswith("Translate this CV"):
+                if error:
+                    raise error
+                llm.finish_reason = finish
+                return edit(reply)
+            return reply
+
+        postings = [
+            posting(1, "Data Analyst", "Firma A", "Wien"),
+            posting(2, "Data Analyst", "Firma B", "Wien", PostingLanguage.ENGLISH),
+            posting(3, "Data Analyst", "Firma C", "Wien"),
+        ]
+        with (
+            mock.patch.dict(sources.REGISTRY, {"arbeitnow": fake_fetcher(postings)}),
+            mock.patch.object(BetaLLM, "_call", autospec=True, side_effect=call),
+        ):
+            return run_user("anna", self.users, today=DAY, env=ENV, sleep=lambda _: None), fake
+
+    @staticmethod
+    def count(fake: FakeLLM, start: str) -> int:
+        return len([p for p in fake.prompts if p.startswith(start)])
+
+    def test_problems(self) -> None:
+        cv = "# Anna\n\n## Summary\nText.\n\n## Skills\n" + "- SQL and Python\n" * 20
+        self.assertIsNone(translation_problem(cv, cv))
+        self.assertIsNone(translation_problem(cv, cv + "- Noch einer\n" * 2))
+        for bad, problem in (
+            (cv.replace("## Skills", "Skills"), "1 of 2 sections"),
+            (cv + "- Noch einer\n" * 3, "23 bullet points instead of 20"),
+            (cv.removesuffix("- SQL and Python\n" * 3), "17 bullet points instead of 20"),
+            (cv.replace("- SQL and Python", "- SQL"), "% of the original"),
+        ):
+            with self.subTest(problem=problem):
+                self.assertIn(problem, translation_problem(cv, bad) or "")
+
+    def test_missing_heading_is_rejected_moved_aside_and_retried(self) -> None:
+        root = make_workspace(self.users, "anna")
+        rejected = root / "cache" / "cv.de.md.rejected"
+        rejected.parent.mkdir()
+        rejected.write_text("older", encoding="utf-8")
+        summary, fake = self.run_translating(lambda cv: cv.replace("## Languages", "Languages"))
+        self.assertEqual(self.count(fake, "Translate this CV"), 1, "one translation, not one per job")
+        self.assertEqual(self.count(fake, "Prepare a job application in German"), 0)
+        self.assertEqual(self.count(fake, "Prepare a job application in English"), 1)
+        self.assertEqual((summary.shortlisted, summary.tailored), (3, 1))
+        self.assertEqual([e.reason for e in summary.errors if e.stage == "tailor"], [self.ERROR] * 2)
+        self.assertIn(self.ERROR, Path(summary.output_dir, "shortlist.md").read_text("utf-8"))
+        self.assertFalse((root / "cache" / "cv.de.md").exists())
+        self.assertIn("\nLanguages", rejected.read_text("utf-8"))
+        log = (root / "logs" / f"{DAY.isoformat()}.log").read_text("utf-8")
+        self.assertIn("2 of 3 sections", log)
+
+        summary, fake = self.run_translating()
+        self.assertEqual((summary.shortlisted, summary.tailored), (2, 2))
+        self.assertEqual(self.count(fake, "Translate this CV"), 1)
+
+    def test_valid_translation_passes_and_is_reused_without_a_call(self) -> None:
+        root = make_workspace(self.users, "anna")
+        summary, fake = self.run_translating()
+        self.assertEqual((summary.tailored, self.count(fake, "Translate this CV")), (3, 1))
+        con = sqlite3.connect(root / "jobpilot.db")
+        con.execute("UPDATE jobs SET app_dir = NULL")
+        con.commit()
+        con.close()
+        summary, fake = self.run_translating()
+        self.assertEqual((summary.tailored, self.count(fake, "Translate this CV")), (3, 0))
+        self.assertFalse((root / "cache" / "cv.de.md.rejected").exists())
+
+    def test_cut_off_or_much_too_short_translation_is_rejected(self) -> None:
+        for edit, finish in ((str, "length"), (str, "max_tokens"), (lambda cv: cv[:100], "stop")):
+            with self.subTest(finish=finish):
+                self.setUp()
+                make_workspace(self.users, "anna")
+                summary, _ = self.run_translating(edit, finish)
+                self.assertEqual(summary.tailored, 1)
+                self.assertEqual([e.reason for e in summary.errors], [self.ERROR] * 2)
+                self.assertFalse((self.users / "anna" / "cache" / "cv.de.md").exists())
+
+    def test_damaged_cached_translation_is_rejected(self) -> None:
+        root = make_workspace(self.users, "anna")
+        prepare_cv(open_workspace(self.users, "anna"), "cv.docx")
+        (root / "cache" / "cv.de.md").write_text("## Profil\nabgeschnitten", encoding="utf-8")
+        summary, fake = self.run_translating()
+        self.assertEqual((summary.tailored, self.count(fake, "Translate this CV")), (1, 0))
+        self.assertTrue((root / "cache" / "cv.de.md.rejected").is_file())
+
+    def test_failed_translation_request_is_reported_with_its_cause(self) -> None:
+        make_workspace(self.users, "anna")
+        summary, fake = self.run_translating(error=HttpError(503, "https://llm.invalid", "overloaded"))
+        self.assertEqual(self.count(fake, "Translate this CV"), 3, "only the retries of one request")
+        self.assertEqual(summary.tailored, 1)
+        reasons = [e.reason for e in summary.errors]
+        self.assertEqual(len(reasons), 2)
+        self.assertIn("CV translation failed: HttpError: HTTP 503", reasons[0])
+        self.assertIn("overloaded", reasons[0])
+
+
 class Outputs(BetaCase):
     def test_shortlist_and_summary_have_expected_fields(self) -> None:
         make_workspace(self.users, "anna", top_n=3)
@@ -1532,7 +1643,7 @@ class LetterChecks(BetaCase):
 
         def call(llm: BetaLLM, model: str, prompt: str, json_mode: bool, max_tokens: int) -> str:
             reply = fake(llm, model, prompt, json_mode, max_tokens)
-            return reply + "\n- 12 Dashboards" if prompt.startswith(translate) else reply
+            return reply.rstrip() + ", 12 Dashboards" if prompt.startswith(translate) else reply
 
         with (
             mock.patch.dict(sources.REGISTRY, {"arbeitnow": fake_fetcher(POSTINGS)}),
